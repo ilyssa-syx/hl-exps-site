@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "ho3d-report-stride5--GSF14",
   "label": "GSF14",
-  "description": "HO3D report test sequence comparing three independently optimized RGB-only five-case overfit runs on stride-5 frames.",
+  "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
   "dataset": "HO3D report stride-5",
   "split": "report test stride-5",
   "objectName": "037_scissors",
@@ -164,8 +164,164 @@
           "median": 27.104656219482422
         }
       }
+    },
+    {
+      "id": "rgb-only-train-gt-assisted-overfit-r1",
+      "label": "B1",
+      "color": "#a855f7",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF14/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5/GSF14/rgb-only-train-gt-assisted-overfit-r1/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5/GSF14/rgb-only-train-gt-assisted-overfit-r1/reconstruction/reconstruction.json"
+        }
+      },
+      "metrics": {
+        "addAligned": {
+          "count": 205,
+          "mean": 5.625427325178937,
+          "median": 4.830493450164795
+        },
+        "objectAmodalIou": {
+          "count": 205,
+          "mean": 0.20294994936238053,
+          "median": 0.24422284960746765,
+          "scoredMean": 0.20294994936238053
+        },
+        "handAmodalIou": {
+          "count": 205,
+          "mean": 0.609740379525394,
+          "median": 0.6105051636695862,
+          "scoredMean": 0.609740379525394
+        },
+        "cdH": {
+          "count": 205,
+          "mean": 10.694039830928896,
+          "median": 9.177255630493164,
+          "scoredMean": 10.694039830928896
+        },
+        "objRel": {
+          "count": 204,
+          "mean": 12.855074922901158,
+          "median": 13.610839366912842
+        },
+        "wristTranslation": {
+          "count": 205,
+          "mean": 39.51072291862674,
+          "median": 36.75411605834961
+        }
+      }
+    },
+    {
+      "id": "rgb-only-train-gt-assisted-overfit-r2",
+      "label": "B2",
+      "color": "#f59e0b",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF14/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5/GSF14/rgb-only-train-gt-assisted-overfit-r2/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5/GSF14/rgb-only-train-gt-assisted-overfit-r2/reconstruction/reconstruction.json"
+        }
+      },
+      "metrics": {
+        "addAligned": {
+          "count": 205,
+          "mean": 2.7096053209246658,
+          "median": 2.3059329986572266
+        },
+        "objectAmodalIou": {
+          "count": 205,
+          "mean": 0.31869040320559244,
+          "median": 0.2999360263347626,
+          "scoredMean": 0.31869040320559244
+        },
+        "handAmodalIou": {
+          "count": 205,
+          "mean": 0.5968547222090931,
+          "median": 0.6037296056747437,
+          "scoredMean": 0.5968547222090931
+        },
+        "cdH": {
+          "count": 205,
+          "mean": 8.915698281730094,
+          "median": 8.65833854675293,
+          "scoredMean": 8.915698281730094
+        },
+        "objRel": {
+          "count": 204,
+          "mean": 6.753664677707004,
+          "median": 6.0443806648254395
+        },
+        "wristTranslation": {
+          "count": 205,
+          "mean": 39.55601173028713,
+          "median": 37.83222579956055
+        }
+      }
+    },
+    {
+      "id": "rgb-only-train-gt-assisted-overfit-r3",
+      "label": "B3",
+      "color": "#84cc16",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF14/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5/GSF14/rgb-only-train-gt-assisted-overfit-r3/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5/GSF14/rgb-only-train-gt-assisted-overfit-r3/reconstruction/reconstruction.json"
+        }
+      },
+      "metrics": {
+        "addAligned": {
+          "count": 205,
+          "mean": 11.59889484498559,
+          "median": 10.954959869384766
+        },
+        "objectAmodalIou": {
+          "count": 205,
+          "mean": 0.008702212189346916,
+          "median": 0.0,
+          "scoredMean": 0.008702212189346916
+        },
+        "handAmodalIou": {
+          "count": 205,
+          "mean": 0.6431858549030816,
+          "median": 0.6891270279884338,
+          "scoredMean": 0.6431858549030816
+        },
+        "cdH": {
+          "count": 205,
+          "mean": 30.57180347907834,
+          "median": 28.817394256591797,
+          "scoredMean": 30.57180347907834
+        },
+        "objRel": {
+          "count": 204,
+          "mean": 11.129182728336138,
+          "median": 9.988776206970215
+        },
+        "wristTranslation": {
+          "count": 205,
+          "mean": 38.48509932727349,
+          "median": 34.49293899536133
+        }
+      }
     }
   ],
   "metricLabel": "RGB-only report evaluation",
-  "metricNote": "Per-sequence means from the completed 18-sequence HO3D release-full-coverage evaluations on stride-5 predictions."
+  "metricNote": "Per-sequence means from frozen HO3D release-full-coverage evaluator outputs on stride-5 predictions. B1 and B2 cover all 18 sequences; B3 covers 16, with MC4 and SM2 marked unavailable after inference failures."
 }

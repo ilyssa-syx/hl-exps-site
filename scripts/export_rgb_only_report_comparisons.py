@@ -52,6 +52,12 @@ RUNS = (
         "dexycb_release": (
             "20261128-rgb-only-train-gt-assisted-repeats-dexycb-report20"
         ),
+        "ho3d_eval": (
+            "rgb-only-5-case-train-gt-assisted-overfit-repeat-1-q0199-ho3d-test"
+        ),
+        "ho3d_release": (
+            "20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5"
+        ),
     },
     {
         "id": "rgb-only-train-gt-assisted-overfit-r2",
@@ -63,6 +69,12 @@ RUNS = (
         "dexycb_release": (
             "20261128-rgb-only-train-gt-assisted-repeats-dexycb-report20"
         ),
+        "ho3d_eval": (
+            "rgb-only-5-case-train-gt-assisted-overfit-repeat-2-q0139-ho3d-test"
+        ),
+        "ho3d_release": (
+            "20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5"
+        ),
     },
     {
         "id": "rgb-only-train-gt-assisted-overfit-r3",
@@ -73,6 +85,12 @@ RUNS = (
         ),
         "dexycb_release": (
             "20261128-rgb-only-train-gt-assisted-repeats-dexycb-report20"
+        ),
+        "ho3d_eval": (
+            "rgb-only-5-case-train-gt-assisted-overfit-repeat-3-q0175-ho3d-test"
+        ),
+        "ho3d_release": (
+            "20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5"
         ),
     },
 )
@@ -188,14 +206,23 @@ def export_dataset(dataset: dict) -> int:
         if not set(result_ids) <= set(sequence_ids):
             raise ValueError(f"{run_id} has predictions outside {dataset['data']}")
         evaluation = next(item for item in runs if item["id"] == run_id)
-        failures_path = (
+        eval_root = (
             HOI_ROOT / "eval_runs" / evaluation[f"{dataset['key']}_eval"]
-            / "metrics/failures.json"
         )
+        failures_path = eval_root / "metrics/failures.json"
         failures = {
             item["sequence_id"]: item["reason"]
             for item in json.loads(failures_path.read_text(encoding="utf-8"))
         }
+        run_manifest_path = eval_root / "predictions/run_manifest.json"
+        if run_manifest_path.is_file():
+            run_manifest = json.loads(run_manifest_path.read_text(encoding="utf-8"))
+            for sequence_id, result in run_manifest["sequences"].items():
+                if result["status"] != "complete":
+                    failures.setdefault(
+                        sequence_id,
+                        f"inference {result['status']}: {result['reason']}",
+                    )
         missing = set(sequence_ids) - set(result_ids)
         if missing != set(failures):
             raise ValueError(
@@ -295,8 +322,8 @@ def export_dataset(dataset: dict) -> int:
             object_name = groundtruth["object"]["name"]
             frame_count = int(groundtruth["frame_count"])
             description = (
-                "HO3D report test sequence comparing three independently optimized "
-                "RGB-only five-case overfit runs on stride-5 frames."
+                "HO3D report test sequence comparing A1–A3 RGB-only repeats with "
+                "B1–B3 train-GT-assisted RGB-only repeats on stride-5 frames."
             )
 
         config = {
@@ -324,8 +351,10 @@ def export_dataset(dataset: dict) -> int:
                 )
             else:
                 config["metricNote"] = (
-                    "Per-sequence means from the completed 18-sequence HO3D "
-                    "release-full-coverage evaluations on stride-5 predictions."
+                    "Per-sequence means from frozen HO3D release-full-coverage "
+                    "evaluator outputs on stride-5 predictions. B1 and B2 cover all "
+                    "18 sequences; B3 covers 16, with MC4 and SM2 marked unavailable "
+                    "after inference failures."
                 )
         (config_root / f"{page_id}.json").write_text(
             json.dumps(config, indent=2) + "\n", encoding="utf-8",
