@@ -2,18 +2,18 @@
   "schemaVersion": 2,
   "id": "dexycb-five-examples-train-overfit--20200813-subject-02__20200813_154917__932122060857",
   "label": "20200813-subject-02 / 20200813_154917 / 932122060857",
-  "description": "One of the five fixed DexYCB train-overfit examples, comparing input with the best candidates from three independent seven-hour RGB-only overfit runs.",
+  "description": "One of the five fixed DexYCB train-overfit examples, comparing input with A1\u2013A3 RGB-only repeats and B1\u2013B3 train-GT-assisted RGB-only repeats.",
   "dataset": "DexYCB",
   "split": "5 examples train overfit",
   "objectName": "037_scissors",
   "fps": 30,
   "frameCount": 72,
   "metricLabel": "Train-set evaluation",
-  "metricNote": "R1, R2, and R3 share the same frozen RGB-only evaluator and scorer. Input metrics come from the earlier refinement v12 evaluation and are contextual rather than protocol-matched.",
+  "metricNote": "A1\u2013A3 and B1\u2013B3 share the same frozen RGB-only evaluator and scorer. Input metrics come from the earlier refinement v12 evaluation and are contextual rather than protocol-matched.",
   "baselines": [
     {
       "id": "input",
-      "label": "Input",
+      "label": "adadex",
       "color": "#fb923c",
       "metrics": {
         "addAligned": {
@@ -70,7 +70,7 @@
     },
     {
       "id": "rgb-only-overfit-r1",
-      "label": "RGB-only overfit R1",
+      "label": "a1",
       "color": "#f43f5e",
       "metrics": {
         "addAligned": {
@@ -127,7 +127,7 @@
     },
     {
       "id": "rgb-only-overfit-r2",
-      "label": "RGB-only overfit R2",
+      "label": "a2",
       "color": "#14b8a6",
       "metrics": {
         "addAligned": {
@@ -184,7 +184,7 @@
     },
     {
       "id": "rgb-only-overfit-r3",
-      "label": "RGB-only overfit R3",
+      "label": "a3",
       "color": "#3b82f6",
       "metrics": {
         "addAligned": {
@@ -236,6 +236,177 @@
         },
         "scene3d": {
           "reconstruction": "experiments/20261128-five-examples-rgb-only-overfit-r1-r2-r3/20200813-subject-02__20200813_154917__932122060857/rgb-only-overfit-r3/reconstruction/reconstruction.json"
+        }
+      }
+    },
+    {
+      "id": "rgb-only-train-gt-assisted-overfit-r1",
+      "label": "B1",
+      "color": "#a855f7",
+      "metrics": {
+        "addAligned": {
+          "count": 72,
+          "mean": 1.6734819892379973,
+          "median": 1.6283181309700012
+        },
+        "objectAmodalIou": {
+          "count": 72,
+          "mean": 0.4777177402542697,
+          "median": 0.4732655733823776,
+          "scoredMean": 0.4777177402542697
+        },
+        "handAmodalIou": {
+          "count": 72,
+          "mean": 0.6850074289573563,
+          "median": 0.6585148274898529,
+          "scoredMean": 0.6850074289573563
+        },
+        "cdH": {
+          "count": 72,
+          "mean": 6.07116133802467,
+          "median": 5.084704637527466,
+          "scoredMean": 6.07116133802467
+        },
+        "objRel": {
+          "count": 71,
+          "mean": 1.9636389145129163,
+          "median": 2.268268346786499
+        },
+        "wristTranslation": {
+          "count": 72,
+          "mean": 27.717658374044632,
+          "median": 28.508291244506836
+        },
+        "wristRotation": {
+          "count": 72,
+          "mean": 5.4346018764707775,
+          "median": 4.633032560348511
+        }
+      },
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-five-examples-rgb-only-overfit-r1-r2-r3/20200813-subject-02__20200813_154917__932122060857/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261128-five-examples-train-gt-assisted-overfit-b1-b2-b3/20200813-subject-02__20200813_154917__932122060857/rgb-only-train-gt-assisted-overfit-r1/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261128-five-examples-train-gt-assisted-overfit-b1-b2-b3/20200813-subject-02__20200813_154917__932122060857/rgb-only-train-gt-assisted-overfit-r1/reconstruction/reconstruction.json"
+        }
+      }
+    },
+    {
+      "id": "rgb-only-train-gt-assisted-overfit-r2",
+      "label": "B2",
+      "color": "#f59e0b",
+      "metrics": {
+        "addAligned": {
+          "count": 72,
+          "mean": 2.016846393545469,
+          "median": 1.937810242176056
+        },
+        "objectAmodalIou": {
+          "count": 72,
+          "mean": 0.4937005005776882,
+          "median": 0.49725279211997986,
+          "scoredMean": 0.4937005005776882
+        },
+        "handAmodalIou": {
+          "count": 72,
+          "mean": 0.6679366334444947,
+          "median": 0.6493017673492432,
+          "scoredMean": 0.6679366334444947
+        },
+        "cdH": {
+          "count": 72,
+          "mean": 3.5118488139576383,
+          "median": 3.190875291824341,
+          "scoredMean": 3.5118488139576383
+        },
+        "objRel": {
+          "count": 71,
+          "mean": 1.749692093685899,
+          "median": 1.4841158390045166
+        },
+        "wristTranslation": {
+          "count": 72,
+          "mean": 22.892352832688225,
+          "median": 19.870156288146973
+        },
+        "wristRotation": {
+          "count": 72,
+          "mean": 5.55458488729265,
+          "median": 4.724230527877808
+        }
+      },
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-five-examples-rgb-only-overfit-r1-r2-r3/20200813-subject-02__20200813_154917__932122060857/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261128-five-examples-train-gt-assisted-overfit-b1-b2-b3/20200813-subject-02__20200813_154917__932122060857/rgb-only-train-gt-assisted-overfit-r2/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261128-five-examples-train-gt-assisted-overfit-b1-b2-b3/20200813-subject-02__20200813_154917__932122060857/rgb-only-train-gt-assisted-overfit-r2/reconstruction/reconstruction.json"
+        }
+      }
+    },
+    {
+      "id": "rgb-only-train-gt-assisted-overfit-r3",
+      "label": "B3",
+      "color": "#84cc16",
+      "metrics": {
+        "addAligned": {
+          "count": 72,
+          "mean": 1.4445734123388927,
+          "median": 1.4657647609710693
+        },
+        "objectAmodalIou": {
+          "count": 72,
+          "mean": 0.5699176577230295,
+          "median": 0.5831674337387085,
+          "scoredMean": 0.5699176577230295
+        },
+        "handAmodalIou": {
+          "count": 72,
+          "mean": 0.6773505508899689,
+          "median": 0.6799054741859436,
+          "scoredMean": 0.6773505508899689
+        },
+        "cdH": {
+          "count": 72,
+          "mean": 3.623374644252989,
+          "median": 3.4909313917160034,
+          "scoredMean": 3.623374644252989
+        },
+        "objRel": {
+          "count": 71,
+          "mean": 1.1104156342662976,
+          "median": 1.0149435997009277
+        },
+        "wristTranslation": {
+          "count": 72,
+          "mean": 17.611919929583866,
+          "median": 15.158689022064209
+        },
+        "wristRotation": {
+          "count": 72,
+          "mean": 5.5545835221807165,
+          "median": 4.72421669960022
+        }
+      },
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-five-examples-rgb-only-overfit-r1-r2-r3/20200813-subject-02__20200813_154917__932122060857/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261128-five-examples-train-gt-assisted-overfit-b1-b2-b3/20200813-subject-02__20200813_154917__932122060857/rgb-only-train-gt-assisted-overfit-r3/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261128-five-examples-train-gt-assisted-overfit-b1-b2-b3/20200813-subject-02__20200813_154917__932122060857/rgb-only-train-gt-assisted-overfit-r3/reconstruction/reconstruction.json"
         }
       }
     }

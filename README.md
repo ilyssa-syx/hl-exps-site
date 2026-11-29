@@ -28,13 +28,12 @@ targets.
 
 The catalog also has a dedicated **5 examples train overfit** section for five
 fixed DexYCB training sequences. Those pages compare `Input` with the best
-candidates from three independent seven-hour RGB-only overfit runs:
+candidates from six independent seven-hour RGB-only overfit runs:
 
-- **RGB-only overfit R1** (query 138);
-- **RGB-only overfit R2** (query 162);
-- **RGB-only overfit R3** (query 168).
+- **A1**, **A2**, and **A3** (queries 138, 162, and 168);
+- **B1**, **B2**, and **B3** (train-GT-assisted queries 199, 139, and 175).
 
-R1, R2, and R3 share the same frozen dataset, sequence set, evaluator, and
+A1–A3 and B1–B3 share the same frozen dataset, sequence set, evaluator, and
 scorer. Input metrics come from the earlier refinement-v12 evaluation and are
 shown as context rather than as a protocol-matched comparison.
 

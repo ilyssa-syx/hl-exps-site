@@ -17,24 +17,48 @@ INPUT_METRICS = HOI_ROOT / "runs/run-20261106/baseline/results/train/per_sequenc
 RUNS = (
     {
         "id": "rgb-only-overfit-r1",
-        "label": "RGB-only overfit R1",
+        "label": "a1",
         "color": "#f43f5e",
         "run": "run-20261126-five-case-rgb-only-overfit-from-zero-7h-r1",
         "query": 138,
     },
     {
         "id": "rgb-only-overfit-r2",
-        "label": "RGB-only overfit R2",
+        "label": "a2",
         "color": "#14b8a6",
         "run": "run-20261126-five-case-rgb-only-overfit-from-zero-7h-r2",
         "query": 162,
     },
     {
         "id": "rgb-only-overfit-r3",
-        "label": "RGB-only overfit R3",
+        "label": "a3",
         "color": "#3b82f6",
         "run": "run-20261126-five-case-rgb-only-overfit-from-zero-7h-r3",
         "query": 168,
+    },
+    {
+        "id": "rgb-only-train-gt-assisted-overfit-r1",
+        "label": "B1",
+        "color": "#a855f7",
+        "run": "run-20261127-five-case-rgb-only-gt-visible-overfit-from-zero-7h-parallel-r1",
+        "query": 199,
+        "release": "20261128-five-examples-train-gt-assisted-overfit-b1-b2-b3",
+    },
+    {
+        "id": "rgb-only-train-gt-assisted-overfit-r2",
+        "label": "B2",
+        "color": "#f59e0b",
+        "run": "run-20261127-five-case-rgb-only-gt-visible-overfit-from-zero-7h-parallel-r2",
+        "query": 139,
+        "release": "20261128-five-examples-train-gt-assisted-overfit-b1-b2-b3",
+    },
+    {
+        "id": "rgb-only-train-gt-assisted-overfit-r3",
+        "label": "B3",
+        "color": "#84cc16",
+        "run": "run-20261127-five-case-rgb-only-gt-visible-overfit-from-zero-7h-parallel-r3",
+        "query": 175,
+        "release": "20261128-five-examples-train-gt-assisted-overfit-b1-b2-b3",
     },
 )
 PYTHON = Path("/home/ilyssa_syx/miniforge3/envs/dynhamr/bin/python")
@@ -49,7 +73,7 @@ SEQUENCE_IDS = (
     "20200918-subject-06__20200918_113441__932122061900",
 )
 BASELINES = (
-    {"id": "input", "label": "Input", "color": "#fb923c"},
+    {"id": "input", "label": "adadex", "color": "#fb923c"},
     *(
         {"id": item["id"], "label": item["label"], "color": item["color"]}
         for item in RUNS
@@ -160,12 +184,18 @@ def main() -> None:
             baseline_id = baseline["id"]
             if baseline_id == "input":
                 source = source_root / "input/final"
+                release = RELEASE
             else:
                 source = run_roots[baseline_id] / sequence_id
-            reconstruction = sample_assets / baseline_id / "reconstruction"
+                run = next(item for item in RUNS if item["id"] == baseline_id)
+                release = run.get("release", RELEASE)
+            reconstruction = (
+                ROOT / "r2_assets/experiments" / release / sequence_id
+                / baseline_id / "reconstruction"
+            )
             ensure_reconstruction(source, reconstruction, groundtruth["hand"]["side"])
             reconstruction_url = (
-                f"experiments/{RELEASE}/{sequence_id}/{baseline_id}"
+                f"experiments/{release}/{sequence_id}/{baseline_id}"
                 "/reconstruction/reconstruction.json"
             )
             baselines.append({
@@ -189,8 +219,8 @@ def main() -> None:
             "label": sequence_id.replace("__", " / "),
             "description": (
                 "One of the five fixed DexYCB train-overfit examples, comparing "
-                "input with the best candidates from three independent seven-hour "
-                "RGB-only overfit runs."
+                "input with A1–A3 RGB-only repeats and B1–B3 train-GT-assisted "
+                "RGB-only repeats."
             ),
             "dataset": "DexYCB",
             "split": CATALOG_SPLIT,
@@ -199,7 +229,7 @@ def main() -> None:
             "frameCount": int(groundtruth["timeline"]["frame_count"]),
             "metricLabel": "Train-set evaluation",
             "metricNote": (
-                "R1, R2, and R3 share the same frozen RGB-only evaluator and scorer. "
+                "A1–A3 and B1–B3 share the same frozen RGB-only evaluator and scorer. "
                 "Input metrics come from the earlier refinement v12 evaluation and "
                 "are contextual rather than protocol-matched."
             ),
