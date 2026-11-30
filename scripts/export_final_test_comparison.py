@@ -51,12 +51,17 @@ DEXYCB_METHODS = (
         "asset": "scaled-input-20261029",
     },
     method(
-        "experiment-1", "Experiment 1", "#3b82f6",
+        "experiment-a", "Experiment A", "#3b82f6",
         "linear-batch-3-e0000-i0028-dexycb-test",
         "exp11-e0000-i0028-20261123",
     ),
     method(
-        "experiment-2", "Experiment 2", "#14b8a6",
+        "experiment-b", "Experiment B", "#f43f5e",
+        "5-cases-q0154-dexycb-hl-v3-test",
+        "five-examples-overfit-q0154-20261114",
+    ),
+    method(
+        "experiment-c", "Experiment C", "#14b8a6",
         "5-examples-overfit-reconstruction-q0154-dexycb-test",
         "five-examples-overfit-reconstruction-q0154-20261123",
     ),
@@ -187,7 +192,7 @@ def export_dexycb() -> set[str]:
             "schemaVersion": 2,
             "id": sequence_id,
             "label": sequence_id.replace("__", " / "),
-            "description": "DexYCB held-out test sequence comparing AdaDex, Experiment 1, and Experiment 2.",
+            "description": "DexYCB held-out test sequence comparing AdaDex and Experiments A, B, and C.",
             "dataset": "DexYCB",
             "split": "test",
             "objectName": groundtruth["objects"]["target_name"],

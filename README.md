@@ -2,13 +2,15 @@
 
 Static, sequence-level viewer for HOI reconstruction outputs. The finalized test
 catalog contains all 20 DexYCB test sequences, the 11-sequence OakInk SP0
-GT-texture test set, and all 13 sequences from `HO3D_v3-TEST`. DexYCB and OakInk
-use the same three-method comparison:
+GT-texture test set, and all 13 sequences from `HO3D_v3-TEST`. DexYCB uses this
+four-method comparison:
 
 - **AdaDex** (dataset-provided input reconstruction);
-- **Experiment 1** (formerly baseline + lower batch; epoch 0 / iteration 28);
-- **Experiment 2** (formerly 5 examples overfitting reconstruction; stitched query 154).
+- **Experiment A** (formerly baseline + lower batch; epoch 0 / iteration 28);
+- **Experiment B** (`run-20261113-five-case-from-zero`, query 154 refinement);
+- **Experiment C** (formerly 5 examples overfitting reconstruction; stitched query 154).
 
+OakInk retains its existing AdaDex, Experiment 1, and Experiment 2 comparison.
 All other methods are omitted from the finalized DexYCB and OakInk test pages.
 Each sample has one
 shareable page containing:

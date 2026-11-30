@@ -38,6 +38,11 @@ COLLECTIONS = (
                     "rgb-only-train-gt-assisted-overfit-r3",
                 ], [
                     "adadex",
+                    "experiment-a",
+                    "experiment-b",
+                    "experiment-c",
+                ], [
+                    "adadex",
                     "experiment-1",
                     "experiment-2",
                 ], [
