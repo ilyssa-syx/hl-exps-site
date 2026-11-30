@@ -29,15 +29,18 @@ by the frozen final evaluator, so all six methods share identical inputs and
 targets.
 
 The catalog also has a dedicated **5 examples train overfit** section for five
-fixed DexYCB training sequences. Those pages compare `Input` with the best
-candidates from six independent seven-hour RGB-only overfit runs:
+fixed DexYCB training sequences. Those pages compare AdaDex with two earlier
+five-case experiments and the best candidates from six independent seven-hour
+RGB-only overfit runs:
 
-- **A1**, **A2**, and **A3** (queries 138, 162, and 168);
-- **B1**, **B2**, and **B3** (train-GT-assisted queries 199, 139, and 175).
+- **Experiment B** (`run-20261113-five-case-from-zero`, query 150);
+- **Experiment C** (`run-20261121-five-case-rgb-unitless-textured-mesh-adapt-v1`, query 40);
+- **D1**, **D2**, and **D3** (queries 138, 162, and 168);
+- **E1**, **E2**, and **E3** (train-GT-assisted queries 199, 139, and 175).
 
-A1–A3 and B1–B3 share the same frozen dataset, sequence set, evaluator, and
-scorer. Input metrics come from the earlier refinement-v12 evaluation and are
-shown as context rather than as a protocol-matched comparison.
+D1–D3 and E1–E3 share the same frozen dataset, sequence set, evaluator, and
+scorer. AdaDex and Experiments B/C use earlier refinement-v12 evaluations and
+are shown as context rather than as fully protocol-matched comparisons.
 
 Two additional report-test sections keep newly rerun sequences separate from
 the legacy test galleries:

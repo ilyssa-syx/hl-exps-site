@@ -14,31 +14,54 @@ ROOT = Path(__file__).resolve().parents[1]
 HOI_ROOT = Path("/home/ilyssa_syx/models/hoi-recon-hl")
 DATA = HOI_ROOT / "data/dexycb_hl_v3_100_20_20_cleaned"
 INPUT_METRICS = HOI_ROOT / "runs/run-20261106/baseline/results/train/per_sequence.csv"
+FROZEN_Q150_METRICS = ROOT / "configs/frozen_metrics/five-case-refinement-q0150.json"
+LEGACY_RELEASE = "20261122-five-examples-train-overfit-q0150"
+FEATURED = (
+    {
+        "id": "experiment-b",
+        "label": "Experiment B",
+        "color": "#6366f1",
+        "release": LEGACY_RELEASE,
+        "asset_id": "iteration-150",
+        "run": "run-20261113-five-case-from-zero",
+        "query": 150,
+        "frozen_assets_only": True,
+    },
+    {
+        "id": "experiment-c",
+        "label": "Experiment C",
+        "color": "#06b6d4",
+        "release": LEGACY_RELEASE,
+        "asset_id": "five-examples-overfit-reconstruction",
+        "run": "run-20261121-five-case-rgb-unitless-textured-mesh-adapt-v1",
+        "query": 40,
+    },
+)
 RUNS = (
     {
         "id": "rgb-only-overfit-r1",
-        "label": "a1",
+        "label": "D1",
         "color": "#f43f5e",
         "run": "run-20261126-five-case-rgb-only-overfit-from-zero-7h-r1",
         "query": 138,
     },
     {
         "id": "rgb-only-overfit-r2",
-        "label": "a2",
+        "label": "D2",
         "color": "#14b8a6",
         "run": "run-20261126-five-case-rgb-only-overfit-from-zero-7h-r2",
         "query": 162,
     },
     {
         "id": "rgb-only-overfit-r3",
-        "label": "a3",
+        "label": "D3",
         "color": "#3b82f6",
         "run": "run-20261126-five-case-rgb-only-overfit-from-zero-7h-r3",
         "query": 168,
     },
     {
         "id": "rgb-only-train-gt-assisted-overfit-r1",
-        "label": "B1",
+        "label": "E1",
         "color": "#a855f7",
         "run": "run-20261127-five-case-rgb-only-gt-visible-overfit-from-zero-7h-parallel-r1",
         "query": 199,
@@ -46,7 +69,7 @@ RUNS = (
     },
     {
         "id": "rgb-only-train-gt-assisted-overfit-r2",
-        "label": "B2",
+        "label": "E2",
         "color": "#f59e0b",
         "run": "run-20261127-five-case-rgb-only-gt-visible-overfit-from-zero-7h-parallel-r2",
         "query": 139,
@@ -54,7 +77,7 @@ RUNS = (
     },
     {
         "id": "rgb-only-train-gt-assisted-overfit-r3",
-        "label": "B3",
+        "label": "E3",
         "color": "#84cc16",
         "run": "run-20261127-five-case-rgb-only-gt-visible-overfit-from-zero-7h-parallel-r3",
         "query": 175,
@@ -74,6 +97,10 @@ SEQUENCE_IDS = (
 )
 BASELINES = (
     {"id": "input", "label": "adadex", "color": "#fb923c"},
+    *(
+        {"id": item["id"], "label": item["label"], "color": item["color"]}
+        for item in FEATURED
+    ),
     *(
         {"id": item["id"], "label": item["label"], "color": item["color"]}
         for item in RUNS
@@ -151,9 +178,13 @@ def main() -> None:
     run_roots = {
         item["id"]: HOI_ROOT / "runs" / item["run"]
         / f"queries/{item['query']:04d}/results/train"
-        for item in RUNS
+        for item in (*FEATURED, *RUNS)
+        if not item.get("frozen_assets_only")
     }
-    metrics = {"input": load_metrics(INPUT_METRICS)}
+    metrics = {
+        "input": load_metrics(INPUT_METRICS),
+        "experiment-b": json.loads(FROZEN_Q150_METRICS.read_text(encoding="utf-8")),
+    }
     metrics.update({
         run_id: load_metrics(run_root / "per_sequence.csv")
         for run_id, run_root in run_roots.items()
@@ -185,17 +216,34 @@ def main() -> None:
             if baseline_id == "input":
                 source = source_root / "input/final"
                 release = RELEASE
+                asset_id = baseline_id
             else:
-                source = run_roots[baseline_id] / sequence_id
-                run = next(item for item in RUNS if item["id"] == baseline_id)
+                run = next(
+                    item for item in (*FEATURED, *RUNS)
+                    if item["id"] == baseline_id
+                )
                 release = run.get("release", RELEASE)
+                asset_id = run.get("asset_id", baseline_id)
             reconstruction = (
                 ROOT / "r2_assets/experiments" / release / sequence_id
-                / baseline_id / "reconstruction"
+                / asset_id / "reconstruction"
             )
-            ensure_reconstruction(source, reconstruction, groundtruth["hand"]["side"])
+            if baseline_id == "input":
+                ensure_reconstruction(
+                    source, reconstruction, groundtruth["hand"]["side"]
+                )
+            elif run.get("frozen_assets_only"):
+                if not (reconstruction / "reconstruction.json").is_file():
+                    raise FileNotFoundError(
+                        f"missing frozen {run['label']} asset for {sequence_id}"
+                    )
+            else:
+                source = run_roots[baseline_id] / sequence_id
+                ensure_reconstruction(
+                    source, reconstruction, groundtruth["hand"]["side"]
+                )
             reconstruction_url = (
-                f"experiments/{release}/{sequence_id}/{baseline_id}"
+                f"experiments/{release}/{sequence_id}/{asset_id}"
                 "/reconstruction/reconstruction.json"
             )
             baselines.append({
@@ -219,8 +267,8 @@ def main() -> None:
             "label": sequence_id.replace("__", " / "),
             "description": (
                 "One of the five fixed DexYCB train-overfit examples, comparing "
-                "input with A1–A3 RGB-only repeats and B1–B3 train-GT-assisted "
-                "RGB-only repeats."
+                "AdaDex with Experiments B and C, D1–D3 RGB-only repeats, and "
+                "E1–E3 train-GT-assisted RGB-only repeats."
             ),
             "dataset": "DexYCB",
             "split": CATALOG_SPLIT,
@@ -229,9 +277,10 @@ def main() -> None:
             "frameCount": int(groundtruth["timeline"]["frame_count"]),
             "metricLabel": "Train-set evaluation",
             "metricNote": (
-                "A1–A3 and B1–B3 share the same frozen RGB-only evaluator and scorer. "
-                "Input metrics come from the earlier refinement v12 evaluation and "
-                "are contextual rather than protocol-matched."
+                "D1–D3 and E1–E3 share the frozen RGB-only evaluator and scorer. "
+                "AdaDex, Experiment B, and Experiment C metrics come from earlier "
+                "refinement-v12 evaluations and are contextual rather than fully "
+                "protocol-matched to D1–D3 and E1–E3."
             ),
             "baselines": baselines,
         }

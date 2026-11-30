@@ -2,14 +2,14 @@
   "schemaVersion": 2,
   "id": "dexycb-five-examples-train-overfit--20200813-subject-02__20200813_154917__932122060857",
   "label": "20200813-subject-02 / 20200813_154917 / 932122060857",
-  "description": "One of the five fixed DexYCB train-overfit examples, comparing input with A1\u2013A3 RGB-only repeats and B1\u2013B3 train-GT-assisted RGB-only repeats.",
+  "description": "One of the five fixed DexYCB train-overfit examples, comparing AdaDex with Experiments B and C, D1\u2013D3 RGB-only repeats, and E1\u2013E3 train-GT-assisted RGB-only repeats.",
   "dataset": "DexYCB",
   "split": "5 examples train overfit",
   "objectName": "037_scissors",
   "fps": 30,
   "frameCount": 72,
   "metricLabel": "Train-set evaluation",
-  "metricNote": "A1\u2013A3 and B1\u2013B3 share the same frozen RGB-only evaluator and scorer. Input metrics come from the earlier refinement v12 evaluation and are contextual rather than protocol-matched.",
+  "metricNote": "D1\u2013D3 and E1\u2013E3 share the frozen RGB-only evaluator and scorer. AdaDex, Experiment B, and Experiment C metrics come from earlier refinement-v12 evaluations and are contextual rather than fully protocol-matched to D1\u2013D3 and E1\u2013E3.",
   "baselines": [
     {
       "id": "input",
@@ -69,8 +69,122 @@
       }
     },
     {
+      "id": "experiment-b",
+      "label": "Experiment B",
+      "color": "#6366f1",
+      "metrics": {
+        "addAligned": {
+          "count": 72,
+          "mean": 1.535725272571047,
+          "median": 1.5737263560295105
+        },
+        "objectAmodalIou": {
+          "count": 72,
+          "mean": 0.6058428457213773,
+          "median": 0.5914649367332458,
+          "scoredMean": 0.6058428457213773
+        },
+        "handAmodalIou": {
+          "count": 72,
+          "mean": 0.7318045596281687,
+          "median": 0.719327449798584,
+          "scoredMean": 0.7318045596281687
+        },
+        "cdH": {
+          "count": 72,
+          "mean": 2.2227946950329676,
+          "median": 1.9787508249282837,
+          "scoredMean": 2.2227946950329676
+        },
+        "objRel": {
+          "count": 71,
+          "mean": 1.964967024158424,
+          "median": 2.033984899520874
+        },
+        "wristTranslation": {
+          "count": 72,
+          "mean": 26.50984636280272,
+          "median": 25.94346332550049
+        },
+        "wristRotation": {
+          "count": 72,
+          "mean": 6.933296021487978,
+          "median": 6.447723865509033
+        }
+      },
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-five-examples-rgb-only-overfit-r1-r2-r3/20200813-subject-02__20200813_154917__932122060857/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261122-five-examples-train-overfit-q0150/20200813-subject-02__20200813_154917__932122060857/iteration-150/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261122-five-examples-train-overfit-q0150/20200813-subject-02__20200813_154917__932122060857/iteration-150/reconstruction/reconstruction.json"
+        }
+      }
+    },
+    {
+      "id": "experiment-c",
+      "label": "Experiment C",
+      "color": "#06b6d4",
+      "metrics": {
+        "addAligned": {
+          "count": 72,
+          "mean": 1.5142717808485031,
+          "median": 0.7900597155094147
+        },
+        "objectAmodalIou": {
+          "count": 72,
+          "mean": 0.4932966319223245,
+          "median": 0.5141357779502869,
+          "scoredMean": 0.4932966319223245
+        },
+        "handAmodalIou": {
+          "count": 72,
+          "mean": 0.7180972074468931,
+          "median": 0.740060031414032,
+          "scoredMean": 0.7180972074468931
+        },
+        "cdH": {
+          "count": 72,
+          "mean": 3.031465503076712,
+          "median": 1.7425622940063477,
+          "scoredMean": 3.031465503076712
+        },
+        "objRel": {
+          "count": 71,
+          "mean": 5.055275876757125,
+          "median": 4.289847373962402
+        },
+        "wristTranslation": {
+          "count": 72,
+          "mean": 15.895284649398592,
+          "median": 14.279037475585938
+        },
+        "wristRotation": {
+          "count": 72,
+          "mean": 6.117907792329788,
+          "median": 5.3100690841674805
+        }
+      },
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-five-examples-rgb-only-overfit-r1-r2-r3/20200813-subject-02__20200813_154917__932122060857/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261122-five-examples-train-overfit-q0150/20200813-subject-02__20200813_154917__932122060857/five-examples-overfit-reconstruction/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261122-five-examples-train-overfit-q0150/20200813-subject-02__20200813_154917__932122060857/five-examples-overfit-reconstruction/reconstruction/reconstruction.json"
+        }
+      }
+    },
+    {
       "id": "rgb-only-overfit-r1",
-      "label": "a1",
+      "label": "D1",
       "color": "#f43f5e",
       "metrics": {
         "addAligned": {
@@ -127,7 +241,7 @@
     },
     {
       "id": "rgb-only-overfit-r2",
-      "label": "a2",
+      "label": "D2",
       "color": "#14b8a6",
       "metrics": {
         "addAligned": {
@@ -184,7 +298,7 @@
     },
     {
       "id": "rgb-only-overfit-r3",
-      "label": "a3",
+      "label": "D3",
       "color": "#3b82f6",
       "metrics": {
         "addAligned": {
@@ -241,7 +355,7 @@
     },
     {
       "id": "rgb-only-train-gt-assisted-overfit-r1",
-      "label": "B1",
+      "label": "E1",
       "color": "#a855f7",
       "metrics": {
         "addAligned": {
@@ -298,7 +412,7 @@
     },
     {
       "id": "rgb-only-train-gt-assisted-overfit-r2",
-      "label": "B2",
+      "label": "E2",
       "color": "#f59e0b",
       "metrics": {
         "addAligned": {
@@ -355,7 +469,7 @@
     },
     {
       "id": "rgb-only-train-gt-assisted-overfit-r3",
-      "label": "B3",
+      "label": "E3",
       "color": "#84cc16",
       "metrics": {
         "addAligned": {

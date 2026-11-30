@@ -30,6 +30,8 @@ COLLECTIONS = (
                 "config_dir": ROOT / "configs/examples",
                 "expected_baselines": ([
                     "input",
+                    "experiment-b",
+                    "experiment-c",
                     "rgb-only-overfit-r1",
                     "rgb-only-overfit-r2",
                     "rgb-only-overfit-r3",
