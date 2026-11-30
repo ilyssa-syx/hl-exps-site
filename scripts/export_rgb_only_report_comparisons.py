@@ -21,6 +21,7 @@ RUNS = (
     {
         "id": "rgb-only-overfit-r1",
         "label": "A1",
+        "dexycb_label": "D1",
         "ho3d_label": "RGB-only overfit R1",
         "color": "#f43f5e",
         "dexycb_eval": "rgb-only-5-case-overfit-repeat-1-q0138-dexycb-test",
@@ -29,6 +30,7 @@ RUNS = (
     {
         "id": "rgb-only-overfit-r2",
         "label": "A2",
+        "dexycb_label": "D2",
         "ho3d_label": "RGB-only overfit R2",
         "color": "#14b8a6",
         "dexycb_eval": "rgb-only-5-case-overfit-repeat-2-q0162-dexycb-test",
@@ -37,6 +39,7 @@ RUNS = (
     {
         "id": "rgb-only-overfit-r3",
         "label": "A3",
+        "dexycb_label": "D3",
         "ho3d_label": "RGB-only overfit R3",
         "color": "#3b82f6",
         "dexycb_eval": "rgb-only-5-case-overfit-repeat-3-q0168-dexycb-test",
@@ -45,6 +48,7 @@ RUNS = (
     {
         "id": "rgb-only-train-gt-assisted-overfit-r1",
         "label": "B1",
+        "dexycb_label": "E1",
         "color": "#a855f7",
         "dexycb_eval": (
             "rgb-only-5-case-train-gt-assisted-overfit-repeat-1-q0199-dexycb-test"
@@ -62,6 +66,7 @@ RUNS = (
     {
         "id": "rgb-only-train-gt-assisted-overfit-r2",
         "label": "B2",
+        "dexycb_label": "E2",
         "color": "#f59e0b",
         "dexycb_eval": (
             "rgb-only-5-case-train-gt-assisted-overfit-repeat-2-q0139-dexycb-test"
@@ -79,6 +84,7 @@ RUNS = (
     {
         "id": "rgb-only-train-gt-assisted-overfit-r3",
         "label": "B3",
+        "dexycb_label": "E3",
         "color": "#84cc16",
         "dexycb_eval": (
             "rgb-only-5-case-train-gt-assisted-overfit-repeat-3-q0175-dexycb-test"
@@ -315,8 +321,8 @@ def export_dataset(dataset: dict) -> int:
             object_name = groundtruth["objects"]["target_name"]
             frame_count = int(groundtruth["timeline"]["frame_count"])
             description = (
-                "DexYCB report test sequence comparing A1–A3 RGB-only repeats with "
-                "B1–B3 train-GT-assisted RGB-only repeats."
+                "DexYCB report test sequence comparing D1–D3 RGB-only repeats with "
+                "E1–E3 train-GT-assisted RGB-only repeats."
             )
         else:
             object_name = groundtruth["object"]["name"]
