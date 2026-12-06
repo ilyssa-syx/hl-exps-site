@@ -130,6 +130,9 @@ input[type="range"] { width: 100%; accent-color: var(--mint); }
 .metric-table tbody th i { display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; background: var(--baseline); box-shadow: 0 0 10px color-mix(in srgb, var(--baseline) 70%, transparent); }
 .metric-table td.best { color: var(--mint); background: rgba(98,224,197,.065); font-weight: 700; }
 .metric-note { margin: 13px 3px 1px; color: #68768b; font: 400 9px/1.6 "DM Mono"; }
+.native-metrics { margin-top: 28px; }
+.native-metric-table { min-width: 780px; }
+.coverage-note { margin: 0; padding: 12px 20px; border-top: 1px solid var(--line); color: var(--muted); font: 400 10px/1.6 "DM Mono"; }
 
 @media (max-width: 900px) {
   #app { grid-template-columns: 1fr; }

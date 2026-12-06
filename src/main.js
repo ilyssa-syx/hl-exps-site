@@ -1,6 +1,7 @@
 import "./style.css";
 import { Preview2D } from "./preview-2d.js";
 import { loadReconstruction } from "./reconstruction-data.js";
+import { comparisonMetrics, metricValue } from "./metrics.js";
 
 const base = import.meta.env.BASE_URL;
 const assetBase = import.meta.env.VITE_ASSET_BASE_URL || base;
@@ -75,7 +76,7 @@ const spiderCards = example.baselines.filter((item) => item.views.spider).map((i
   </article>`;
 }).join("");
 
-const metricColumns = [
+const metricColumns = comparisonMetrics([
   { label: "ADD-S", unit: "cm", direction: "min", value: (m) => m.addAligned.mean },
   { label: "Object amodal IoU", unit: "", direction: "max", value: (m) => m.objectAmodalIou.mean, digits: 4 },
   { label: "Hand amodal IoU", unit: "", direction: "max", value: (m) => m.handAmodalIou.mean, digits: 4 },
@@ -85,21 +86,29 @@ const metricColumns = [
   { label: "Obj-rel", unit: "cm", direction: "min", value: (m) => m.objRel.mean },
   { label: "Wrist trans.", unit: "mm", direction: "min", value: (m) => m.wristTranslation.mean },
   { label: "Wrist rot.", unit: "deg", direction: "min", value: (m) => m.wristRotation.mean },
-].filter((metric) => example.baselines.every((item) => {
-  try { return Number.isFinite(metric.value(item.metrics)); } catch { return false; }
-}));
-const metricBest = metricColumns.map((metric) => {
-  const values = example.baselines.map((item) => metric.value(item.metrics));
-  return metric.direction === "max" ? Math.max(...values) : Math.min(...values);
-});
+], example.baselines);
 const metricTable = `<div class="metric-scroll"><table class="metric-table">
   <thead><tr><th>Baseline</th>${metricColumns.map((metric) => `<th>${metric.label}<small>${metric.direction === "max" ? "↑" : "↓"}${metric.unit ? ` · ${metric.unit}` : ""}</small></th>`).join("")}</tr></thead>
   <tbody>${example.baselines.map((item) => `<tr data-baseline="${item.id}" style="--baseline:${colors[item.id]}">
-    <th><i></i>${item.label}</th>${metricColumns.map((metric, index) => {
-      const value = metric.value(item.metrics);
-      return `<td class="${value === metricBest[index] ? "best" : ""}">${value.toFixed(metric.digits ?? 3)}</td>`;
+    <th><i></i>${item.label}</th>${metricColumns.map((metric) => {
+      const value = metricValue(metric, item);
+      if (!Number.isFinite(value)) return `<td title="${item.metricNote || "Not evaluated"}">—</td>`;
+      return `<td class="${value === metric.best ? "best" : ""}">${value.toFixed(metric.digits ?? 3)}</td>`;
     }).join("")}</tr>`).join("")}</tbody>
 </table></div><p class="metric-note">${example.metricNote || catalog.metricNote || "Per-sequence means from evaluation v12. Missing eligible hand predictions score 0 in scored metrics; raw means include evaluated frames only."}${example.unavailableBaselines?.length ? ` Unavailable: ${example.unavailableBaselines.map((item) => item.label).join(", ")}.` : ""}</p>`;
+const nativeMetricTables = example.baselines.filter((item) => item.nativeMetrics).map((item) => {
+  const native = item.nativeMetrics;
+  return `<section class="native-metrics" data-baseline-panel="${item.id}" style="--baseline:${colors[item.id]}">
+    <div class="metrics-heading"><h2>${native.label}</h2><p>${native.frameCount} reconstructed frames</p></div>
+    <div class="metric-scroll"><table class="metric-table native-metric-table">
+      <thead><tr><th>Baseline</th>${native.columns.map((column) => `<th>${column.label}<small>${column.unit}</small></th>`).join("")}</tr></thead>
+      <tbody><tr><th><i></i>${item.label}</th>${native.columns.map((column) => `<td>${column.value.toFixed(3)}</td>`).join("")}</tr></tbody>
+    </table></div><p class="metric-note">${native.note} ${item.metricNote || ""}</p>
+  </section>`;
+}).join("");
+const coverageNotes = example.baselines.filter((item) => item.coverageNote).map((item) =>
+  `<p class="coverage-note" data-baseline-panel="${item.id}">${item.coverageNote}</p>`
+).join("");
 
 document.querySelector("#app").innerHTML = `
   <aside class="sidebar">
@@ -138,9 +147,11 @@ document.querySelector("#app").innerHTML = `
       </div>
       ${spiderCards ? `<div class="panel" data-panel="spider" hidden><div class="spider-stack">${spiderCards}</div><p class="spider-empty" hidden>No successful SPIDER rollout for the selected baselines.</p></div>` : ""}
       <div class="transport"><button id="play" aria-label="Play sequence">▶</button><span id="frame">000 / ${String(example.frameCount - 1).padStart(3, "0")}</span><input id="timeline" type="range" min="0" max="${example.frameCount - 1}" value="0" aria-label="Sequence frame" /><span id="time">0.00 s</span></div>
+      ${coverageNotes}
       ${isSegment || example.hideMetrics ? "" : `<div class="metrics-inline">
         <div class="metrics-heading"><div><div class="eyebrow">${example.metricLabel || catalog.metricLabel || "Evaluation v12"}</div><h2>Per-sequence metrics</h2></div><p>Mean performance for this sequence across the selected baselines.</p></div>
         ${metricTable}
+        ${nativeMetricTables}
       </div>`}
     </section>
   </main>`;
@@ -197,6 +208,9 @@ function updateBaselineControls() {
   document.querySelectorAll("[data-baseline]").forEach((control) => {
     if (control.matches("button")) control.setAttribute("aria-pressed", String(selected.has(control.dataset.baseline)));
     if (control.matches("tr")) control.hidden = !selected.has(control.dataset.baseline);
+  });
+  document.querySelectorAll("[data-baseline-panel]").forEach((panel) => {
+    panel.hidden = !selected.has(panel.dataset.baselinePanel);
   });
 }
 

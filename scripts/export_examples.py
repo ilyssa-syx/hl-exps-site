@@ -92,6 +92,7 @@ COLLECTIONS = (
             },
             {
                 "config_dir": ROOT / "configs/DEXYCB_REPORT_TEST/examples",
+                "optional_baselines": ["choir"],
                 "expected_baselines": ([
                     "rgb-only-overfit-r1",
                     "rgb-only-overfit-r2",
@@ -141,7 +142,7 @@ COLLECTIONS = (
                 {"dataset": "DexYCB", "split": "test", "title": "dexycb-test"},
                 {"dataset": "OakInk", "split": "test", "title": "oakink-sp0-GT-texture-11-test"},
                 {"dataset": "HO3D v3", "split": "test", "title": "HO3D_v3-TEST"},
-                {"dataset": "DexYCB report", "split": "report test", "title": "DexYCB report test · RGB-only repeats"},
+                {"dataset": "DexYCB report", "split": "report test", "title": "DexYCB report test · D1–D3 / E1–E3 / CHOIR"},
                 {"dataset": "HO3D report stride-5", "split": "report test stride-5", "title": "HO3D report test · stride 5 · RGB-only repeats"},
             ],
             "relatedCatalogs": [],
@@ -231,14 +232,21 @@ def export_collection(collection: dict) -> int:
             if not isinstance(payload["fps"], (int, float)) or payload["fps"] <= 0:
                 raise ValueError(f"{path}: fps must be positive")
             baseline_ids = [item.get("id") for item in payload["baselines"]]
-            if baseline_ids not in group["expected_baselines"]:
+            optional_ids = group.get("optional_baselines", [])
+            required_ids = [item for item in baseline_ids if item not in optional_ids]
+            extra_ids = [item for item in baseline_ids if item in optional_ids]
+            if (
+                required_ids not in group["expected_baselines"]
+                or len(baseline_ids) != len(set(baseline_ids))
+                or baseline_ids != required_ids + extra_ids
+            ):
                 raise ValueError(f"{path}: unexpected baselines {baseline_ids}")
             unavailable_ids = [
                 item.get("id") for item in payload.get("unavailableBaselines", [])
             ]
             if unavailable_ids:
                 complete_ids = list(group["expected_baselines"][0])
-                if baseline_ids + unavailable_ids != complete_ids:
+                if required_ids + unavailable_ids != complete_ids:
                     raise ValueError(
                         f"{path}: unavailable baselines do not complete {complete_ids}"
                     )
@@ -246,6 +254,16 @@ def export_collection(collection: dict) -> int:
                 metrics = baseline.get("metrics")
                 metric_keys = set(metrics) if isinstance(metrics, dict) else set()
                 if payload.get("hideMetrics") and metrics is None:
+                    continue
+                if metrics is None and baseline.get("metricStatus") == "not-evaluated":
+                    if not baseline.get("metricNote"):
+                        raise ValueError(f"{path}: unevaluated baseline needs a metricNote")
+                    native = baseline.get("nativeMetrics")
+                    if native is not None and (
+                        not isinstance(native, dict) or not native.get("columns")
+                        or any(not isinstance(c.get("value"), (int, float)) for c in native["columns"])
+                    ):
+                        raise ValueError(f"{path}: invalid native metrics")
                     continue
                 if (
                     not isinstance(metrics, dict)

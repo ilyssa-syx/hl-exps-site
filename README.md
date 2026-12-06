@@ -47,14 +47,22 @@ the legacy test galleries:
 
 - **DexYCB report test** contains 20 RGB-only sequences with D1–D3 and the
   train-GT-assisted E1–E3 repeats. E3 has frozen predictions for 18 sequences;
-  its two missing predictions are shown as unavailable rather than synthesized;
+  its two missing predictions are shown as unavailable rather than synthesized.
+  These pages also include **CHOIR**, using RGB and the first-frame GT object
+  mask, from `dexycb20-raw-firstmask-20261206`;
 - **HO3D report test · stride 5** contains 18 RGB-only sequences with R1, R2,
   and R3, exporting only every fifth source frame while playing the sampled
   timeline at 30 FPS.
 
 These RGB-only datasets have no initial reconstruction, so their pages use the
-input RGB as the visualization background and expose only the three run results
+input RGB as the visualization background and expose the available run results
 as toggleable reconstruction layers.
+
+The CHOIR export preserves the complete original 1,456-frame report timeline.
+Its final predictions cover 1,281 frames; the other 175 frames have no CHOIR
+geometry. Its native in-the-wild metrics appear in a separate table. CHOIR's
+evaluation-v12 cells remain unavailable until that evaluator is run; existing
+D/E metrics retain their columns and best-score highlighting.
 
 ## Development
 
@@ -111,6 +119,47 @@ https://ilyssa-syx.github.io/hl-exps-site/samples/<sample-id>/
 Generated videos and geometry bundles belong in object storage, not Git.
 `scripts/export_reconstruction.py` converts `hand_results.npz`, the object mesh,
 camera intrinsics, and object poses into browser-readable typed-array buffers.
+
+### Import CHOIR report20 results
+
+Use Python 3.10+ with `numpy`, `trimesh`, and `Pillow`. Supply the batch manifest
+explicitly; neither the browser nor the deployment build needs the CHOIR source
+checkout or its model environments. `--run-root` can override the run location
+recorded in the manifest.
+
+```bash
+python3 scripts/export_choir.py --manifest /path/to/choir-batch/manifest.json
+npm run build
+python3 scripts/publish_r2.py --dry-run
+python3 scripts/publish_r2.py
+```
+
+The converter updates the existing 20 `configs/DEXYCB_REPORT_TEST/examples`
+configs and stages a versioned release under
+`r2_assets/experiments/20261206-choir-dexycb-report20-v1/`. It reads final PLY
+meshes directly, checks every exported object pose against its final mesh,
+rescales predicted intrinsics to the source RGB dimensions, and composes the
+RGB-crop and selected-MANO-interval frame mappings. It supports both hand sides
+without decoding or mirroring MANO again. Source-frame coverage and native
+metric provenance accompany the geometry in R2. Existing published RGB videos
+are reused.
+
+After replacing D/E configs with `export:rgb-only-report-comparisons`, rerun the
+CHOIR converter to restore the extra layer. Repeating the CHOIR import replaces
+the same layer rather than adding duplicates. Use a new `--release` name when
+publishing changed geometry, since R2 assets use immutable cache headers.
+
+Upload R2 assets before deploying the updated frontend through the existing
+GitHub Pages workflow. Deployment requires outbound network access, the
+`hl-exps-r2` AWS profile, AWS CLI, and GitHub push access. Do not commit
+`r2_assets/` or credentials.
+
+Converter and metric-display regressions can be checked with:
+
+```bash
+python3 -m unittest discover -s scripts/tests
+node --test scripts/tests/test_metrics.mjs
+```
 
 `baselines[].views.overlay2d.rgb` is required for real samples. It points to either a
 published input RGB video or, in a future schema revision, an RGB image

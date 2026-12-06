@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "dexycb-report--20201002-subject-08__20201002_105558__836212060125",
   "label": "20201002-subject-08 / 20201002_105558 / 836212060125",
-  "description": "DexYCB report test sequence comparing D1\u2013D3 RGB-only repeats with E1\u2013E3 train-GT-assisted RGB-only repeats.",
+  "description": "DexYCB report test sequence comparing D1\u2013D3 RGB-only repeats, E1\u2013E3 train-GT-assisted RGB-only repeats, and CHOIR (RGB + first-frame GT object mask).",
   "dataset": "DexYCB report",
   "split": "report test",
   "objectName": "006_mustard_bottle",
@@ -348,6 +348,76 @@
           "count": 12,
           "mean": 5.278986692428589,
           "median": 4.0895843505859375
+        }
+      }
+    },
+    {
+      "id": "choir",
+      "label": "CHOIR",
+      "color": "#f97316",
+      "metricStatus": "not-evaluated",
+      "metricNote": "CHOIR has not been evaluated with the site's evaluation-v12 scorer.",
+      "nativeMetrics": {
+        "label": "CHOIR in-the-wild metrics",
+        "frameCount": 59,
+        "columns": [
+          {
+            "label": "Object mask IoU",
+            "unit": "%",
+            "value": 81.6191871287459
+          },
+          {
+            "label": "Penetration ratio",
+            "unit": "ratio",
+            "value": 0.1100771208226221
+          },
+          {
+            "label": "Hand\u2013object distance",
+            "unit": "cm",
+            "value": 0.04586302703597196
+          },
+          {
+            "label": "Hand acceleration",
+            "unit": "cm/frame^2",
+            "value": 0.48535746335983276
+          },
+          {
+            "label": "Object acceleration",
+            "unit": "cm/frame^2",
+            "value": 0.27606722712516785
+          }
+        ],
+        "note": "CHOIR's native protocol, separate from evaluation v12. Object mask IoU uses predicted amodal masks, not GT silhouettes. Distance and penetration use interaction frames; acceleration uses the reconstructed timeline.",
+        "provenance": {
+          "tag": "demo-data-v1",
+          "tag_ref": "1f3af8b1cac2a636381dc95544894bd40246e609",
+          "files": [
+            {
+              "file": "compute_hold_mesh_metrics.py",
+              "git_blob_sha1": "847ecf6ecd888e40f53496f755aeeb6633f73eae",
+              "sha256": "c320236893391b04c5a318afcc6268a11377a02f45f1296f4c8a500b229f3212",
+              "source": "https://github.com/hxwork/CHOIR/blob/demo-data-v1/stage3_temporal_optimization/diffusion-vas/compute_hold_mesh_metrics.py"
+            },
+            {
+              "file": "in_the_wild_metric.py",
+              "git_blob_sha1": "abd3cf50b813820bcdb4b8445944b2e89ae8c56a",
+              "sha256": "91331b9ccd4f305142230ba4fea084dbd7b5973cc3c6ee91e5588206b3715db3",
+              "source": "https://github.com/hxwork/CHOIR/blob/demo-data-v1/stage3_temporal_optimization/diffusion-vas/in_the_wild_metric.py"
+            }
+          ]
+        }
+      },
+      "coverageNote": "CHOIR: 59/74 source frames reconstructed. Missing frames show no CHOIR overlay. Input: RGB + first-frame GT object mask.",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201002-subject-08__20201002_105558__836212060125/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261206-choir-dexycb-report20-v1/20201002-subject-08__20201002_105558__836212060125/choir/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261206-choir-dexycb-report20-v1/20201002-subject-08__20201002_105558__836212060125/choir/reconstruction/reconstruction.json"
         }
       }
     }

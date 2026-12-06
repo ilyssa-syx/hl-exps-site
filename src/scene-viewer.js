@@ -79,6 +79,7 @@ export class SceneViewer {
     handGeometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(data.metadata.hand.vertexCount * 3), 3));
     handGeometry.setIndex(new THREE.BufferAttribute(data.handFaces, 1));
     layer.hand = new THREE.Mesh(handGeometry, this.material(layer.color, 0.76));
+    layer.hand.frustumCulled = false;
     layer.group.add(layer.hand);
     const objectGeometry = new THREE.BufferGeometry();
     objectGeometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(data.objectVertices), 3));
@@ -98,21 +99,23 @@ export class SceneViewer {
 
   updateLayer(layer, frame) {
     const { metadata, handVertices, objectPoses } = layer.data;
+    layer.hand.visible = metadata.hand.valid[frame];
+    layer.object.visible = metadata.object.valid[frame];
     const positions = layer.hand.geometry.attributes.position.array;
     const offset = frame * metadata.hand.vertexCount * 3;
-    for (let index = 0; index < positions.length; index += 3) {
-      positions[index] = handVertices[offset + index];
-      positions[index + 1] = -handVertices[offset + index + 1];
-      positions[index + 2] = -handVertices[offset + index + 2];
+    if (layer.hand.visible) {
+      for (let index = 0; index < positions.length; index += 3) {
+        positions[index] = handVertices[offset + index];
+        positions[index + 1] = -handVertices[offset + index + 1];
+        positions[index + 2] = -handVertices[offset + index + 2];
+      }
+      layer.hand.geometry.attributes.position.needsUpdate = true;
+      layer.hand.geometry.computeVertexNormals();
     }
-    layer.hand.visible = metadata.hand.valid[frame];
-    layer.hand.geometry.attributes.position.needsUpdate = true;
-    layer.hand.geometry.computeVertexNormals();
     const pose = objectPoses.subarray(frame * 16, frame * 16 + 16);
     const cameraFromObject = new THREE.Matrix4().set(...pose);
     const webglFromCamera = new THREE.Matrix4().set(1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1);
     layer.object.matrix.copy(webglFromCamera.multiply(cameraFromObject));
-    layer.object.visible = metadata.object.valid[frame];
   }
 
   setVisible(ids) {
@@ -131,6 +134,7 @@ export class SceneViewer {
     if (frame === this.currentFrame) return;
     this.currentFrame = frame;
     for (const layer of this.layers.values()) if (layer.data) this.updateLayer(layer, this.frameFor(layer.data.metadata));
+    if (this.pendingFit) { this.fitCamera(); return; }
     this.render();
   }
 
@@ -139,9 +143,15 @@ export class SceneViewer {
     this.root.updateMatrixWorld(true);
     const bounds = new THREE.Box3();
     for (const layer of this.layers.values()) {
-      if (this.visible.has(layer.id) && layer.group) bounds.expandByObject(layer.group);
+      if (!this.visible.has(layer.id) || !layer.group) continue;
+      for (const mesh of [layer.hand, layer.object]) {
+        if (!mesh.visible) continue;
+        mesh.geometry.computeBoundingBox();
+        bounds.expandByObject(mesh);
+      }
     }
-    if (bounds.isEmpty()) { this.render(); return; }
+    this.pendingFit = bounds.isEmpty();
+    if (this.pendingFit) { this.render(); return; }
     const center = bounds.getCenter(new THREE.Vector3());
     const sphere = bounds.getBoundingSphere(new THREE.Sphere());
     const radius = Math.max(sphere.radius, 0.05);
