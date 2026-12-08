@@ -107,7 +107,10 @@ def fit_object_pose(vertices: np.ndarray, target: np.ndarray) -> tuple[np.ndarra
     return pose, error
 
 
-def export_sequence(record: dict, run_root: Path, output: Path, manifest_digest: str) -> dict:
+def export_sequence(record: dict, run_root: Path, output: Path, manifest_digest: str,
+                    source_stride: int = 1) -> dict:
+    if source_stride < 1:
+        raise ValueError("source stride must be positive")
     sequence = run_root / "output" / record["video_id"]
     status = read_json(run_root / "status" / f"{record['video_id']}.hand.json")
     side = status["selected_hand_side"]
@@ -129,24 +132,29 @@ def export_sequence(record: dict, run_root: Path, output: Path, manifest_digest:
     first_hand, hand_faces = load_mesh(hand_paths[0])
     first_object, object_faces = load_mesh(object_paths[0])
     object_vertices = (first_object - first_object.mean(axis=0)).astype("<f4")
-    count = record["frame_count"]
+    timeline = list(range(0, record["frame_count"], source_stride))
+    positions = {source: index for index, source in enumerate(timeline)}
+    selected = [(source, hand, obj) for source, hand, obj in zip(frames, hand_paths, object_paths)
+                if source in positions]
+    count = len(timeline)
     # Missing frames are finite placeholders, hidden by explicit validity masks.
     hand_vertices = np.zeros((count, len(first_hand), 3), dtype="<f4")
     object_poses = np.tile(np.eye(4, dtype="<f4"), (count, 1, 1))
     valid = np.zeros(count, dtype=bool)
     max_error = 0.0
-    for source, hand_path, object_path in zip(frames, hand_paths, object_paths):
+    for source, hand_path, object_path in selected:
+        position = positions[source]
         hand, faces_h = load_mesh(hand_path)
         obj, faces_o = load_mesh(object_path)
         if hand.shape != first_hand.shape or obj.shape != first_object.shape:
             raise ValueError("final mesh vertex counts change across frames")
         if not np.array_equal(faces_h, hand_faces) or not np.array_equal(faces_o, object_faces):
             raise ValueError("final mesh topology changes across frames")
-        hand_vertices[source] = hand
+        hand_vertices[position] = hand
         pose, error = fit_object_pose(object_vertices, obj)
-        object_poses[source] = pose
+        object_poses[position] = pose
         max_error = max(max_error, error)
-        valid[source] = True
+        valid[position] = True
 
     output.mkdir(parents=True, exist_ok=True)
     arrays = {
@@ -159,14 +167,15 @@ def export_sequence(record: dict, run_root: Path, output: Path, manifest_digest:
     for filename, array in arrays.items():
         (output / filename).write_bytes(array.tobytes(order="C"))
     coverage = {
-        "sourceFrameCount": count, "predictionFrameCount": len(frames),
-        "missingFrameCount": count - len(frames), "outputToSourceFrame": frames,
+        "sourceFrameCount": count, "predictionFrameCount": len(selected),
+        "missingFrameCount": count - len(selected),
+        "outputToSourceFrame": [source for source, _, _ in selected],
         "handSide": side, "maxObjectVertexErrorMeters": max_error,
     }
     metadata = {
         "schemaVersion": 1,
         "coordinateConvention": "opencv-camera-x-right-y-down-z-forward-meters",
-        "frameCount": count, "sourceFrameIndices": list(range(count)),
+        "frameCount": count, "sourceFrameIndices": timeline,
         "imageWidth": record["width"], "imageHeight": record["height"],
         "intrinsics": intrinsics_for_source(sequence, record["width"], record["height"]).tolist(),
         "hand": {

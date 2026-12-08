@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "ho3d-report-stride5--SMu40",
   "label": "SMu40",
-  "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+  "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR.",
   "dataset": "HO3D report stride-5",
   "split": "report test stride-5",
   "objectName": "025_mug",
@@ -318,6 +318,26 @@
           "count": 205,
           "mean": 19.716930947652678,
           "median": 16.969284057617188
+        }
+      }
+    },
+    {
+      "id": "choir",
+      "label": "CHOIR",
+      "color": "#f97316",
+      "metricStatus": "not-evaluated",
+      "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+      "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu40/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SMu40/choir/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SMu40/choir/reconstruction/reconstruction.json"
         }
       }
     }

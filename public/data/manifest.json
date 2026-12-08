@@ -29879,7 +29879,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--ABF12",
       "label": "ABF12",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR and AGILE.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "021_bleach_cleanser",
@@ -30197,6 +30197,46 @@
               "median": 24.942463874816895
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ABF12/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ABF12/choir/reconstruction/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "agile",
+          "label": "AGILE",
+          "color": "#06b6d4",
+          "metricStatus": "not-evaluated",
+          "metricNote": "AGILE has not been evaluated with the site's report evaluator.",
+          "coverageNote": "AGILE: 205/205 stride-5 frames. Input: AGILE prepared RGBD inputs.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ABF12/agile/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ABF12/agile/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "RGB-only report evaluation",
@@ -30206,7 +30246,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--ABF14",
       "label": "ABF14",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR and AGILE.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "021_bleach_cleanser",
@@ -30524,6 +30564,46 @@
               "median": 40.05839157104492
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ABF14/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ABF14/choir/reconstruction/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "agile",
+          "label": "AGILE",
+          "color": "#06b6d4",
+          "metricStatus": "not-evaluated",
+          "metricNote": "AGILE has not been evaluated with the site's report evaluator.",
+          "coverageNote": "AGILE: 205/205 stride-5 frames. Input: AGILE prepared RGBD inputs.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ABF14/agile/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ABF14/agile/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "RGB-only report evaluation",
@@ -30533,7 +30613,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--BB12",
       "label": "BB12",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "011_banana",
@@ -30851,6 +30931,26 @@
               "median": 25.047369956970215
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/BB12/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/BB12/choir/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "RGB-only report evaluation",
@@ -30860,7 +30960,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--BB13",
       "label": "BB13",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR and AGILE.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "011_banana",
@@ -31176,6 +31276,46 @@
               "count": 192,
               "mean": 22.703433064122994,
               "median": 20.185786247253418
+            }
+          }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/BB13/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/BB13/choir/reconstruction/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "agile",
+          "label": "AGILE",
+          "color": "#06b6d4",
+          "metricStatus": "not-evaluated",
+          "metricNote": "AGILE has not been evaluated with the site's report evaluator.",
+          "coverageNote": "AGILE: 205/205 stride-5 frames. Input: AGILE prepared RGBD inputs.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/BB13/agile/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/BB13/agile/reconstruction/reconstruction.json"
             }
           }
         }
@@ -31514,7 +31654,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--GPMF14",
       "label": "GPMF14",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR and AGILE.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "010_potted_meat_can",
@@ -31832,6 +31972,46 @@
               "median": 24.194820404052734
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/GPMF14/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/GPMF14/choir/reconstruction/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "agile",
+          "label": "AGILE",
+          "color": "#06b6d4",
+          "metricStatus": "not-evaluated",
+          "metricNote": "AGILE has not been evaluated with the site's report evaluator.",
+          "coverageNote": "AGILE: 205/205 stride-5 frames. Input: AGILE prepared RGBD inputs.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/GPMF14/agile/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/GPMF14/agile/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "RGB-only report evaluation",
@@ -31841,7 +32021,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--GSF13",
       "label": "GSF13",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "037_scissors",
@@ -32159,6 +32339,26 @@
               "median": 21.079021453857422
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF13/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/GSF13/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/GSF13/choir/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "RGB-only report evaluation",
@@ -32168,7 +32368,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--GSF14",
       "label": "GSF14",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "037_scissors",
@@ -32486,6 +32686,26 @@
               "median": 34.49293899536133
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 202/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/GSF14/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/GSF14/choir/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "RGB-only report evaluation",
@@ -32495,7 +32715,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--MC1",
       "label": "MC1",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR and AGILE.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "003_cracker_box",
@@ -32813,6 +33033,46 @@
               "median": 23.899731636047363
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 180/180 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC1/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/MC1/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/MC1/choir/reconstruction/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "agile",
+          "label": "AGILE",
+          "color": "#06b6d4",
+          "metricStatus": "not-evaluated",
+          "metricNote": "AGILE has not been evaluated with the site's report evaluator.",
+          "coverageNote": "AGILE: 180/180 stride-5 frames. Input: AGILE prepared RGBD inputs.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC1/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/MC1/agile/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/MC1/agile/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "RGB-only report evaluation",
@@ -32822,7 +33082,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--MC4",
       "label": "MC4",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR and AGILE.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "003_cracker_box",
@@ -33088,6 +33348,46 @@
               "median": 36.571550369262695
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 180/180 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC4/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/MC4/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/MC4/choir/reconstruction/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "agile",
+          "label": "AGILE",
+          "color": "#06b6d4",
+          "metricStatus": "not-evaluated",
+          "metricNote": "AGILE has not been evaluated with the site's report evaluator.",
+          "coverageNote": "AGILE: 180/180 stride-5 frames. Input: AGILE prepared RGBD inputs.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC4/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/MC4/agile/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/MC4/agile/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "unavailableBaselines": [
@@ -33105,7 +33405,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--MDF12",
       "label": "MDF12",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "035_power_drill",
@@ -33423,6 +33723,26 @@
               "median": 15.904424667358398
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MDF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/MDF12/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/MDF12/choir/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "RGB-only report evaluation",
@@ -33432,7 +33752,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--MDF14",
       "label": "MDF14",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "035_power_drill",
@@ -33750,6 +34070,26 @@
               "median": 19.564613342285156
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MDF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/MDF14/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/MDF14/choir/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "RGB-only report evaluation",
@@ -33759,7 +34099,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--SM2",
       "label": "SM2",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR and AGILE.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "006_mustard_bottle",
@@ -34025,6 +34365,46 @@
               "median": 23.909871101379395
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 180/180 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM2/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SM2/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SM2/choir/reconstruction/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "agile",
+          "label": "AGILE",
+          "color": "#06b6d4",
+          "metricStatus": "not-evaluated",
+          "metricNote": "AGILE has not been evaluated with the site's report evaluator.",
+          "coverageNote": "AGILE: 180/180 stride-5 frames. Input: AGILE prepared RGBD inputs.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM2/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SM2/agile/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SM2/agile/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "unavailableBaselines": [
@@ -34042,7 +34422,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--SM4",
       "label": "SM4",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR and AGILE.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "006_mustard_bottle",
@@ -34360,6 +34740,46 @@
               "median": 17.535696029663086
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 180/180 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM4/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SM4/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SM4/choir/reconstruction/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "agile",
+          "label": "AGILE",
+          "color": "#06b6d4",
+          "metricStatus": "not-evaluated",
+          "metricNote": "AGILE has not been evaluated with the site's report evaluator.",
+          "coverageNote": "AGILE: 180/180 stride-5 frames. Input: AGILE prepared RGBD inputs.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM4/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SM4/agile/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SM4/agile/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "RGB-only report evaluation",
@@ -34369,7 +34789,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--SMu1",
       "label": "SMu1",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "025_mug",
@@ -34687,6 +35107,26 @@
               "median": 15.314111709594727
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu1/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SMu1/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SMu1/choir/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "RGB-only report evaluation",
@@ -34696,7 +35136,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--SMu40",
       "label": "SMu40",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "025_mug",
@@ -35014,6 +35454,26 @@
               "median": 16.969284057617188
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu40/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SMu40/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SMu40/choir/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "RGB-only report evaluation",
@@ -35023,7 +35483,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--ShSu10",
       "label": "ShSu10",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "004_sugar_box",
@@ -35341,6 +35801,26 @@
               "median": 8.668924331665039
             }
           }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ShSu10/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ShSu10/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ShSu10/choir/reconstruction/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "RGB-only report evaluation",
@@ -35350,7 +35830,7 @@
       "schemaVersion": 2,
       "id": "ho3d-report-stride5--ShSu12",
       "label": "ShSu12",
-      "description": "HO3D report test sequence comparing A1\u2013A3 RGB-only repeats with B1\u2013B3 train-GT-assisted RGB-only repeats on stride-5 frames.",
+      "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR and AGILE.",
       "dataset": "HO3D report stride-5",
       "split": "report test stride-5",
       "objectName": "004_sugar_box",
@@ -35666,6 +36146,46 @@
               "count": 194,
               "mean": 16.8841866881577,
               "median": 15.515475749969482
+            }
+          }
+        },
+        {
+          "id": "choir",
+          "label": "CHOIR",
+          "color": "#f97316",
+          "metricStatus": "not-evaluated",
+          "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+          "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ShSu12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ShSu12/choir/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ShSu12/choir/reconstruction/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "agile",
+          "label": "AGILE",
+          "color": "#06b6d4",
+          "metricStatus": "not-evaluated",
+          "metricNote": "AGILE has not been evaluated with the site's report evaluator.",
+          "coverageNote": "AGILE: 205/205 stride-5 frames. Input: AGILE prepared RGBD inputs.",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ShSu12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ShSu12/agile/reconstruction/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/ShSu12/agile/reconstruction/reconstruction.json"
             }
           }
         }

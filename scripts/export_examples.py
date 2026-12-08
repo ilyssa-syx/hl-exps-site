@@ -110,6 +110,7 @@ COLLECTIONS = (
             },
             {
                 "config_dir": ROOT / "configs/HO3D_REPORT_STRIDE5_TEST/examples",
+                "optional_baselines": ["choir", "agile"],
                 "expected_baselines": ([
                     "rgb-only-overfit-r1",
                     "rgb-only-overfit-r2",

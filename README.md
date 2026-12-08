@@ -52,7 +52,8 @@ the legacy test galleries:
   mask, from `dexycb20-raw-firstmask-20261206`;
 - **HO3D report test · stride 5** contains 18 RGB-only sequences with R1, R2,
   and R3, exporting only every fifth source frame while playing the sampled
-  timeline at 30 FPS.
+  timeline at 30 FPS. Completed CHOIR (17 sequences) and AGILE (9 sequences)
+  reconstructions are additional toggleable layers on these same pages.
 
 These RGB-only datasets have no initial reconstruction, so their pages use the
 input RGB as the visualization background and expose the available run results
@@ -160,6 +161,33 @@ Converter and metric-display regressions can be checked with:
 python3 -m unittest discover -s scripts/tests
 node --test scripts/tests/test_metrics.mjs
 ```
+
+### Import completed HO3D CHOIR and AGILE results
+
+```bash
+python3 scripts/export_ho3d_baselines.py \
+  --choir-manifest /path/to/choir-dense-rgb-batch/manifest.json \
+  --agile-batch /path/to/agile-batch \
+  --agile-results /path/to/extracted-results
+npm run build
+```
+
+The importer requires NumPy, trimesh and Pillow. The AGILE results directory
+contains `SCENE/bundle/{result.json,geometry.npz,object.glb}` from each successful
+`SCENE-complete.json` archive. Only completed sequences are imported. CHOIR's
+dense final meshes are sampled by original frame IDs `0,5,10,...`; AGILE's saved
+stride-5 frames retain their original IDs without being sampled again. Both
+layers match the existing sampled RGB timeline and 30 FPS presentation. Missing
+predictions remain hidden, including three sampled frames in CHOIR GSF14.
+AGILE's saved camera-space hand geometry and scale-baked textured object are
+preserved. Site report metrics remain unavailable until that evaluator is run.
+Existing A/B metrics are retained.
+
+Assets are staged under
+`r2_assets/experiments/20261208-ho3d-choir-agile-stride5-v1/`; the release's
+`export-summary.json` records per-method sequence and source-frame coverage.
+Use a new `--release` when publishing changed outputs. Upload this directory
+with its matching R2 prefix before deploying updated page configs.
 
 `baselines[].views.overlay2d.rgb` is required for real samples. It points to either a
 published input RGB video or, in a future schema revision, an RGB image

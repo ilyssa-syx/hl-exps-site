@@ -74,6 +74,16 @@ class ChoirExportTest(unittest.TestCase):
                 actual = trimesh.transform_points(canonical, poses[source_frame])
                 np.testing.assert_allclose(actual, obj.vertices + [0.01 * output_frame, 0, 0], atol=1e-7)
 
+            # Sample original frame IDs, not positions in the cropped prediction.
+            sampled = root / "stride3"
+            coverage = export_sequence(record, root, sampled, "manifest-test", source_stride=3)
+            metadata = json.loads((sampled / "reconstruction.json").read_text())
+            self.assertEqual(metadata["sourceFrameIndices"], [0, 3])
+            self.assertEqual(coverage["outputToSourceFrame"], [3])
+            self.assertEqual(metadata["hand"]["valid"], [False, True])
+            vertices = np.fromfile(sampled / "hand-vertices.bin", dtype="<f4").reshape(2, -1, 3)
+            np.testing.assert_allclose(vertices[1], hand.vertices + [0.01, 0, 0], atol=1e-7)
+
     def test_non_affine_object_deformation_is_rejected(self):
         vertices = trimesh.creation.icosphere(subdivisions=0).vertices
         target = vertices.copy()
