@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "ho3d-report-stride5--BB13",
   "label": "BB13",
-  "description": "HO3D report test sequence comparing A1\u2013A3 and B1\u2013B3 on stride-5 frames, with CHOIR and AGILE.",
+  "description": "Report test comparison of AdaDex, 5 refine 1/2/3 and 5 refine parallel 1/2/3, with CHOIR and AGILE.",
   "dataset": "HO3D report stride-5",
   "split": "report test stride-5",
   "objectName": "011_banana",
@@ -10,8 +10,93 @@
   "frameCount": 205,
   "baselines": [
     {
-      "id": "rgb-only-overfit-r1",
-      "label": "RGB-only overfit R1",
+      "id": "adadex",
+      "label": "AdaDex",
+      "color": "#ec4899",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/adadex/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/adadex/reconstruction/reconstruction.json"
+        }
+      },
+      "metricStatus": "not-evaluated",
+      "metricNote": "Evaluated with the official paper-metric protocol below; legacy evaluation-v12 metrics are unavailable.",
+      "nativeMetrics": {
+        "label": "Report paper metrics",
+        "frameCount": 205,
+        "columns": [
+          {
+            "label": "MPJPE",
+            "unit": "mm",
+            "value": 4.499618053436279
+          },
+          {
+            "label": "CD",
+            "unit": "cm\u00b2",
+            "value": 1.869938019762437
+          },
+          {
+            "label": "CD_h",
+            "unit": "cm\u00b2",
+            "value": 11789.746008521173
+          },
+          {
+            "label": "F5",
+            "unit": "%",
+            "value": 70.34050822257996
+          },
+          {
+            "label": "F10",
+            "unit": "%",
+            "value": 81.7395031452179
+          }
+        ],
+        "note": "Frozen per-sequence evaluator output. CD and CD_h are squared distances in cm\u00b2. Protocols differ from CHOIR native metrics.",
+        "provenance": {
+          "predictions": "/home/ilyssa_syx/models/hoi-recon-hl/baseline_runs/adadex-58-first-frame-gt-modal-20261203/ho3d-report18",
+          "metrics": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/adadex-first-frame-gt-modal-20261203-baseline-ho3d-test/metrics/per_sequence.csv",
+          "metrics_sha256": "60fb34cf45bc049ab71289f8e51ec3c2363a302a93411099683d93b6d1ef9080",
+          "eval_run": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/adadex-first-frame-gt-modal-20261203-baseline-ho3d-test",
+          "identity": {
+            "schema": "hoi-recon-hl/eval-run/v1",
+            "canonical_name": "adadex-first-frame-gt-modal-20261203-baseline-ho3d-test",
+            "experiment": {
+              "display_name": "AdaDex first-frame-GT-modal 20261203",
+              "slug": "adadex-first-frame-gt-modal-20261203",
+              "name_confirmed": true
+            },
+            "version": {
+              "kind": "baseline"
+            },
+            "codebase": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/adadex-first-frame-gt-modal-20261203-baseline-ho3d-test/codebase",
+            "dataset": {
+              "slug": "ho3d",
+              "root": "/home/ilyssa_syx/models/hoi-recon-hl/data/ho3d_report_stride5",
+              "subset": "test"
+            },
+            "evaluator_id": "4dhof-61f70052-adadex-final",
+            "paths": {
+              "predictions": "predictions",
+              "metrics": "metrics",
+              "logs": "logs"
+            },
+            "created_at": "2026-12-09T09:55:10.155381+00:00",
+            "codebase_role": "frozen evaluator; predictor identity recorded separately",
+            "prediction_source": "/home/ilyssa_syx/models/hoi-recon-hl/baseline_runs/adadex-58-first-frame-gt-modal-20261203/ho3d-report18"
+          },
+          "summary_sha256": "96aa2a8094e253cfec813749ecbd64a26b2bf01415e03e5f973d3de2e76b3a2f"
+        }
+      }
+    },
+    {
+      "id": "five-refine-1",
+      "label": "5 refine 1",
       "color": "#f43f5e",
       "views": {
         "overlay2d": {
@@ -19,51 +104,83 @@
             "type": "video",
             "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/input-rgb.mp4"
           },
-          "reconstruction": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/rgb-only-overfit-r1/reconstruction/reconstruction.json"
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/five-refine-1/reconstruction/reconstruction.json"
         },
         "scene3d": {
-          "reconstruction": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/rgb-only-overfit-r1/reconstruction/reconstruction.json"
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/five-refine-1/reconstruction/reconstruction.json"
         }
       },
-      "metrics": {
-        "addAligned": {
-          "count": 192,
-          "mean": 10.770642844339212,
-          "median": 10.610568523406982
-        },
-        "objectAmodalIou": {
-          "count": 192,
-          "mean": 0.0001170004276597562,
-          "median": 0.0,
-          "scoredMean": 0.0001170004276597562
-        },
-        "handAmodalIou": {
-          "count": 192,
-          "mean": 0.7488427877736589,
-          "median": 0.7621891796588898,
-          "scoredMean": 0.7488427877736589
-        },
-        "cdH": {
-          "count": 192,
-          "mean": 94.89239116509755,
-          "median": 94.30315399169922,
-          "scoredMean": 94.89239116509755
-        },
-        "objRel": {
-          "count": 191,
-          "mean": 11.277680641498554,
-          "median": 11.763461112976074
-        },
-        "wristTranslation": {
-          "count": 192,
-          "mean": 21.047882333397865,
-          "median": 18.312114715576172
+      "metricStatus": "not-evaluated",
+      "metricNote": "Evaluated with the official paper-metric protocol below; legacy evaluation-v12 metrics are unavailable.",
+      "nativeMetrics": {
+        "label": "Report paper metrics",
+        "frameCount": 205,
+        "columns": [
+          {
+            "label": "MPJPE",
+            "unit": "mm",
+            "value": 4.4996185302734375
+          },
+          {
+            "label": "CD",
+            "unit": "cm\u00b2",
+            "value": 1.939873001784972
+          },
+          {
+            "label": "CD_h",
+            "unit": "cm\u00b2",
+            "value": 193.31740225335977
+          },
+          {
+            "label": "F5",
+            "unit": "%",
+            "value": 69.35535669326782
+          },
+          {
+            "label": "F10",
+            "unit": "%",
+            "value": 81.14449381828308
+          }
+        ],
+        "note": "Frozen per-sequence evaluator output. CD and CD_h are squared distances in cm\u00b2. Protocols differ from CHOIR native metrics.",
+        "provenance": {
+          "predictions": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-q0155-ho3d-test/predictions/test",
+          "metrics": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-q0155-ho3d-test/metrics/per_sequence.csv",
+          "metrics_sha256": "4d2ed13726706ca1681fd5a67dcf88e585689251719b7af0de79fda217ce5716",
+          "eval_run": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-q0155-ho3d-test",
+          "identity": {
+            "schema": "hoi-recon-hl/eval-run/v1",
+            "canonical_name": "5-examples-overfit-adadex-refinement-q0155-ho3d-test",
+            "experiment": {
+              "display_name": "5 examples overfit adadex refinement",
+              "slug": "5-examples-overfit-adadex-refinement",
+              "name_confirmed": true
+            },
+            "version": {
+              "kind": "query",
+              "query": 155
+            },
+            "codebase": "/home/ilyssa_syx/models/hoi-recon-hl/runs/run-20261205-five-full-input-refinement-7h-parallel-r1/queries/0155/code",
+            "dataset": {
+              "slug": "ho3d",
+              "root": "/home/ilyssa_syx/models/hoi-recon-hl/data/ho3d_report_stride5_adadex_full_input_v1",
+              "subset": "test"
+            },
+            "evaluator_id": "hoi-reconstruction-evaluation",
+            "paths": {
+              "predictions": "predictions",
+              "metrics": "metrics",
+              "logs": "logs"
+            },
+            "created_at": "2026-12-06T04:01:09.484416+00:00"
+          },
+          "summary_sha256": "85991f7704014bfc1264175f1cb5497037a4d2001d3e811474ffd3c8df51da80"
         }
       }
     },
     {
-      "id": "rgb-only-overfit-r2",
-      "label": "RGB-only overfit R2",
+      "id": "five-refine-2",
+      "label": "5 refine 2",
       "color": "#14b8a6",
       "views": {
         "overlay2d": {
@@ -71,51 +188,83 @@
             "type": "video",
             "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/input-rgb.mp4"
           },
-          "reconstruction": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/rgb-only-overfit-r2/reconstruction/reconstruction.json"
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/five-refine-2/reconstruction/reconstruction.json"
         },
         "scene3d": {
-          "reconstruction": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/rgb-only-overfit-r2/reconstruction/reconstruction.json"
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/five-refine-2/reconstruction/reconstruction.json"
         }
       },
-      "metrics": {
-        "addAligned": {
-          "count": 192,
-          "mean": 2.450712738248209,
-          "median": 2.5141100883483887
-        },
-        "objectAmodalIou": {
-          "count": 192,
-          "mean": 0.41551863130492467,
-          "median": 0.3611166626214981,
-          "scoredMean": 0.41551863130492467
-        },
-        "handAmodalIou": {
-          "count": 192,
-          "mean": 0.7602418398795029,
-          "median": 0.7708399891853333,
-          "scoredMean": 0.7602418398795029
-        },
-        "cdH": {
-          "count": 192,
-          "mean": 6.348224163676302,
-          "median": 6.678552865982056,
-          "scoredMean": 6.348224163676302
-        },
-        "objRel": {
-          "count": 191,
-          "mean": 7.412866928580544,
-          "median": 8.110098838806152
-        },
-        "wristTranslation": {
-          "count": 192,
-          "mean": 15.84356602281332,
-          "median": 13.971228122711182
+      "metricStatus": "not-evaluated",
+      "metricNote": "Evaluated with the official paper-metric protocol below; legacy evaluation-v12 metrics are unavailable.",
+      "nativeMetrics": {
+        "label": "Report paper metrics",
+        "frameCount": 205,
+        "columns": [
+          {
+            "label": "MPJPE",
+            "unit": "mm",
+            "value": 4.692795753479004
+          },
+          {
+            "label": "CD",
+            "unit": "cm\u00b2",
+            "value": 1.9280588353634134
+          },
+          {
+            "label": "CD_h",
+            "unit": "cm\u00b2",
+            "value": 509.23638126065083
+          },
+          {
+            "label": "F5",
+            "unit": "%",
+            "value": 69.35142278671265
+          },
+          {
+            "label": "F10",
+            "unit": "%",
+            "value": 81.61550760269165
+          }
+        ],
+        "note": "Frozen per-sequence evaluator output. CD and CD_h are squared distances in cm\u00b2. Protocols differ from CHOIR native metrics.",
+        "provenance": {
+          "predictions": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-q0166-ho3d-test/predictions/test",
+          "metrics": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-q0166-ho3d-test/metrics/per_sequence.csv",
+          "metrics_sha256": "322d87b0950f861fd67d26fd96d5da51307d0e6988bb987b2d2824251cb9a3a2",
+          "eval_run": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-q0166-ho3d-test",
+          "identity": {
+            "schema": "hoi-recon-hl/eval-run/v1",
+            "canonical_name": "5-examples-overfit-adadex-refinement-q0166-ho3d-test",
+            "experiment": {
+              "display_name": "5 examples overfit adadex refinement",
+              "slug": "5-examples-overfit-adadex-refinement",
+              "name_confirmed": true
+            },
+            "version": {
+              "kind": "query",
+              "query": 166
+            },
+            "codebase": "/home/ilyssa_syx/models/hoi-recon-hl/runs/run-20261205-five-full-input-refinement-7h-parallel-r2/queries/0166/code",
+            "dataset": {
+              "slug": "ho3d",
+              "root": "/home/ilyssa_syx/models/hoi-recon-hl/data/ho3d_report_stride5_adadex_full_input_v1",
+              "subset": "test"
+            },
+            "evaluator_id": "hoi-reconstruction-evaluation",
+            "paths": {
+              "predictions": "predictions",
+              "metrics": "metrics",
+              "logs": "logs"
+            },
+            "created_at": "2026-12-06T04:01:09.485953+00:00"
+          },
+          "summary_sha256": "fb7aeda0fc40ec2394206dc8846c92e70751cdd76fb40585c57d10dcc81acdca"
         }
       }
     },
     {
-      "id": "rgb-only-overfit-r3",
-      "label": "RGB-only overfit R3",
+      "id": "five-refine-3",
+      "label": "5 refine 3",
       "color": "#3b82f6",
       "views": {
         "overlay2d": {
@@ -123,51 +272,83 @@
             "type": "video",
             "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/input-rgb.mp4"
           },
-          "reconstruction": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/rgb-only-overfit-r3/reconstruction/reconstruction.json"
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/five-refine-3/reconstruction/reconstruction.json"
         },
         "scene3d": {
-          "reconstruction": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/rgb-only-overfit-r3/reconstruction/reconstruction.json"
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/five-refine-3/reconstruction/reconstruction.json"
         }
       },
-      "metrics": {
-        "addAligned": {
-          "count": 192,
-          "mean": 2.8056188207119703,
-          "median": 2.422222137451172
-        },
-        "objectAmodalIou": {
-          "count": 192,
-          "mean": 0.49359514517709613,
-          "median": 0.5234028398990631,
-          "scoredMean": 0.49359514517709613
-        },
-        "handAmodalIou": {
-          "count": 192,
-          "mean": 0.8546489643243452,
-          "median": 0.867427259683609,
-          "scoredMean": 0.8546489643243452
-        },
-        "cdH": {
-          "count": 192,
-          "mean": 8.084924148395658,
-          "median": 7.5726001262664795,
-          "scoredMean": 8.084924148395658
-        },
-        "objRel": {
-          "count": 191,
-          "mean": 8.056342434216075,
-          "median": 8.80795669555664
-        },
-        "wristTranslation": {
-          "count": 192,
-          "mean": 19.66977102868259,
-          "median": 14.437602996826172
+      "metricStatus": "not-evaluated",
+      "metricNote": "Evaluated with the official paper-metric protocol below; legacy evaluation-v12 metrics are unavailable.",
+      "nativeMetrics": {
+        "label": "Report paper metrics",
+        "frameCount": 205,
+        "columns": [
+          {
+            "label": "MPJPE",
+            "unit": "mm",
+            "value": 6.015909671783447
+          },
+          {
+            "label": "CD",
+            "unit": "cm\u00b2",
+            "value": 1.950039668899711
+          },
+          {
+            "label": "CD_h",
+            "unit": "cm\u00b2",
+            "value": 1239.9368950392202
+          },
+          {
+            "label": "F5",
+            "unit": "%",
+            "value": 69.64961886405945
+          },
+          {
+            "label": "F10",
+            "unit": "%",
+            "value": 81.16604685783386
+          }
+        ],
+        "note": "Frozen per-sequence evaluator output. CD and CD_h are squared distances in cm\u00b2. Protocols differ from CHOIR native metrics.",
+        "provenance": {
+          "predictions": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-q0148-ho3d-test/predictions/test",
+          "metrics": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-q0148-ho3d-test/metrics/per_sequence.csv",
+          "metrics_sha256": "6cf08e804062aa36420908a6dac0acfb6fe286970d95825b42683b9bc5c8338c",
+          "eval_run": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-q0148-ho3d-test",
+          "identity": {
+            "schema": "hoi-recon-hl/eval-run/v1",
+            "canonical_name": "5-examples-overfit-adadex-refinement-q0148-ho3d-test",
+            "experiment": {
+              "display_name": "5 examples overfit adadex refinement",
+              "slug": "5-examples-overfit-adadex-refinement",
+              "name_confirmed": true
+            },
+            "version": {
+              "kind": "query",
+              "query": 148
+            },
+            "codebase": "/home/ilyssa_syx/models/hoi-recon-hl/runs/run-20261205-five-full-input-refinement-7h-parallel-r3/queries/0148/code",
+            "dataset": {
+              "slug": "ho3d",
+              "root": "/home/ilyssa_syx/models/hoi-recon-hl/data/ho3d_report_stride5_adadex_full_input_v1",
+              "subset": "test"
+            },
+            "evaluator_id": "hoi-reconstruction-evaluation",
+            "paths": {
+              "predictions": "predictions",
+              "metrics": "metrics",
+              "logs": "logs"
+            },
+            "created_at": "2026-12-06T04:01:09.546209+00:00"
+          },
+          "summary_sha256": "3d35767cf955a62e70a0e031a11cc6da8a152d2f4812c2a41770f1e93fb78df4"
         }
       }
     },
     {
-      "id": "rgb-only-train-gt-assisted-overfit-r1",
-      "label": "B1",
+      "id": "five-refine-parallel-1",
+      "label": "5 refine parallel 1",
       "color": "#a855f7",
       "views": {
         "overlay2d": {
@@ -175,51 +356,83 @@
             "type": "video",
             "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/input-rgb.mp4"
           },
-          "reconstruction": "experiments/20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5/BB13/rgb-only-train-gt-assisted-overfit-r1/reconstruction/reconstruction.json"
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/five-refine-parallel-1/reconstruction/reconstruction.json"
         },
         "scene3d": {
-          "reconstruction": "experiments/20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5/BB13/rgb-only-train-gt-assisted-overfit-r1/reconstruction/reconstruction.json"
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/five-refine-parallel-1/reconstruction/reconstruction.json"
         }
       },
-      "metrics": {
-        "addAligned": {
-          "count": 192,
-          "mean": 11.513281267136335,
-          "median": 11.188906192779541
-        },
-        "objectAmodalIou": {
-          "count": 192,
-          "mean": 0.004766952391946688,
-          "median": 0.0,
-          "scoredMean": 0.004766952391946688
-        },
-        "handAmodalIou": {
-          "count": 192,
-          "mean": 0.7630900780980786,
-          "median": 0.7640336155891418,
-          "scoredMean": 0.7630900780980786
-        },
-        "cdH": {
-          "count": 192,
-          "mean": 27.94806992759307,
-          "median": 25.88932704925537,
-          "scoredMean": 27.94806992759307
-        },
-        "objRel": {
-          "count": 191,
-          "mean": 12.885198798869293,
-          "median": 13.40140151977539
-        },
-        "wristTranslation": {
-          "count": 192,
-          "mean": 20.539683982729912,
-          "median": 17.892878532409668
+      "metricStatus": "not-evaluated",
+      "metricNote": "Evaluated with the official paper-metric protocol below; legacy evaluation-v12 metrics are unavailable.",
+      "nativeMetrics": {
+        "label": "Report paper metrics",
+        "frameCount": 205,
+        "columns": [
+          {
+            "label": "MPJPE",
+            "unit": "mm",
+            "value": 4.499618053436279
+          },
+          {
+            "label": "CD",
+            "unit": "cm\u00b2",
+            "value": 1.8514424966250662
+          },
+          {
+            "label": "CD_h",
+            "unit": "cm\u00b2",
+            "value": 231.88705106880363
+          },
+          {
+            "label": "F5",
+            "unit": "%",
+            "value": 70.28509974479675
+          },
+          {
+            "label": "F10",
+            "unit": "%",
+            "value": 82.16923475265503
+          }
+        ],
+        "note": "Frozen per-sequence evaluator output. CD and CD_h are squared distances in cm\u00b2. Protocols differ from CHOIR native metrics.",
+        "provenance": {
+          "predictions": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r1-q0007-ho3d-test/predictions/test",
+          "metrics": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r1-q0007-ho3d-test/metrics/per_sequence.csv",
+          "metrics_sha256": "4b558c7cdb9413bae0bacec66195c2f3fdc595bb87b173dc0a96c5028313037d",
+          "eval_run": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r1-q0007-ho3d-test",
+          "identity": {
+            "schema": "hoi-recon-hl/eval-run/v1",
+            "canonical_name": "controlled-parallel-70m15m-r1-q0007-ho3d-test",
+            "experiment": {
+              "display_name": "Controlled parallel 70m15m R1",
+              "slug": "controlled-parallel-70m15m-r1",
+              "name_confirmed": true
+            },
+            "version": {
+              "kind": "query",
+              "query": 7
+            },
+            "codebase": "/home/ilyssa_syx/models/hoi-recon-hl/runs/run-20261207-controlled-parallel-2r-70m-15m-r1/final/code",
+            "dataset": {
+              "slug": "ho3d",
+              "root": "/home/ilyssa_syx/models/hoi-recon-hl/data/ho3d_report_stride5_adadex_full_input_v1",
+              "subset": "test"
+            },
+            "evaluator_id": "hoi-reconstruction-evaluation",
+            "paths": {
+              "predictions": "predictions",
+              "metrics": "metrics",
+              "logs": "logs"
+            },
+            "created_at": "2026-12-07T17:00:36.594520+00:00"
+          },
+          "summary_sha256": "f46a5eebcc4870f29ebc624c3546e87d895b2b860ffce946f2691df64c07858b"
         }
       }
     },
     {
-      "id": "rgb-only-train-gt-assisted-overfit-r2",
-      "label": "B2",
+      "id": "five-refine-parallel-2",
+      "label": "5 refine parallel 2",
       "color": "#f59e0b",
       "views": {
         "overlay2d": {
@@ -227,51 +440,83 @@
             "type": "video",
             "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/input-rgb.mp4"
           },
-          "reconstruction": "experiments/20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5/BB13/rgb-only-train-gt-assisted-overfit-r2/reconstruction/reconstruction.json"
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/five-refine-parallel-2/reconstruction/reconstruction.json"
         },
         "scene3d": {
-          "reconstruction": "experiments/20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5/BB13/rgb-only-train-gt-assisted-overfit-r2/reconstruction/reconstruction.json"
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/five-refine-parallel-2/reconstruction/reconstruction.json"
         }
       },
-      "metrics": {
-        "addAligned": {
-          "count": 192,
-          "mean": 5.672756937022011,
-          "median": 5.337373971939087
-        },
-        "objectAmodalIou": {
-          "count": 192,
-          "mean": 0.027841833891822414,
-          "median": 0.019435221329331398,
-          "scoredMean": 0.027841833891822414
-        },
-        "handAmodalIou": {
-          "count": 192,
-          "mean": 0.7434569049316148,
-          "median": 0.7439887225627899,
-          "scoredMean": 0.7434569049316148
-        },
-        "cdH": {
-          "count": 192,
-          "mean": 15.912231038014093,
-          "median": 16.02062225341797,
-          "scoredMean": 15.912231038014093
-        },
-        "objRel": {
-          "count": 191,
-          "mean": 12.913467630821996,
-          "median": 12.717805862426758
-        },
-        "wristTranslation": {
-          "count": 192,
-          "mean": 24.573174864053726,
-          "median": 20.43861675262451
+      "metricStatus": "not-evaluated",
+      "metricNote": "Evaluated with the official paper-metric protocol below; legacy evaluation-v12 metrics are unavailable.",
+      "nativeMetrics": {
+        "label": "Report paper metrics",
+        "frameCount": 205,
+        "columns": [
+          {
+            "label": "MPJPE",
+            "unit": "mm",
+            "value": 4.543210983276367
+          },
+          {
+            "label": "CD",
+            "unit": "cm\u00b2",
+            "value": 2.3320217537477315
+          },
+          {
+            "label": "CD_h",
+            "unit": "cm\u00b2",
+            "value": 3504.2801276797823
+          },
+          {
+            "label": "F5",
+            "unit": "%",
+            "value": 68.64911913871765
+          },
+          {
+            "label": "F10",
+            "unit": "%",
+            "value": 79.69276309013367
+          }
+        ],
+        "note": "Frozen per-sequence evaluator output. CD and CD_h are squared distances in cm\u00b2. Protocols differ from CHOIR native metrics.",
+        "provenance": {
+          "predictions": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r2-q0007-ho3d-test/predictions/test",
+          "metrics": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r2-q0007-ho3d-test/metrics/per_sequence.csv",
+          "metrics_sha256": "3b9a90b03a4716f546264d11e560716cb7b5454846589d882c1fce498a02f3ba",
+          "eval_run": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r2-q0007-ho3d-test",
+          "identity": {
+            "schema": "hoi-recon-hl/eval-run/v1",
+            "canonical_name": "controlled-parallel-70m15m-r2-q0007-ho3d-test",
+            "experiment": {
+              "display_name": "Controlled parallel 70m15m R2",
+              "slug": "controlled-parallel-70m15m-r2",
+              "name_confirmed": true
+            },
+            "version": {
+              "kind": "query",
+              "query": 7
+            },
+            "codebase": "/home/ilyssa_syx/models/hoi-recon-hl/runs/run-20261207-controlled-parallel-2r-70m-15m-r2/final/code",
+            "dataset": {
+              "slug": "ho3d",
+              "root": "/home/ilyssa_syx/models/hoi-recon-hl/data/ho3d_report_stride5_adadex_full_input_v1",
+              "subset": "test"
+            },
+            "evaluator_id": "hoi-reconstruction-evaluation",
+            "paths": {
+              "predictions": "predictions",
+              "metrics": "metrics",
+              "logs": "logs"
+            },
+            "created_at": "2026-12-07T17:19:17.880744+00:00"
+          },
+          "summary_sha256": "eb52daf5c6d68ba2946db919fcd7c36a52baa4264afd23ed77353f508ad4153e"
         }
       }
     },
     {
-      "id": "rgb-only-train-gt-assisted-overfit-r3",
-      "label": "B3",
+      "id": "five-refine-parallel-3",
+      "label": "5 refine parallel 3",
       "color": "#84cc16",
       "views": {
         "overlay2d": {
@@ -279,45 +524,77 @@
             "type": "video",
             "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/input-rgb.mp4"
           },
-          "reconstruction": "experiments/20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5/BB13/rgb-only-train-gt-assisted-overfit-r3/reconstruction/reconstruction.json"
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/five-refine-parallel-3/reconstruction/reconstruction.json"
         },
         "scene3d": {
-          "reconstruction": "experiments/20261129-rgb-only-train-gt-assisted-repeats-ho3d-report18-stride5/BB13/rgb-only-train-gt-assisted-overfit-r3/reconstruction/reconstruction.json"
+          "reconstruction": "experiments/20261209-report-refinement-v1/ho3d/BB13/five-refine-parallel-3/reconstruction/reconstruction.json"
         }
       },
-      "metrics": {
-        "addAligned": {
-          "count": 192,
-          "mean": 8.318665848424038,
-          "median": 6.3977930545806885
-        },
-        "objectAmodalIou": {
-          "count": 192,
-          "mean": 0.05292159481090645,
-          "median": 0.01603212719783187,
-          "scoredMean": 0.05292159481090645
-        },
-        "handAmodalIou": {
-          "count": 192,
-          "mean": 0.7630232091372212,
-          "median": 0.77916619181633,
-          "scoredMean": 0.7630232091372212
-        },
-        "cdH": {
-          "count": 192,
-          "mean": 154.50295249621072,
-          "median": 154.71343231201172,
-          "scoredMean": 154.50295249621072
-        },
-        "objRel": {
-          "count": 191,
-          "mean": 10.563270370997683,
-          "median": 10.774158477783203
-        },
-        "wristTranslation": {
-          "count": 192,
-          "mean": 22.703433064122994,
-          "median": 20.185786247253418
+      "metricStatus": "not-evaluated",
+      "metricNote": "Evaluated with the official paper-metric protocol below; legacy evaluation-v12 metrics are unavailable.",
+      "nativeMetrics": {
+        "label": "Report paper metrics",
+        "frameCount": 205,
+        "columns": [
+          {
+            "label": "MPJPE",
+            "unit": "mm",
+            "value": 5.836165904998779
+          },
+          {
+            "label": "CD",
+            "unit": "cm\u00b2",
+            "value": 2.022037608577084
+          },
+          {
+            "label": "CD_h",
+            "unit": "cm\u00b2",
+            "value": 300.8849185903843
+          },
+          {
+            "label": "F5",
+            "unit": "%",
+            "value": 69.57091689109802
+          },
+          {
+            "label": "F10",
+            "unit": "%",
+            "value": 81.0772180557251
+          }
+        ],
+        "note": "Frozen per-sequence evaluator output. CD and CD_h are squared distances in cm\u00b2. Protocols differ from CHOIR native metrics.",
+        "provenance": {
+          "predictions": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r3-q0004-ho3d-test/predictions/test",
+          "metrics": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r3-q0004-ho3d-test/metrics/per_sequence.csv",
+          "metrics_sha256": "a6c98703792912ce68a43c6ac4835dccfa941c7f5818387f6f0fdc9e6f17e96a",
+          "eval_run": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r3-q0004-ho3d-test",
+          "identity": {
+            "schema": "hoi-recon-hl/eval-run/v1",
+            "canonical_name": "controlled-parallel-70m15m-r3-q0004-ho3d-test",
+            "experiment": {
+              "display_name": "Controlled parallel 70m15m R3",
+              "slug": "controlled-parallel-70m15m-r3",
+              "name_confirmed": true
+            },
+            "version": {
+              "kind": "query",
+              "query": 4
+            },
+            "codebase": "/home/ilyssa_syx/models/hoi-recon-hl/runs/run-20261207-controlled-parallel-2r-70m-15m-r3/final/code",
+            "dataset": {
+              "slug": "ho3d",
+              "root": "/home/ilyssa_syx/models/hoi-recon-hl/data/ho3d_report_stride5_adadex_full_input_v1",
+              "subset": "test"
+            },
+            "evaluator_id": "hoi-reconstruction-evaluation",
+            "paths": {
+              "predictions": "predictions",
+              "metrics": "metrics",
+              "logs": "logs"
+            },
+            "created_at": "2026-12-07T17:38:40.347602+00:00"
+          },
+          "summary_sha256": "ba05a815218e564d84149baad00ba5037792e8f747aaa68f4f88b9c7b90ca192"
         }
       }
     },
@@ -362,6 +639,6 @@
       }
     }
   ],
-  "metricLabel": "RGB-only report evaluation",
-  "metricNote": "Per-sequence means from frozen HO3D release-full-coverage evaluator outputs on stride-5 predictions. B1 and B2 cover all 18 sequences; B3 covers 16, with MC4 and SM2 marked unavailable after inference failures."
+  "metricLabel": "Report evaluation",
+  "metricNote": "Paper metrics and CHOIR native metrics are shown with their respective protocols below."
 }

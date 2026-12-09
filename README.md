@@ -42,28 +42,35 @@ D1–D3 and E1–E3 share the same frozen dataset, sequence set, evaluator, and
 scorer. AdaDex and Experiments B/C use earlier refinement-v12 evaluations and
 are shown as context rather than as fully protocol-matched comparisons.
 
-Two additional report-test sections keep newly rerun sequences separate from
-the legacy test galleries:
+Two report-test sections contain **20 DexYCB** and **18 HO3D stride-5**
+sequences. Each compares **AdaDex**, **5 refine 1/2/3**, and
+**5 refine parallel 1/2/3**, retaining the existing CHOIR layer and the existing
+HO3D AGILE layer. Earlier D/E and RGB-only overfit layers have been removed
+from these two sections. Other galleries are unchanged.
 
-- **DexYCB report test** contains 20 RGB-only sequences with D1–D3 and the
-  train-GT-assisted E1–E3 repeats. E3 has frozen predictions for 18 sequences;
-  its two missing predictions are shown as unavailable rather than synthesized.
-  These pages also include **CHOIR**, using RGB and the first-frame GT object
-  mask, from `dexycb20-raw-firstmask-20261206`;
-- **HO3D report test · stride 5** contains 18 RGB-only sequences with R1, R2,
-  and R3, exporting only every fifth source frame while playing the sampled
-  timeline at 30 FPS. Completed CHOIR (17 sequences) and AGILE (9 sequences)
-  reconstructions are additional toggleable layers on these same pages.
+`configs/report-refinements.json` records the confirmed display names, exact
+frozen codebases, dataset roots, evaluator outputs and metric checksums.
+The parallel runs use their final code, identical to the second-round merge
+outputs. The older query numbers in evaluation directory names are provenance,
+not website display names.
 
-These RGB-only datasets have no initial reconstruction, so their pages use the
-input RGB as the visualization background and expose the available run results
-as toggleable reconstruction layers.
+Report paper metrics (MPJPE, CD, CD_h, F5, F10) retain their own protocol and
+units, separately from CHOIR native metrics. Legacy evaluation-v12 values are
+not synthesized for these results. Existing RGB videos are reused. AdaDex's
+HO3D ordinal frame IDs are mapped to source stride-5 IDs using the recorded
+staging manifest; geometry is not downsampled a second time.
 
-The CHOIR export preserves the complete original 1,456-frame report timeline.
-Its final predictions cover 1,281 frames; the other 175 frames have no CHOIR
-geometry. Its native in-the-wild metrics appear in a separate table. CHOIR's
-evaluation-v12 cells remain unavailable until that evaluator is run; existing
-D/E metrics retain their columns and best-score highlighting.
+To regenerate these layers, use a Python environment with the dependencies of
+`export_reconstruction.py` installed:
+
+```bash
+python scripts/export_report_refinements.py --mano-dir /path/to/mano/models
+npm run build
+```
+
+The exporter reads external prediction bundles only at build time. All browser
+assets are exported to `r2_assets/experiments/20261209-report-refinement-v1/`;
+the deployed website has no dependency on those source checkouts.
 
 ## Development
 
