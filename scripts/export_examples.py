@@ -92,12 +92,12 @@ COLLECTIONS = (
             },
             {
                 "config_dir": ROOT / "configs/DEXYCB_REPORT_TEST/examples",
-                "optional_baselines": ["choir"],
+                "optional_baselines": ["choir", "20-refine-parallel"],
                 "expected_baselines": (['adadex', 'five-refine-1', 'five-refine-2', 'five-refine-3', 'five-refine-parallel-1', 'five-refine-parallel-2', 'five-refine-parallel-3'],),
             },
             {
                 "config_dir": ROOT / "configs/HO3D_REPORT_STRIDE5_TEST/examples",
-                "optional_baselines": ["choir", "agile"],
+                "optional_baselines": ["choir", "agile", "20-refine-parallel"],
                 "expected_baselines": (['adadex', 'five-refine-1', 'five-refine-2', 'five-refine-3', 'five-refine-parallel-1', 'five-refine-parallel-2', 'five-refine-parallel-3'],),
             },
         ),

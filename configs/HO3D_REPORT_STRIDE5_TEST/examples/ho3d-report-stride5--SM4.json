@@ -637,6 +637,60 @@
           "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/SM4/agile/reconstruction/reconstruction.json"
         }
       }
+    },
+    {
+      "id": "20-refine-parallel",
+      "label": "20 refine parallel",
+      "color": "#06b6d4",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM4/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261209-20-refine-parallel-round8-v1/ho3d/SM4/20-refine-parallel/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261209-20-refine-parallel-round8-v1/ho3d/SM4/20-refine-parallel/reconstruction/reconstruction.json"
+        }
+      },
+      "metrics": {
+        "addAligned": {
+          "count": 175,
+          "mean": 2.1637279064314705,
+          "median": 1.2217817306518555
+        },
+        "objectAmodalIou": {
+          "count": 175,
+          "mean": 0.736698130656566,
+          "median": 0.7836906313896179,
+          "scoredMean": 0.736698130656566
+        },
+        "handAmodalIou": {
+          "count": 175,
+          "mean": 0.778780961717878,
+          "median": 0.7955195307731628,
+          "scoredMean": 0.778780961717878
+        },
+        "cdH": {
+          "count": 175,
+          "mean": 20.508154544830322,
+          "median": 17.936172485351562,
+          "scoredMean": 20.508154544830322
+        },
+        "objRel": {
+          "count": 174,
+          "mean": 4.111494584672752,
+          "median": 2.924288511276245
+        },
+        "wristTranslation": {
+          "count": 175,
+          "mean": 18.05375040735517,
+          "median": 14.833003997802734
+        }
+      },
+      "metricNote": "Round 8 final winner; hoi-reconstruction-evaluation raw per-sequence means. Evaluation frame selection can differ from older methods on this page.",
+      "coverageNote": "20 refine parallel: 180/180 source frames reconstructed."
     }
   ],
   "metricLabel": "Report evaluation",

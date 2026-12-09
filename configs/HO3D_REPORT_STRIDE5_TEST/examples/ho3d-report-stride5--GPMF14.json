@@ -637,6 +637,60 @@
           "reconstruction": "experiments/20261208-ho3d-choir-agile-stride5-v1/GPMF14/agile/reconstruction/reconstruction.json"
         }
       }
+    },
+    {
+      "id": "20-refine-parallel",
+      "label": "20 refine parallel",
+      "color": "#06b6d4",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF14/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261209-20-refine-parallel-round8-v1/ho3d/GPMF14/20-refine-parallel/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261209-20-refine-parallel-round8-v1/ho3d/GPMF14/20-refine-parallel/reconstruction/reconstruction.json"
+        }
+      },
+      "metrics": {
+        "addAligned": {
+          "count": 199,
+          "mean": 2.097574988801276,
+          "median": 1.5140167474746704
+        },
+        "objectAmodalIou": {
+          "count": 199,
+          "mean": 0.7396771012239121,
+          "median": 0.7522242665290833,
+          "scoredMean": 0.7396771012239121
+        },
+        "handAmodalIou": {
+          "count": 199,
+          "mean": 0.8141905061863176,
+          "median": 0.8278729319572449,
+          "scoredMean": 0.8141905061863176
+        },
+        "cdH": {
+          "count": 199,
+          "mean": 3.557070160031918,
+          "median": 2.7659337520599365,
+          "scoredMean": 3.557070160031918
+        },
+        "objRel": {
+          "count": 198,
+          "mean": 6.55003452643451,
+          "median": 7.177848815917969
+        },
+        "wristTranslation": {
+          "count": 199,
+          "mean": 10.968135027430165,
+          "median": 9.114381790161133
+        }
+      },
+      "metricNote": "Round 8 final winner; hoi-reconstruction-evaluation raw per-sequence means. Evaluation frame selection can differ from older methods on this page.",
+      "coverageNote": "20 refine parallel: 205/205 source frames reconstructed."
     }
   ],
   "metricLabel": "Report evaluation",

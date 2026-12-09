@@ -597,6 +597,60 @@
           "summary_sha256": "ba05a815218e564d84149baad00ba5037792e8f747aaa68f4f88b9c7b90ca192"
         }
       }
+    },
+    {
+      "id": "20-refine-parallel",
+      "label": "20 refine parallel",
+      "color": "#06b6d4",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF12/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261209-20-refine-parallel-round8-v1/ho3d/GPMF12/20-refine-parallel/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261209-20-refine-parallel-round8-v1/ho3d/GPMF12/20-refine-parallel/reconstruction/reconstruction.json"
+        }
+      },
+      "metrics": {
+        "addAligned": {
+          "count": 199,
+          "mean": 4.422083587502715,
+          "median": 3.2129087448120117
+        },
+        "objectAmodalIou": {
+          "count": 199,
+          "mean": 0.6924318497504421,
+          "median": 0.702751636505127,
+          "scoredMean": 0.6924318497504421
+        },
+        "handAmodalIou": {
+          "count": 199,
+          "mean": 0.6817787437882256,
+          "median": 0.7013107538223267,
+          "scoredMean": 0.6817787437882256
+        },
+        "cdH": {
+          "count": 199,
+          "mean": 22.3573280770575,
+          "median": 19.034868240356445,
+          "scoredMean": 22.3573280770575
+        },
+        "objRel": {
+          "count": 198,
+          "mean": 19.363781333214256,
+          "median": 18.336278915405273
+        },
+        "wristTranslation": {
+          "count": 199,
+          "mean": 12.99226591245613,
+          "median": 11.705439567565918
+        }
+      },
+      "metricNote": "Round 8 final winner; hoi-reconstruction-evaluation raw per-sequence means. Evaluation frame selection can differ from older methods on this page.",
+      "coverageNote": "20 refine parallel: 205/205 source frames reconstructed."
     }
   ],
   "metricLabel": "Report evaluation",

@@ -667,6 +667,65 @@
           "reconstruction": "experiments/20261206-choir-dexycb-report20-v1/20200813-subject-02__20200813_153453__836212060125/choir/reconstruction/reconstruction.json"
         }
       }
+    },
+    {
+      "id": "20-refine-parallel",
+      "label": "20 refine parallel",
+      "color": "#06b6d4",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200813-subject-02__20200813_153453__836212060125/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261209-20-refine-parallel-round8-v1/dexycb/20200813-subject-02__20200813_153453__836212060125/20-refine-parallel/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261209-20-refine-parallel-round8-v1/dexycb/20200813-subject-02__20200813_153453__836212060125/20-refine-parallel/reconstruction/reconstruction.json"
+        }
+      },
+      "metrics": {
+        "addAligned": {
+          "count": 72,
+          "mean": 1.6266784825258784,
+          "median": 1.2076677680015564
+        },
+        "objectAmodalIou": {
+          "count": 72,
+          "mean": 0.8003448107176356,
+          "median": 0.7857388556003571,
+          "scoredMean": 0.8003448107176356
+        },
+        "handAmodalIou": {
+          "count": 72,
+          "mean": 0.759662814438343,
+          "median": 0.7704662382602692,
+          "scoredMean": 0.759662814438343
+        },
+        "cdH": {
+          "count": 72,
+          "mean": 4.429859151442845,
+          "median": 3.810281276702881,
+          "scoredMean": 4.429859151442845
+        },
+        "objRel": {
+          "count": 71,
+          "mean": 4.81544311979497,
+          "median": 5.830423355102539
+        },
+        "wristTranslation": {
+          "count": 72,
+          "mean": 12.43107063571612,
+          "median": 12.230002403259277
+        },
+        "wristRotation": {
+          "count": 72,
+          "mean": 6.421769122282664,
+          "median": 5.762800693511963
+        }
+      },
+      "metricNote": "Round 8 final winner; hoi-reconstruction-evaluation raw per-sequence means. Evaluation frame selection can differ from older methods on this page.",
+      "coverageNote": "20 refine parallel: 72/72 source frames reconstructed."
     }
   ],
   "metricLabel": "Report evaluation",
