@@ -79,6 +79,34 @@ the deployed website has no dependency on those source checkouts.
 
 ## Development
 
+### Round-8 stage replay
+
+Five high-CD_h DexYCB report-test pages have a small **Stage replay** link to
+the right of **20 refine parallel**. The link opens execution-ordered stages
+with per-stage and per-frame historical CD_h in cm, source operations, and the
+existing 2D/3D viewer. Only selected, previous, and original-final geometry is
+loaded. The viewer preserves the video frame and 2D/3D tab when changing stages.
+Rejected candidate branches are excluded. Initial checkpoints include input
+repair, interpolation, and fallback; raw input with invalid camera shape is
+reported as unavailable. Replay endpoints are labeled separately from the
+original final outputs when their geometry does not match exactly.
+
+Regenerate a new immutable asset release with:
+
+```bash
+python scripts/export_stage_replay.py \
+  --replay-root /path/to/completed/canonical-eval-run \
+  --spec /path/to/confirmed/replay-spec.json \
+  --mano-dir /path/to/mano \
+  --release YYYYMMDD-round8-dexycb-stage-replay-vN
+npm run build
+```
+
+The exporter updates `configs/DEXYCB_REPORT_TEST/examples/` and writes geometry
+and replay metadata below `r2_assets/experiments/<release>/`. All reconstruction
+sources are build-time inputs. Upload that release before deploying the frontend;
+do not commit the generated geometry to Git.
+
 ```bash
 npm install
 npm run dev

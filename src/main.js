@@ -2,6 +2,7 @@ import "./style.css";
 import { Preview2D } from "./preview-2d.js";
 import { loadReconstruction } from "./reconstruction-data.js";
 import { comparisonMetrics, metricValue } from "./metrics.js";
+import { selectedStageIndex, replayExample, replaySidebarLink, replayPanel } from "./stage-replay.js";
 
 const base = import.meta.env.BASE_URL;
 const assetBase = import.meta.env.VITE_ASSET_BASE_URL || base;
@@ -17,7 +18,7 @@ if (!sourceExample) throw new Error(`Unknown sample page: ${document.body.datase
 const segmentId = document.body.dataset.segmentId;
 const segment = segmentId ? sourceExample.segments?.find((item) => item.id === segmentId) : null;
 if (segmentId && !segment) throw new Error(`Unknown segment page: ${sourceExample.id}/${segmentId}`);
-const example = segment ? {
+let example = segment ? {
   ...sourceExample,
   ...segment,
   label: `${sourceExample.label} · ${segment.label}`,
@@ -28,6 +29,18 @@ const example = segment ? {
   })),
 } : sourceExample;
 const isSegment = Boolean(segment);
+const isReplay = document.body.dataset.stageReplay === "true";
+const pageParams = new URLSearchParams(window.location.search);
+let replay = null;
+let replayIndex = 0;
+if (isReplay) {
+  if (!sourceExample.stageReplay) throw new Error("No stage replay for this sequence");
+  const replayResponse = await fetch(experimentAsset(sourceExample.stageReplay.data));
+  if (!replayResponse.ok) throw new Error(`Could not load stage replay: ${replayResponse.status}`);
+  replay = await replayResponse.json();
+  replayIndex = selectedStageIndex(pageParams.get("stage"), replay.stages.length);
+  example = replayExample(sourceExample, replay, replayIndex);
+}
 
 const catalog = manifest.catalog || {};
 const palette = ["#55a7ff", "#ff6f91", "#62e0c5", "#f6c85f"];
@@ -57,10 +70,15 @@ const segmentNeighborHref = (offset) => {
   return `${sequenceHref}segments/${encodeURIComponent(item.id)}/`;
 };
 
-const baselineControls = example.baselines.map((item) => `
+const replayHref = `${sequenceHref}stage-replay/`;
+const baselineControls = example.baselines.map((item) => {
+  const replayLink = !isReplay ? replaySidebarLink(sourceExample, item, replayHref) : "";
+  const toggle = `
   <button class="baseline-toggle" data-baseline="${item.id}" aria-pressed="false" style="--baseline:${colors[item.id]}">
     <i></i><span>${item.label}</span><small>${item.views.spider ? "2D · 3D · SPIDER" : "2D · 3D"}</small>
-  </button>`).join("") + (example.unavailableBaselines || []).map((item) => `
+  </button>`;
+  return replayLink ? `<div class="baseline-with-replay">${toggle}${replayLink}</div>` : toggle;
+}).join("") + (example.unavailableBaselines || []).map((item) => `
   <button class="baseline-toggle" disabled aria-pressed="false" style="--baseline:${item.color}" title="${item.reason}">
     <i></i><span>${item.label}</span><small>UNAVAILABLE</small>
   </button>`).join("");
@@ -119,11 +137,12 @@ document.querySelector("#app").innerHTML = `
     <a class="repo-link" href="https://github.com/ilyssa-syx/hl-exps-site">GitHub repository ↗</a>
   </aside>
   <main>
-    <div class="sample-nav"><a href="${isSegment ? sequenceHref : `${base}${catalogPath}`}">← ${isSegment ? "sequence metrics" : "all samples"}</a><span><a href="${isSegment ? segmentNeighborHref(-1) : sampleHref(neighbor(-1))}">← previous</a><a href="${isSegment ? segmentNeighborHref(1) : sampleHref(neighbor(1))}">next →</a></span></div>
+    <div class="sample-nav"><a href="${isSegment || isReplay ? sequenceHref : `${base}${catalogPath}`}">← ${isReplay ? "sequence comparison" : isSegment ? "sequence metrics" : "all samples"}</a><span><a href="${isSegment ? segmentNeighborHref(-1) : sampleHref(neighbor(-1))}">← previous</a><a href="${isSegment ? segmentNeighborHref(1) : sampleHref(neighbor(1))}">next →</a></span></div>
     <header class="topbar">
       <div><div class="eyebrow">${example.dataset} / ${example.split} / baseline comparison</div><h1>${example.label}</h1><p>${example.description}</p></div>
       <div class="meta"><span><small>object</small>${example.objectName}</span><span><small>frames</small>${example.frameCount}</span><span><small>fps</small>${example.fps}</span></div>
     </header>
+    ${isReplay ? replayPanel(replay, replayIndex) : ""}
     <section class="workspace">
       <div class="tabs" role="tablist" aria-label="Visualization type">
         <button class="tab active" data-tab="overlay" role="tab">2D overlay</button>
@@ -173,7 +192,8 @@ try {
 let sceneViewer = null;
 let sceneLoading = null;
 let activeTab = "overlay";
-let currentFrame = 0;
+let currentFrame = isReplay && Number.isFinite(Number(pageParams.get("frame")))
+  ? Math.max(0, Math.min(example.frameCount - 1, Math.round(Number(pageParams.get("frame"))))) : 0;
 let playing = false;
 let videoCallback = null;
 let animationFrame = null;
@@ -251,6 +271,11 @@ function setFrame(frame, seekVideo = true, force = false) {
   if (activeTab === "scene") sceneViewer?.setProgress(progress);
   frameLabel.textContent = `${String(safeFrame).padStart(3, "0")} / ${String(example.frameCount - 1).padStart(3, "0")}`;
   timeLabel.textContent = `${(safeFrame / example.fps).toFixed(2)} s`;
+  if (isReplay) {
+    const sourceFrame = replay.sourceFrameIndices[safeFrame];
+    const value = replay.stages[replayIndex].frameCdH[String(sourceFrame)];
+    document.querySelector("#replay-frame-cdh").textContent = Number.isFinite(value) ? `${value.toFixed(2)} cm` : "Not eligible";
+  }
   if (seekVideo && Number.isFinite(inputRgb.duration)) inputRgb.currentTime = Math.min(Math.max(0, inputRgb.duration - 0.001), safeFrame / example.fps);
 }
 function cancelFrameUpdates() {
@@ -281,4 +306,16 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) stopP
 window.addEventListener("pagehide", () => { stopPlayback(); preview2d.dispose(); sceneViewer?.dispose(); });
 updateBaselineControls();
 updateSpider();
-setFrame(0, false, true);
+setFrame(currentFrame, false, true);
+if (isReplay) {
+  const goToStage = (value) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("stage", selectedStageIndex(value, replay.stages.length));
+    url.searchParams.set("frame", currentFrame);
+    url.searchParams.set("view", activeTab);
+    window.location.assign(url);
+  };
+  document.querySelectorAll("[data-replay-stage]").forEach((button) => button.addEventListener("click", () => goToStage(button.dataset.replayStage)));
+  document.querySelector("#replay-stage-select").addEventListener("change", (event) => goToStage(event.target.value));
+  if (pageParams.get("view") === "scene") document.querySelector('[data-tab="scene"]').click();
+}

@@ -11,7 +11,8 @@
     "export:choir": "python3 scripts/export_choir.py",
     "build": "npm run export && vite build",
     "preview": "vite preview",
-    "export:report-refinements": "python3 scripts/export_report_refinements.py"
+    "export:report-refinements": "python3 scripts/export_report_refinements.py",
+    "export:stage-replay": "python3 scripts/export_stage_replay.py"
   },
   "dependencies": {
     "three": "^0.180.0"

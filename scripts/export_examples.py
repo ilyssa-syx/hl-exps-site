@@ -128,11 +128,13 @@ COLLECTIONS = (
 
 def sample_html(
     sample_id: str, label: str, manifest_path: str, catalog_path: str,
-    segment_id: str | None = None,
+    segment_id: str | None = None, stage_replay: bool = False,
 ) -> str:
     escaped_id = sample_id.replace("&", "&amp;").replace('"', "&quot;")
     escaped_label = label.replace("&", "&amp;").replace("<", "&lt;")
     segment_attr = f' data-segment-id="{segment_id}"' if segment_id else ""
+    if stage_replay:
+        segment_attr += ' data-stage-replay="true"'
     return f'''<!doctype html>
 <html lang="en">
   <head>
@@ -252,6 +254,16 @@ def export_collection(collection: dict) -> int:
             examples.append(payload)
             page = collection["samples_dir"] / payload["id"] / "index.html"
             page.parent.mkdir(parents=True, exist_ok=True)
+            replay = payload.get("stageReplay")
+            if replay is not None:
+                if replay.get("baselineId") not in baseline_ids or not isinstance(replay.get("data"), str):
+                    raise ValueError(f"{path}: stage replay must reference an existing baseline and data asset")
+                replay_page = page.parent / "stage-replay/index.html"
+                replay_page.parent.mkdir(parents=True, exist_ok=True)
+                replay_page.write_text(sample_html(
+                    payload["id"], f"{payload['label']} · Stage replay",
+                    collection["manifest_path"], collection["catalog_path"], stage_replay=True,
+                ), encoding="utf-8")
             if payload.get("segments"):
                 page.write_text(sequence_html(
                     payload["id"], payload["label"], collection["manifest_path"], collection["catalog_path"],
