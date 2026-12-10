@@ -21,9 +21,9 @@ export function replayExample(source, replay, index) {
   });
   const baselines = [layer(stage, "replay-current", "Selected stage", "#62e0c5")];
   if (index > 0) baselines.push(layer(replay.stages[index - 1], "replay-previous", "Previous stage", "#ff9d66"));
-  baselines.push({ ...reference, id: "replay-original", label: "Original final", color: "#55a7ff" });
+  baselines.push({ ...reference, id: "replay-original", label: "Final", color: "#55a7ff" });
   return { ...source, baselines, unavailableBaselines: [], hideMetrics: true,
-    description: "Inspect serial reconstruction stages against the previous stage and original final output." };
+    description: "Inspect serial reconstruction stages against the previous stage and final output." };
 }
 
 export function replaySidebarLink(example, item, href) {
@@ -58,7 +58,7 @@ export function replayPanel(replay, index) {
       </tbody></table></div>
     </details>
     <p class="replay-protocol">Historical CD_h in <strong>cm</strong>, using prediction-to-GT intrinsics rectification and one wrist-only sequence scale. Do not compare numerically with paper CD_h in cm².</p>
-    <p class="replay-protocol">Original final: ${fmt(replay.originalCdH)} cm. Replay final: ${fmt(replay.finalCdH)} cm. ${replay.endpointEqual ? "Final geometry reproduced within 1e−6." : "The replay is numerically close but does not reproduce every geometry field exactly."}</p>
+    <p class="replay-protocol">Final: ${fmt(replay.originalCdH)} cm. Replay final: ${fmt(replay.finalCdH)} cm. ${replay.endpointEqual ? "Final geometry reproduced within 1e−6." : "The replay is numerically close but does not reproduce every geometry field exactly."}</p>
     <p class="replay-protocol">${escapeHtml(replay.inputNote)} Only the selected candidate path is shown.</p>
   </section>`;
 }
