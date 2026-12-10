@@ -5,7 +5,7 @@ export class SceneViewer {
   constructor(canvas, layers) {
     this.canvas = canvas;
     this.layers = new Map(layers.map((layer) => [layer.id, { ...layer, data: null, loading: null, group: null }]));
-    this.visible = new Set(layers.map((layer) => layer.id));
+    this.visible = new Set();
     this.progress = 0;
     this.currentFrame = -1;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });

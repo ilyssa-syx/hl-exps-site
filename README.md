@@ -21,6 +21,11 @@ shareable page containing:
 - independently toggleable experiment overlays in 2D and 3D;
 - one shared sequence timeline.
 
+Sample pages start with no baselines selected and show only the input RGB.
+Click a baseline in the sidebar or a layer chip to load and show it; click again
+to hide it. Selection is shared across 2D, 3D, SPIDER, and the metric rows.
+Reconstruction data is loaded only for baselines you select.
+
 All samples use their real input RGB, MANO hand mesh, object mesh, and per-frame
 camera-space transforms.
 

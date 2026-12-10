@@ -34,7 +34,7 @@ const palette = ["#55a7ff", "#ff6f91", "#62e0c5", "#f6c85f"];
 const colors = Object.fromEntries(example.baselines.map((item, index) => [
   item.id, item.color || palette[index % palette.length],
 ]));
-const selected = new Set(example.baselines.map((item) => item.id));
+const selected = new Set();
 const reconstructionCache = new Map();
 const reconstructionFor = (item) => {
   if (!reconstructionCache.has(item.id)) {
@@ -58,17 +58,17 @@ const segmentNeighborHref = (offset) => {
 };
 
 const baselineControls = example.baselines.map((item) => `
-  <button class="baseline-toggle" data-baseline="${item.id}" aria-pressed="true" style="--baseline:${colors[item.id]}">
+  <button class="baseline-toggle" data-baseline="${item.id}" aria-pressed="false" style="--baseline:${colors[item.id]}">
     <i></i><span>${item.label}</span><small>${item.views.spider ? "2D · 3D · SPIDER" : "2D · 3D"}</small>
   </button>`).join("") + (example.unavailableBaselines || []).map((item) => `
   <button class="baseline-toggle" disabled aria-pressed="false" style="--baseline:${item.color}" title="${item.reason}">
     <i></i><span>${item.label}</span><small>UNAVAILABLE</small>
   </button>`).join("");
 const layerChips = example.baselines.map((item) => `
-  <button class="layer-chip" data-baseline="${item.id}" aria-pressed="true" style="--baseline:${colors[item.id]}"><i></i>${item.label}</button>`).join("");
+  <button class="layer-chip" data-baseline="${item.id}" aria-pressed="false" style="--baseline:${colors[item.id]}"><i></i>${item.label}</button>`).join("");
 const spiderCards = example.baselines.filter((item) => item.views.spider).map((item) => {
   const spider = item.views.spider;
-  return `<article class="spider-run" data-baseline="${item.id}" style="--baseline:${colors[item.id]}">
+  return `<article class="spider-run" hidden data-baseline="${item.id}" style="--baseline:${colors[item.id]}">
     <div class="spider-head">
       <div><i class="baseline-dot"></i><strong>${item.label}</strong><span class="status evaluated">evaluated</span><small>${spider.robot} · ${spider.embodiment}</small></div>
     </div>
@@ -89,7 +89,7 @@ const metricColumns = comparisonMetrics([
 ], example.baselines);
 const metricTable = `<div class="metric-scroll"><table class="metric-table">
   <thead><tr><th>Baseline</th>${metricColumns.map((metric) => `<th>${metric.label}<small>${metric.direction === "max" ? "↑" : "↓"}${metric.unit ? ` · ${metric.unit}` : ""}</small></th>`).join("")}</tr></thead>
-  <tbody>${example.baselines.map((item) => `<tr data-baseline="${item.id}" style="--baseline:${colors[item.id]}">
+  <tbody>${example.baselines.map((item) => `<tr hidden data-baseline="${item.id}" style="--baseline:${colors[item.id]}">
     <th><i></i>${item.label}</th>${metricColumns.map((metric) => {
       const value = metricValue(metric, item);
       if (!Number.isFinite(value)) return `<td title="${item.metricNote || "Not evaluated"}">—</td>`;
@@ -98,7 +98,7 @@ const metricTable = `<div class="metric-scroll"><table class="metric-table">
 </table></div><p class="metric-note">${example.metricNote || catalog.metricNote || "Per-sequence means from evaluation v12. Missing eligible hand predictions score 0 in scored metrics; raw means include evaluated frames only."}${example.unavailableBaselines?.length ? ` Unavailable: ${example.unavailableBaselines.map((item) => item.label).join(", ")}.` : ""}</p>`;
 const nativeMetricTables = example.baselines.filter((item) => item.nativeMetrics).map((item) => {
   const native = item.nativeMetrics;
-  return `<section class="native-metrics" data-baseline-panel="${item.id}" style="--baseline:${colors[item.id]}">
+  return `<section class="native-metrics" hidden data-baseline-panel="${item.id}" style="--baseline:${colors[item.id]}">
     <div class="metrics-heading"><h2>${native.label}</h2><p>${native.frameCount} reconstructed frames</p></div>
     <div class="metric-scroll"><table class="metric-table native-metric-table">
       <thead><tr><th>Baseline</th>${native.columns.map((column) => `<th>${column.label}<small>${column.unit}</small></th>`).join("")}</tr></thead>
@@ -107,7 +107,7 @@ const nativeMetricTables = example.baselines.filter((item) => item.nativeMetrics
   </section>`;
 }).join("");
 const coverageNotes = example.baselines.filter((item) => item.coverageNote).map((item) =>
-  `<p class="coverage-note" data-baseline-panel="${item.id}">${item.coverageNote}</p>`
+  `<p class="coverage-note" hidden data-baseline-panel="${item.id}">${item.coverageNote}</p>`
 ).join("");
 
 document.querySelector("#app").innerHTML = `
@@ -115,7 +115,7 @@ document.querySelector("#app").innerHTML = `
     <a class="brand" href="${base}${catalogPath}"><span class="brand-mark">HL</span><span><strong>Experiments</strong><small>test comparison</small></span></a>
     <div class="sidebar-label">Visible baselines</div>
     <nav class="baseline-controls">${baselineControls}</nav>
-    <p class="sidebar-hint">${example.baselines.length > 2 ? "Toggle baselines to compare any combination." : "Select either baseline or show both together."}</p>
+    <p class="sidebar-hint">No baselines selected by default. Select a baseline to load and show it; select again to hide it.</p>
     <a class="repo-link" href="https://github.com/ilyssa-syx/hl-exps-site">GitHub repository ↗</a>
   </aside>
   <main>

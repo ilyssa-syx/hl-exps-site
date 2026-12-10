@@ -82,11 +82,10 @@ export class Preview2D {
       ...layer, data: null, loading: null, hand: null, object: null,
       colorRgb: rgb(layer.color), pose: new Float32Array(16),
     }]));
-    this.visible = new Set(layers.map((layer) => layer.id));
+    this.visible = new Set();
     this.onError = onError;
-    // Long HO3D sequences contain about 15 MB of hand vertices per baseline.
-    // Preserve layer order so the input reconstruction becomes interactive
-    // before the two comparison runs consume bandwidth in the background.
+    // Load only selected layers, one at a time, to avoid competing downloads
+    // for the large reconstruction buffers in long sequences.
     this.loadQueue = Promise.resolve();
     this.progress = 0;
     this.gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true });
