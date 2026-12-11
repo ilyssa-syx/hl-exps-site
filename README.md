@@ -204,6 +204,31 @@ node --test scripts/tests/test_metrics.mjs
 
 ### Import completed HO3D CHOIR and AGILE results
 
+For the complete 18-sequence downloaded AGILE release, use:
+
+```bash
+python3 scripts/export_agile_ho3d.py \
+  --results-root /path/to/baseline_runs/AGILE \
+  --timeline-manifest /path/to/ho3d18-dense-rgb-scoring-inputs/manifest.json
+npm run build
+```
+
+This imports `SCENE/{SCENE-full.tar.gz,completion.json}` directly, verifies
+each archive's SHA256 and size, and reads only the portable final geometry
+and textured mesh. The timeline manifest supplies sequence lengths and image
+dimensions; CHOIR predictions and source code are not required. All 18 sequences
+must have complete, matching stride-5 frame coverage before configs are updated.
+Existing RGB and all other baseline records are preserved. AGILE remains labelled
+as not evaluated with the site's report evaluator.
+
+The release is staged at `r2_assets/experiments/20261211-agile-ho3d18-v1/`.
+`configs/HO3D_REPORT_STRIDE5_TEST/agile-import.json` records archive and bundle
+hashes and per-sequence coverage. Upload the release to its matching R2 prefix
+before publishing the frontend. Choose a new `--release` for changed geometry
+because published assets use immutable cache headers.
+
+The earlier combined importer remains available for older extracted bundles:
+
 ```bash
 python3 scripts/export_ho3d_baselines.py \
   --choir-manifest /path/to/choir-dense-rgb-batch/manifest.json \

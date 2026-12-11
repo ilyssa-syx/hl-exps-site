@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "ho3d-report-stride5--SMu40",
   "label": "SMu40",
-  "description": "Report test comparison of AdaDex, 5 refine 1/2/3 and 5 refine parallel 1/2/3, with CHOIR.",
+  "description": "Report test comparison of AdaDex, 5 refine 1/2/3 and 5 refine parallel 1/2/3, with CHOIR AGILE is also available.",
   "dataset": "HO3D report stride-5",
   "split": "report test stride-5",
   "objectName": "025_mug",
@@ -671,6 +671,26 @@
       },
       "metricNote": "Round 8 final winner; hoi-reconstruction-evaluation raw per-sequence means. Evaluation frame selection can differ from older methods on this page.",
       "coverageNote": "20 refine parallel: 205/205 source frames reconstructed."
+    },
+    {
+      "id": "agile",
+      "label": "AGILE",
+      "color": "#06b6d4",
+      "metricStatus": "not-evaluated",
+      "metricNote": "AGILE has not been evaluated with the site's report evaluator.",
+      "coverageNote": "AGILE: 205/205 stride-5 frames. Input: AGILE prepared RGBD inputs.",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu40/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261211-agile-ho3d18-v1/SMu40/agile/reconstruction/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261211-agile-ho3d18-v1/SMu40/agile/reconstruction/reconstruction.json"
+        }
+      }
     }
   ],
   "metricLabel": "Report evaluation",
