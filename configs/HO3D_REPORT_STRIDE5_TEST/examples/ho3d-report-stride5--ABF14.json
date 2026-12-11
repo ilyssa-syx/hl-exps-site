@@ -694,7 +694,7 @@
     }
   ],
   "metricLabel": "Report evaluation",
-  "metricNote": "Per-sequence paper metrics. CD and CD_h are squared distances in cm\u00b2. Evaluated frame sets can differ between methods. Missing paper evaluations are shown explicitly; legacy and CHOIR-native metrics are not substitutes.",
+  "metricNote": "Custom metrics are shown first, using scored CD-H and scored hand IoU; ordinary CD-H (cm) and paper CD_h (cm\u00b2) are separate metrics. Paper metrics follow in the same table. Each group records its own evaluated frame count; frame populations and evaluator revisions can differ by method. HO3D wrist rotation is N/A because ground truth is unavailable.",
   "reportMetrics": {
     "columns": [
       {
@@ -728,6 +728,71 @@
         "direction": "max"
       }
     ],
+    "customColumns": [
+      {
+        "key": "add_aligned_mean_cm",
+        "label": "ADD-S aligned",
+        "unit": "cm",
+        "direction": "min",
+        "digits": 4,
+        "legacyKey": "addAligned",
+        "statistic": "mean"
+      },
+      {
+        "key": "obj_rel_mean_cm",
+        "label": "Object-relative motion",
+        "unit": "cm",
+        "direction": "min",
+        "digits": 4,
+        "legacyKey": "objRel",
+        "statistic": "mean"
+      },
+      {
+        "key": "cd_h_scored_mean_cm",
+        "label": "Scored CD-H",
+        "unit": "cm",
+        "direction": "min",
+        "digits": 4,
+        "legacyKey": "cdH",
+        "statistic": "scoredMean"
+      },
+      {
+        "key": "object_amodal_mean_iou",
+        "label": "Object amodal IoU",
+        "unit": "ratio",
+        "direction": "max",
+        "digits": 4,
+        "legacyKey": "objectAmodalIou",
+        "statistic": "mean"
+      },
+      {
+        "key": "hand_amodal_scored_mean_iou",
+        "label": "Scored hand amodal IoU",
+        "unit": "ratio",
+        "direction": "max",
+        "digits": 4,
+        "legacyKey": "handAmodalIou",
+        "statistic": "scoredMean"
+      },
+      {
+        "key": "wrist_pose_translation_mean_mm",
+        "label": "Wrist translation",
+        "unit": "mm",
+        "direction": "min",
+        "digits": 4,
+        "legacyKey": "wristTranslation",
+        "statistic": "mean"
+      },
+      {
+        "key": "wrist_pose_rotation_mean_deg",
+        "label": "Wrist rotation",
+        "unit": "deg",
+        "direction": "min",
+        "digits": 4,
+        "legacyKey": "wristRotation",
+        "statistic": "mean"
+      }
+    ],
     "rows": [
       {
         "baselineId": "adadex",
@@ -742,6 +807,23 @@
         },
         "evaluatedFrames": 178,
         "source": {
+          "dataset": "ho3d",
+          "method": "adadex"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 1.2580066487360537,
+          "obj_rel_mean_cm": 2.7082823302786228,
+          "cd_h_scored_mean_cm": 6.844201428166936,
+          "object_amodal_mean_iou": 0.8287615983673696,
+          "hand_amodal_scored_mean_iou": 0.44855909434597147,
+          "wrist_pose_translation_mean_mm": 55.817535100358256,
+          "wrist_pose_rotation_mean_deg": null
+        },
+        "customMissingReasons": {
+          "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+        },
+        "customEvaluatedFrames": 178,
+        "customSource": {
           "dataset": "ho3d",
           "method": "adadex"
         }
@@ -761,6 +843,23 @@
         "source": {
           "dataset": "ho3d",
           "method": "five-refine-1"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 1.2274638675571827,
+          "obj_rel_mean_cm": 2.7226581069204094,
+          "cd_h_scored_mean_cm": 3.7880752756354514,
+          "object_amodal_mean_iou": 0.8466727231325728,
+          "hand_amodal_scored_mean_iou": 0.7215356090095606,
+          "wrist_pose_translation_mean_mm": 29.494438092360337,
+          "wrist_pose_rotation_mean_deg": null
+        },
+        "customMissingReasons": {
+          "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+        },
+        "customEvaluatedFrames": 178,
+        "customSource": {
+          "dataset": "ho3d",
+          "method": "five-refine-1"
         }
       },
       {
@@ -776,6 +875,23 @@
         },
         "evaluatedFrames": 178,
         "source": {
+          "dataset": "ho3d",
+          "method": "five-refine-2"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 2.6624195920617395,
+          "obj_rel_mean_cm": 5.043566455106951,
+          "cd_h_scored_mean_cm": 6.570997927296028,
+          "object_amodal_mean_iou": 0.7622028066870872,
+          "hand_amodal_scored_mean_iou": 0.5729208913411987,
+          "wrist_pose_translation_mean_mm": 50.86972299318635,
+          "wrist_pose_rotation_mean_deg": null
+        },
+        "customMissingReasons": {
+          "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+        },
+        "customEvaluatedFrames": 178,
+        "customSource": {
           "dataset": "ho3d",
           "method": "five-refine-2"
         }
@@ -795,6 +911,23 @@
         "source": {
           "dataset": "ho3d",
           "method": "five-refine-3"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 1.3843185282155368,
+          "obj_rel_mean_cm": 3.078020999492225,
+          "cd_h_scored_mean_cm": 5.1932803519656145,
+          "object_amodal_mean_iou": 0.8340744436456916,
+          "hand_amodal_scored_mean_iou": 0.512026953228404,
+          "wrist_pose_translation_mean_mm": 58.18770840462674,
+          "wrist_pose_rotation_mean_deg": null
+        },
+        "customMissingReasons": {
+          "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+        },
+        "customEvaluatedFrames": 178,
+        "customSource": {
+          "dataset": "ho3d",
+          "method": "five-refine-3"
         }
       },
       {
@@ -810,6 +943,23 @@
         },
         "evaluatedFrames": 178,
         "source": {
+          "dataset": "ho3d",
+          "method": "five-refine-parallel-1"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 1.6400356989228324,
+          "obj_rel_mean_cm": 4.363404029338374,
+          "cd_h_scored_mean_cm": 5.104846052909165,
+          "object_amodal_mean_iou": 0.831050897917051,
+          "hand_amodal_scored_mean_iou": 0.6840962007474364,
+          "wrist_pose_translation_mean_mm": 49.997519852070326,
+          "wrist_pose_rotation_mean_deg": null
+        },
+        "customMissingReasons": {
+          "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+        },
+        "customEvaluatedFrames": 178,
+        "customSource": {
           "dataset": "ho3d",
           "method": "five-refine-parallel-1"
         }
@@ -829,6 +979,23 @@
         "source": {
           "dataset": "ho3d",
           "method": "five-refine-parallel-2"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 1.1783629863449696,
+          "obj_rel_mean_cm": 2.670956106930129,
+          "cd_h_scored_mean_cm": 6.960942749227031,
+          "object_amodal_mean_iou": 0.8755528752723437,
+          "hand_amodal_scored_mean_iou": 0.5418546677807744,
+          "wrist_pose_translation_mean_mm": 58.892148392923765,
+          "wrist_pose_rotation_mean_deg": null
+        },
+        "customMissingReasons": {
+          "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+        },
+        "customEvaluatedFrames": 178,
+        "customSource": {
+          "dataset": "ho3d",
+          "method": "five-refine-parallel-2"
         }
       },
       {
@@ -844,6 +1011,23 @@
         },
         "evaluatedFrames": 178,
         "source": {
+          "dataset": "ho3d",
+          "method": "five-refine-parallel-3"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 1.1636638430397162,
+          "obj_rel_mean_cm": 2.4907181203196953,
+          "cd_h_scored_mean_cm": 3.343266406755769,
+          "object_amodal_mean_iou": 0.8755242998680371,
+          "hand_amodal_scored_mean_iou": 0.7311096457618006,
+          "wrist_pose_translation_mean_mm": 29.413965345768446,
+          "wrist_pose_rotation_mean_deg": null
+        },
+        "customMissingReasons": {
+          "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+        },
+        "customEvaluatedFrames": 178,
+        "customSource": {
           "dataset": "ho3d",
           "method": "five-refine-parallel-3"
         }
@@ -863,6 +1047,23 @@
         "source": {
           "dataset": "ho3d",
           "method": "choir"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 3.1547413374600786,
+          "obj_rel_mean_cm": 6.284474924206734,
+          "cd_h_scored_mean_cm": 4.65421577919735,
+          "object_amodal_mean_iou": 0.0,
+          "hand_amodal_scored_mean_iou": 0.0,
+          "wrist_pose_translation_mean_mm": 59.091407958041415,
+          "wrist_pose_rotation_mean_deg": null
+        },
+        "customMissingReasons": {
+          "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+        },
+        "customEvaluatedFrames": 178,
+        "customSource": {
+          "dataset": "ho3d",
+          "method": "choir"
         }
       },
       {
@@ -880,6 +1081,23 @@
         "source": {
           "dataset": "ho3d",
           "method": "agile"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 1.388419222965669,
+          "obj_rel_mean_cm": 4.704423879331115,
+          "cd_h_scored_mean_cm": 3.5213959243860136,
+          "object_amodal_mean_iou": 0.8046382459696759,
+          "hand_amodal_scored_mean_iou": 0.8026874135719256,
+          "wrist_pose_translation_mean_mm": 33.526720373818044,
+          "wrist_pose_rotation_mean_deg": null
+        },
+        "customMissingReasons": {
+          "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+        },
+        "customEvaluatedFrames": 178,
+        "customSource": {
+          "dataset": "ho3d",
+          "method": "agile"
         }
       },
       {
@@ -893,9 +1111,53 @@
           "F5_percent": null,
           "F10_percent": null
         },
-        "missingReason": "Paper metrics for this round-8 result are unavailable; only the legacy evaluation is recorded."
+        "missingReason": "Paper metrics for this round-8 result are unavailable; only the legacy evaluation is recorded.",
+        "customValues": {
+          "add_aligned_mean_cm": 1.0343948313024607,
+          "obj_rel_mean_cm": 2.317045902970147,
+          "cd_h_scored_mean_cm": 6.429998209637202,
+          "object_amodal_mean_iou": 0.8687534245212426,
+          "hand_amodal_scored_mean_iou": 0.7812471871965387,
+          "wrist_pose_translation_mean_mm": 18.081725924202566,
+          "wrist_pose_rotation_mean_deg": null
+        },
+        "customMissingReasons": {
+          "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+        },
+        "customSource": {
+          "kind": "preserved site metrics",
+          "metricsSha256": "d291adafac51419570fef45a8c6c848bb0dfec10c3e0347e590312c580994fb9",
+          "identity": {
+            "schema": "hoi-recon-hl/eval-run/v1",
+            "canonical_name": "20-sequence-grouped-refinement-round-8-e0008-i0002-ho3d-test",
+            "experiment": {
+              "display_name": "20-sequence grouped refinement \u2014 round 8",
+              "slug": "20-sequence-grouped-refinement-round-8",
+              "name_confirmed": true
+            },
+            "version": {
+              "kind": "epoch_iteration",
+              "epoch": 8,
+              "iteration": 2
+            },
+            "codebase": "/home/yuxuank/models/hoi-recon-hl/runs/run-20261209-controlled-parallel-fork-r6-merge-slurm-4235108/rounds/0008/winner/code",
+            "dataset": {
+              "slug": "ho3d",
+              "root": "/home/yuxuank/models/hoi-recon-hl/data/ho3d_report_stride5_adadex_full_input_v1",
+              "subset": "test"
+            },
+            "evaluator_id": "hoi-reconstruction-evaluation",
+            "paths": {
+              "predictions": "predictions",
+              "metrics": "metrics",
+              "logs": "logs"
+            },
+            "created_at": "2026-12-09T15:16:55.962265+00:00"
+          }
+        },
+        "customEvaluatedFrames": 178
       }
     ],
-    "note": "Per-sequence paper metrics. CD and CD_h are squared distances in cm\u00b2. Evaluated frame sets can differ between methods. Missing paper evaluations are shown explicitly; legacy and CHOIR-native metrics are not substitutes."
+    "note": "Custom metrics are shown first, using scored CD-H and scored hand IoU; ordinary CD-H (cm) and paper CD_h (cm\u00b2) are separate metrics. Paper metrics follow in the same table. Each group records its own evaluated frame count; frame populations and evaluator revisions can differ by method. HO3D wrist rotation is N/A because ground truth is unavailable."
   }
 }

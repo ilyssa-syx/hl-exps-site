@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Attach verified paper metrics to the 38 report pages without changing geometry."""
+"""Attach verified custom and paper metrics to 38 report pages without changing geometry."""
 import argparse
 import csv
 import hashlib
@@ -18,7 +18,20 @@ COLUMNS = [
         ("F10_percent", "F10", "%", "max"),
     ]
 ]
-PAPER_NOTE = "Per-sequence paper metrics. CD and CD_h are squared distances in cm². Evaluated frame sets can differ between methods. Missing paper evaluations are shown explicitly; legacy and CHOIR-native metrics are not substitutes."
+CUSTOM_COLUMNS = [
+    {"key": key, "label": label, "unit": unit, "direction": direction, "digits": 4,
+     "legacyKey": legacy, "statistic": statistic}
+    for key, label, unit, direction, legacy, statistic in [
+        ("add_aligned_mean_cm", "ADD-S aligned", "cm", "min", "addAligned", "mean"),
+        ("obj_rel_mean_cm", "Object-relative motion", "cm", "min", "objRel", "mean"),
+        ("cd_h_scored_mean_cm", "Scored CD-H", "cm", "min", "cdH", "scoredMean"),
+        ("object_amodal_mean_iou", "Object amodal IoU", "ratio", "max", "objectAmodalIou", "mean"),
+        ("hand_amodal_scored_mean_iou", "Scored hand amodal IoU", "ratio", "max", "handAmodalIou", "scoredMean"),
+        ("wrist_pose_translation_mean_mm", "Wrist translation", "mm", "min", "wristTranslation", "mean"),
+        ("wrist_pose_rotation_mean_deg", "Wrist rotation", "deg", "min", "wristRotation", "mean"),
+    ]
+]
+COMBINED_NOTE = "Custom metrics are shown first, using scored CD-H and scored hand IoU; ordinary CD-H (cm) and paper CD_h (cm²) are separate metrics. Paper metrics follow in the same table. Each group records its own evaluated frame count; frame populations and evaluator revisions can differ by method. HO3D wrist rotation is N/A because ground truth is unavailable."
 MISSING_PAPER = "Paper metrics for this round-8 result are unavailable; only the legacy evaluation is recorded."
 
 
@@ -50,6 +63,7 @@ def export(spec_path=ROOT / "configs/report-refinements.json",
     spec, source_spec = read(spec_path), read(sources_path)
     extra = source_spec["sources"]
     pending, missing, sources_used = [], [], {}
+    custom_missing, custom_sources_used = [], {}
     agile_import = read(ROOT / "configs/HO3D_REPORT_STRIDE5_TEST/agile-import.json")
     agile_hashes = {s["sequenceId"]: s["provenance"]["archiveSha256"] for s in agile_import["sequences"]}
     for dataset in spec["datasets"]:
@@ -62,6 +76,8 @@ def export(spec_path=ROOT / "configs/report-refinements.json",
                 "metrics/summary.json": s["summary_sha256"],
             }}
         loaded = {method: load_source(source) for method, source in sources.items()}
+        custom = {method: load_source(source) for method, source in source_spec["custom_sources"][ds].items()}
+        custom_sources_used[ds] = {method: data[2] for method, data in custom.items()}
         sources_used[ds] = {method: data[2] for method, data in loaded.items()}
         paths = sorted((ROOT / dataset["config_dir"]).glob("*.json"))
         if len(paths) != dataset["count"]:
@@ -116,18 +132,55 @@ def export(spec_path=ROOT / "configs/report-refinements.json",
                     row["source"] = {"dataset": ds, "method": method}
                 if row.get("missingReason"):
                     missing.append({"dataset": ds, "sequenceId": sequence, **row})
+                row["customValues"] = {}
+                row["customMissingReasons"] = {}
+                if method in custom:
+                    records, custom_summary, custom_provenance = custom[method]
+                    if custom_summary["dataset"] != ds or custom_summary["split"] != "test":
+                        raise ValueError("Custom dataset/split mismatch")
+                    record = records.get(sequence)
+                    if record:
+                        row["customEvaluatedFrames"] = int(record["cd_h_count"])
+                    row["customSource"] = {"dataset": ds, "method": method}
+                elif method == "20-refine-parallel":
+                    record = None
+                    row["customSource"] = {"kind": "preserved site metrics",
+                                           "metricsSha256": hashlib.sha256(json.dumps(baseline["metrics"], sort_keys=True).encode()).hexdigest(),
+                                           "identity": source_spec["unavailable_sources"][ds][method]["identity"]}
+                    row["customEvaluatedFrames"] = baseline["metrics"]["cdH"]["count"]
+                else:
+                    raise ValueError(f"Custom source not configured: {method}")
+                for column in CUSTOM_COLUMNS:
+                    key = column["key"]
+                    if method == "20-refine-parallel":
+                        value = baseline["metrics"].get(column["legacyKey"], {}).get(column["statistic"])
+                    else:
+                        raw = record.get(key) if record else None
+                        value = float(raw) if raw not in (None, "") else None
+                    row["customValues"][key] = value
+                    if value is None:
+                        reason = ("HO3D does not supply wrist rotation ground truth."
+                                  if ds == "ho3d" and key == "wrist_pose_rotation_mean_deg"
+                                  else "Reconstruction failed; custom metrics are unavailable.")
+                        row["customMissingReasons"][key] = reason
+                        custom_missing.append({"dataset": ds, "sequenceId": sequence,
+                                               "method": method, "metric": key, "reason": reason})
+                    elif not math.isfinite(value):
+                        raise ValueError("Nonfinite custom metric")
                 rows.append(row)
-            config["reportMetrics"] = {"columns": COLUMNS, "rows": rows, "note": PAPER_NOTE}
-            config["metricNote"] = PAPER_NOTE
+            config["reportMetrics"] = {"columns": COLUMNS, "customColumns": CUSTOM_COLUMNS, "rows": rows, "note": COMBINED_NOTE}
+            config["metricNote"] = COMBINED_NOTE
             pending.append((path, config))
     audit = {"sequenceCount": len(pending), "columns": COLUMNS, "sources": sources_used,
              "totalCells": sum(len(c["reportMetrics"]["rows"]) * len(COLUMNS) for _, c in pending),
              "missingCells": len(missing) * len(COLUMNS), "missingRows": missing,
-             "unavailableSources": source_spec["unavailable_sources"]}
+             "unavailableSources": source_spec["unavailable_sources"],
+             "customSources": custom_sources_used, "customMissingCells": custom_missing,
+             "customTotalCells": sum(len(c["reportMetrics"]["rows"]) * len(CUSTOM_COLUMNS) for _, c in pending)}
     for path, config in pending:
         path.write_text(json.dumps(config, indent=2, allow_nan=False) + "\n")
     (ROOT / "configs/report-metrics-audit.json").write_text(json.dumps(audit, indent=2) + "\n")
-    print(f"Updated {len(pending)} sequences; {audit['totalCells'] - audit['missingCells']}/{audit['totalCells']} paper metric cells available; {len(missing)} missing rows")
+    print(f"Updated {len(pending)} sequences; {audit['customTotalCells'] - len(custom_missing)}/{audit['customTotalCells']} custom cells and {audit['totalCells'] - audit['missingCells']}/{audit['totalCells']} paper cells available")
 
 
 if __name__ == "__main__":

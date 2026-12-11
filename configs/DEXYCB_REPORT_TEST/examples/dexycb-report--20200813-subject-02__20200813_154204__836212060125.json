@@ -729,7 +729,7 @@
     }
   ],
   "metricLabel": "Report evaluation",
-  "metricNote": "Per-sequence paper metrics. CD and CD_h are squared distances in cm\u00b2. Evaluated frame sets can differ between methods. Missing paper evaluations are shown explicitly; legacy and CHOIR-native metrics are not substitutes.",
+  "metricNote": "Custom metrics are shown first, using scored CD-H and scored hand IoU; ordinary CD-H (cm) and paper CD_h (cm\u00b2) are separate metrics. Paper metrics follow in the same table. Each group records its own evaluated frame count; frame populations and evaluator revisions can differ by method. HO3D wrist rotation is N/A because ground truth is unavailable.",
   "reportMetrics": {
     "columns": [
       {
@@ -763,6 +763,71 @@
         "direction": "max"
       }
     ],
+    "customColumns": [
+      {
+        "key": "add_aligned_mean_cm",
+        "label": "ADD-S aligned",
+        "unit": "cm",
+        "direction": "min",
+        "digits": 4,
+        "legacyKey": "addAligned",
+        "statistic": "mean"
+      },
+      {
+        "key": "obj_rel_mean_cm",
+        "label": "Object-relative motion",
+        "unit": "cm",
+        "direction": "min",
+        "digits": 4,
+        "legacyKey": "objRel",
+        "statistic": "mean"
+      },
+      {
+        "key": "cd_h_scored_mean_cm",
+        "label": "Scored CD-H",
+        "unit": "cm",
+        "direction": "min",
+        "digits": 4,
+        "legacyKey": "cdH",
+        "statistic": "scoredMean"
+      },
+      {
+        "key": "object_amodal_mean_iou",
+        "label": "Object amodal IoU",
+        "unit": "ratio",
+        "direction": "max",
+        "digits": 4,
+        "legacyKey": "objectAmodalIou",
+        "statistic": "mean"
+      },
+      {
+        "key": "hand_amodal_scored_mean_iou",
+        "label": "Scored hand amodal IoU",
+        "unit": "ratio",
+        "direction": "max",
+        "digits": 4,
+        "legacyKey": "handAmodalIou",
+        "statistic": "scoredMean"
+      },
+      {
+        "key": "wrist_pose_translation_mean_mm",
+        "label": "Wrist translation",
+        "unit": "mm",
+        "direction": "min",
+        "digits": 4,
+        "legacyKey": "wristTranslation",
+        "statistic": "mean"
+      },
+      {
+        "key": "wrist_pose_rotation_mean_deg",
+        "label": "Wrist rotation",
+        "unit": "deg",
+        "direction": "min",
+        "digits": 4,
+        "legacyKey": "wristRotation",
+        "statistic": "mean"
+      }
+    ],
     "rows": [
       {
         "baselineId": "adadex",
@@ -777,6 +842,21 @@
         },
         "evaluatedFrames": 15,
         "source": {
+          "dataset": "dexycb",
+          "method": "adadex"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 8.070061021380955,
+          "obj_rel_mean_cm": 16.754367494876956,
+          "cd_h_scored_mean_cm": 28.719660613271927,
+          "object_amodal_mean_iou": 0.5828336945010556,
+          "hand_amodal_scored_mean_iou": 0.707136806514528,
+          "wrist_pose_translation_mean_mm": 63.2814708020952,
+          "wrist_pose_rotation_mean_deg": 4.3915150463581085
+        },
+        "customMissingReasons": {},
+        "customEvaluatedFrames": 72,
+        "customSource": {
           "dataset": "dexycb",
           "method": "adadex"
         }
@@ -796,6 +876,21 @@
         "source": {
           "dataset": "dexycb",
           "method": "five-refine-1"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 5.761924053231875,
+          "obj_rel_mean_cm": 12.852854643069522,
+          "cd_h_scored_mean_cm": 17.090284254815842,
+          "object_amodal_mean_iou": 0.6991238801015748,
+          "hand_amodal_scored_mean_iou": 0.7756667054361768,
+          "wrist_pose_translation_mean_mm": 40.45662683910794,
+          "wrist_pose_rotation_mean_deg": 4.3915150463581085
+        },
+        "customMissingReasons": {},
+        "customEvaluatedFrames": 72,
+        "customSource": {
+          "dataset": "dexycb",
+          "method": "five-refine-1"
         }
       },
       {
@@ -811,6 +906,21 @@
         },
         "evaluatedFrames": 15,
         "source": {
+          "dataset": "dexycb",
+          "method": "five-refine-2"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 1.8681752027736769,
+          "obj_rel_mean_cm": 2.060193268241177,
+          "cd_h_scored_mean_cm": 10.702744175990423,
+          "object_amodal_mean_iou": 0.6776113568080796,
+          "hand_amodal_scored_mean_iou": 0.770852660967244,
+          "wrist_pose_translation_mean_mm": 39.08292892244127,
+          "wrist_pose_rotation_mean_deg": 4.369926042026943
+        },
+        "customMissingReasons": {},
+        "customEvaluatedFrames": 72,
+        "customSource": {
           "dataset": "dexycb",
           "method": "five-refine-2"
         }
@@ -830,6 +940,21 @@
         "source": {
           "dataset": "dexycb",
           "method": "five-refine-3"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 1.7552478983998299,
+          "obj_rel_mean_cm": 4.2695405267533175,
+          "cd_h_scored_mean_cm": 11.167203078667322,
+          "object_amodal_mean_iou": 0.803236298263073,
+          "hand_amodal_scored_mean_iou": 0.7589506953954697,
+          "wrist_pose_translation_mean_mm": 57.557347271177505,
+          "wrist_pose_rotation_mean_deg": 4.345927354362276
+        },
+        "customMissingReasons": {},
+        "customEvaluatedFrames": 72,
+        "customSource": {
+          "dataset": "dexycb",
+          "method": "five-refine-3"
         }
       },
       {
@@ -845,6 +970,21 @@
         },
         "evaluatedFrames": 15,
         "source": {
+          "dataset": "dexycb",
+          "method": "five-refine-parallel-1"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 1.3835988773239984,
+          "obj_rel_mean_cm": 1.6134311529007597,
+          "cd_h_scored_mean_cm": 4.859671201970842,
+          "object_amodal_mean_iou": 0.8040486069189178,
+          "hand_amodal_scored_mean_iou": 0.8581974564327134,
+          "wrist_pose_translation_mean_mm": 25.29498142666287,
+          "wrist_pose_rotation_mean_deg": 4.3915150463581085
+        },
+        "customMissingReasons": {},
+        "customEvaluatedFrames": 72,
+        "customSource": {
           "dataset": "dexycb",
           "method": "five-refine-parallel-1"
         }
@@ -864,6 +1004,21 @@
         "source": {
           "dataset": "dexycb",
           "method": "five-refine-parallel-2"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 2.939388465550211,
+          "obj_rel_mean_cm": 4.998846262076896,
+          "cd_h_scored_mean_cm": 7.475991053713693,
+          "object_amodal_mean_iou": 0.7588243732849757,
+          "hand_amodal_scored_mean_iou": 0.7439445869790183,
+          "wrist_pose_translation_mean_mm": 36.15641480022006,
+          "wrist_pose_rotation_mean_deg": 4.410207178857592
+        },
+        "customMissingReasons": {},
+        "customEvaluatedFrames": 72,
+        "customSource": {
+          "dataset": "dexycb",
+          "method": "five-refine-parallel-2"
         }
       },
       {
@@ -879,6 +1034,21 @@
         },
         "evaluatedFrames": 15,
         "source": {
+          "dataset": "dexycb",
+          "method": "five-refine-parallel-3"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 2.8921008143160076,
+          "obj_rel_mean_cm": 5.040519663454099,
+          "cd_h_scored_mean_cm": 7.910967922872967,
+          "object_amodal_mean_iou": 0.7441786287559403,
+          "hand_amodal_scored_mean_iou": 0.798814095556736,
+          "wrist_pose_translation_mean_mm": 28.90288442704413,
+          "wrist_pose_rotation_mean_deg": 4.353618451290661
+        },
+        "customMissingReasons": {},
+        "customEvaluatedFrames": 72,
+        "customSource": {
           "dataset": "dexycb",
           "method": "five-refine-parallel-3"
         }
@@ -898,6 +1068,21 @@
         "source": {
           "dataset": "dexycb",
           "method": "choir"
+        },
+        "customValues": {
+          "add_aligned_mean_cm": 2.7367703351709576,
+          "obj_rel_mean_cm": 4.8275328051351325,
+          "cd_h_scored_mean_cm": 8.748229619529512,
+          "object_amodal_mean_iou": 0.0,
+          "hand_amodal_scored_mean_iou": 0.0,
+          "wrist_pose_translation_mean_mm": 62.733751230769684,
+          "wrist_pose_rotation_mean_deg": 19.121373679902817
+        },
+        "customMissingReasons": {},
+        "customEvaluatedFrames": 72,
+        "customSource": {
+          "dataset": "dexycb",
+          "method": "choir"
         }
       },
       {
@@ -911,9 +1096,51 @@
           "F5_percent": null,
           "F10_percent": null
         },
-        "missingReason": "Paper metrics for this round-8 result are unavailable; only the legacy evaluation is recorded."
+        "missingReason": "Paper metrics for this round-8 result are unavailable; only the legacy evaluation is recorded.",
+        "customValues": {
+          "add_aligned_mean_cm": 2.184741552505228,
+          "obj_rel_mean_cm": 4.671136498634874,
+          "cd_h_scored_mean_cm": 7.387421187427309,
+          "object_amodal_mean_iou": 0.7386446139878697,
+          "hand_amodal_scored_mean_iou": 0.7786598569817014,
+          "wrist_pose_translation_mean_mm": 17.743702199723984,
+          "wrist_pose_rotation_mean_deg": 4.363291679157151
+        },
+        "customMissingReasons": {},
+        "customSource": {
+          "kind": "preserved site metrics",
+          "metricsSha256": "9a0bd76f8f5dfbe3e6cabaef4ab6661b9c1e4654a5364d42882b7025a03708fc",
+          "identity": {
+            "schema": "hoi-recon-hl/eval-run/v1",
+            "canonical_name": "20-sequence-grouped-refinement-round-8-e0008-i0002-dexycb-test",
+            "experiment": {
+              "display_name": "20-sequence grouped refinement \u2014 round 8",
+              "slug": "20-sequence-grouped-refinement-round-8",
+              "name_confirmed": true
+            },
+            "version": {
+              "kind": "epoch_iteration",
+              "epoch": 8,
+              "iteration": 2
+            },
+            "codebase": "/home/yuxuank/models/hoi-recon-hl/runs/run-20261209-controlled-parallel-fork-r6-merge-slurm-4235108/rounds/0008/winner/code",
+            "dataset": {
+              "slug": "dexycb",
+              "root": "/home/yuxuank/models/hoi-recon-hl/data/dexycb_report_adadex_full_input_v1",
+              "subset": "test"
+            },
+            "evaluator_id": "hoi-reconstruction-evaluation",
+            "paths": {
+              "predictions": "predictions",
+              "metrics": "metrics",
+              "logs": "logs"
+            },
+            "created_at": "2026-12-09T14:29:08.218463+00:00"
+          }
+        },
+        "customEvaluatedFrames": 72
       }
     ],
-    "note": "Per-sequence paper metrics. CD and CD_h are squared distances in cm\u00b2. Evaluated frame sets can differ between methods. Missing paper evaluations are shown explicitly; legacy and CHOIR-native metrics are not substitutes."
+    "note": "Custom metrics are shown first, using scored CD-H and scored hand IoU; ordinary CD-H (cm) and paper CD_h (cm\u00b2) are separate metrics. Paper metrics follow in the same table. Each group records its own evaluated frame count; frame populations and evaluator revisions can differ by method. HO3D wrist rotation is N/A because ground truth is unavailable."
   }
 }

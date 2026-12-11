@@ -56,3 +56,34 @@ test("zero stays numeric and missing reasons are escaped", () => {
   assert.ok(!html.includes("<img"));
   assert.match(html, /&lt;method&gt;/);
 });
+
+test("custom metrics lead the same table and remain available when paper metrics are missing", () => {
+  let available = 0, unavailable = 0, noGroundTruth = 0;
+  for (const example of examples) {
+    const report = example.reportMetrics;
+    const html = reportMetricsTable(report);
+    assert.ok(html.indexOf("Custom metrics") < html.indexOf("Paper metrics"));
+    assert.equal(report.customColumns.length, 7);
+    assert.deepEqual(report.customColumns.map((c) => c.unit), ["cm", "cm", "cm", "ratio", "ratio", "mm", "deg"]);
+    for (const row of report.rows) {
+      for (const [key, value] of Object.entries(row.customValues)) {
+        if (value === null) {
+          unavailable++;
+          const reason = row.customMissingReasons[key];
+          assert.ok(reason);
+          if (reason.includes("ground truth")) noGroundTruth++;
+        } else {
+          available++;
+          assert.ok(Number.isFinite(value));
+        }
+      }
+      if (row.baselineId === "20-refine-parallel") {
+        assert.ok(Number.isFinite(row.customValues.cd_h_scored_mean_cm));
+        assert.equal(row.values.CD_h_cm2, null);
+      }
+    }
+  }
+  assert.equal(available, 2334);
+  assert.equal(unavailable, 186);
+  assert.equal(noGroundTruth, 180);
+});

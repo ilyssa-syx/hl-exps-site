@@ -79,10 +79,13 @@ the deployed website has no dependency on those source checkouts.
 
 ## Development
 
-The 20 DexYCB report pages and 18 HO3D report pages each show one paper-metric
-comparison table, with all methods visible independently of geometry selection.
-Columns are MPJPE (mm), CD and CD_h (cm²), F5 and F10 (%), plus the evaluated
-frame count. Other galleries retain their existing metrics displays.
+The 20 DexYCB report pages and 18 HO3D report pages each show one comparison
+table, with all methods visible independently of geometry selection. The first
+column group contains the user's custom evaluation: ADD-S aligned, object-relative
+motion, scored CD-H (cm), object amodal IoU, scored hand amodal IoU, wrist translation
+(mm) and wrist rotation (degrees). The second group contains paper MPJPE (mm), CD
+and CD_h (cm²), F5 and F10 (%). Each group has its own evaluated frame count.
+Other galleries retain their existing metrics displays.
 
 ```bash
 python3 scripts/export_report_metrics.py
@@ -92,11 +95,14 @@ npm run build
 The exporter reads the frozen sources in `configs/report-refinements.json` and
 `configs/report-metrics-sources.json`, checks their hashes, and verifies the AGILE
 archive identity against the displayed release. It preserves reconstruction URLs
-and the original legacy/native metric data. Only matching paper evaluations fill
-the unified table. Frame sets can differ by method, so the table reports their
+and the original legacy/native metric data. Each metric group uses its own
+matching evaluation. Frame sets can differ by method, so the table reports their
 counts and does not mark a best method across unmatched populations.
 `configs/report-metrics-audit.json` records sources and every missing metric row.
-Currently 1,605 of 1,800 cells are available: all 38 round-8 `20 refine parallel`
+Custom sources are pinned in `custom_sources` in the same source spec. Custom
+values fill 2,334 of 2,520 cells: 180 HO3D wrist rotations have no ground truth,
+and six other custom metrics are absent for the failed CHOIR GPMF12 result.
+For paper metrics, 1,605 of 1,800 cells are available: all 38 round-8 `20 refine parallel`
 rows lack the five paper metrics, and CHOIR GPMF12 lacks reconstruction and metrics.
 
 ### Round-8 stage replay

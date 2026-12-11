@@ -158,7 +158,9 @@ input[type="range"] { width: 100%; accent-color: var(--mint); }
 .metric-note { margin: 13px 3px 1px; color: #68768b; font: 400 9px/1.6 "DM Mono"; }
 .native-metrics { margin-top: 28px; }
 .native-metric-table { min-width: 780px; }
-.report-metric-table { min-width: 940px; font-size: .875rem; }
+.report-metric-table { min-width: 1840px; font-size: .875rem; }
+.report-metric-table thead tr:nth-child(2) th:first-child { position: static; }
+.report-metric-table th[scope="colgroup"] { text-align: center; background: #1b2a3e; }
 .report-metric-table thead th { font-size: .875rem; text-transform: none; }
 .report-metric-table thead small { font-size: .875rem; }
 .report-metric-table tbody th { min-width: 230px; max-width: 320px; white-space: normal; }

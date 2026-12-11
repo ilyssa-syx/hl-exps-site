@@ -103,5 +103,147 @@
         "missing_protocol": "Report paper metrics"
       }
     }
+  },
+  "custom_sources": {
+    "dexycb": {
+      "adadex": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/adadex-first-frame-gt-modal-20261203-custom-eval-baseline-dexycb-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "8b0b9534b4254ac802e8b9746da3a54273cc5297b9097bc92293e5a7030a3a66",
+          "metrics/summary.json": "1cb0a8a9d276726e5bfff1cb1e3216d309c5e1940c9352c779aee9a398945d1c",
+          "eval_run.json": "b29afeb9fb4d666dfb2b48fc46b432dfbee453a42fc1b70cdc6829640a5c734a"
+        }
+      },
+      "choir": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/choir-dexycb-raw-firstmask-20261206-custom-eval-baseline-dexycb-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "3fa3ae57cdfeeff2534471e32176580887a4e0a56ff5d446afd86bd291d0f765",
+          "metrics/summary.json": "57c175d2fb529b1c87c30c0aa756c4c7769d6740632a8d4877d592c4d5a8b0fc",
+          "eval_run.json": "4aa83c13a83ccdbabc322286176ea0202e24d1db51429c1d66536bf7db1a5ce6"
+        }
+      },
+      "five-refine-1": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-custom-eval-q0155-dexycb-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "a1a935d7f12d6d26b68a71488111a45e68b303a89a79df8cb93c8fa72d18bc58",
+          "metrics/summary.json": "34cb418814cb75944ad29e9f2cf6e69f48949791488ac39cf60d5d909ba4046c",
+          "eval_run.json": "03860af2ffb97ea1970c215909e632393d34f69a9d8c17554bb3cb2dcd67d2ad"
+        }
+      },
+      "five-refine-2": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-custom-eval-q0166-dexycb-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "33b60243e03486cd2909c1411dd2b2649bbb1aea9c850d185d15ecc794540eed",
+          "metrics/summary.json": "21eaeb0924a69b65587583b61486b5499369546179f8bab4867bd4411b0d535b",
+          "eval_run.json": "16258b2cabfa5cdfae05316a34a2bfd4b05b48fe1a1562d6f786cc660c50b9fc"
+        }
+      },
+      "five-refine-3": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-custom-eval-q0148-dexycb-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "669555834d58effe0fa13bdd622bf48aaa8ddf3b1b5e5487aee14e2d411b3950",
+          "metrics/summary.json": "b8cda2b8d71164124992ecb010a2c1ad61f613cff60fd6464d9aa79e9d5fc2ef",
+          "eval_run.json": "da5d739ae491b82d696a0c81cd46ec649753b93b411f1d6591943ddf3a107587"
+        }
+      },
+      "five-refine-parallel-1": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r1-custom-eval-q0007-dexycb-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "530b9f3a0de62f0c01f991b0ddae4c35a08e8d2b87c76781c32764656a93ab33",
+          "metrics/summary.json": "e6c5b6d0bb4e7115bb68c22329a044e2eb0a1aa023ad9368fff702f80b34553f",
+          "eval_run.json": "0eb483236423a7fe16a669af83ce457dd547e4313211d4cd6a31d8a1b029f0c0"
+        }
+      },
+      "five-refine-parallel-2": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r2-custom-eval-q0007-dexycb-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "5af60d1b346a96a5dfe842ddb48727b483a7c189acd7749f517a6b62f4d61a07",
+          "metrics/summary.json": "708477206829f16dd1c6937f05fe1fb8c1d10df2a029a8a354e856af0c3ac4bd",
+          "eval_run.json": "b026bcbadc45622709758d5412d0d2478b4eb03a31787c9a3bab9f7c9a977df5"
+        }
+      },
+      "five-refine-parallel-3": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r3-custom-eval-q0004-dexycb-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "3124fbfc0d9fb28cf6ca4dafe49ec30b11a6598ef8297d80a803db62ecae1da6",
+          "metrics/summary.json": "a4f2f22841c50ed5fd37be2217ef9a4366694764b81dfba182f3fc1e00df9d8e",
+          "eval_run.json": "45283210b1ea9942b629b7a68acee6077f8263411fbdb3d6aacdaccee5d48b6e"
+        }
+      }
+    },
+    "ho3d": {
+      "adadex": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/adadex-first-frame-gt-modal-20261203-custom-eval-baseline-ho3d-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "02f7970fcfcf2bdd249c619578ceb283f09b77fd0aaae0fd80de1d90e5963ebb",
+          "metrics/summary.json": "d6dce01e2e40d6db5406ee0aba79623f3527c44834ce3a88abb3375fa2bb68a4",
+          "eval_run.json": "4562f197104757e59fa9ca196b2998209f72e10b26f4932ec951b24b7ac6d239"
+        }
+      },
+      "choir": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/choir-ho3d-dense-rgb-20261207-custom-eval-baseline-ho3d-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "97053613c4bcc8fe54c2f3642feb7306f2edf5dca805a98f2fb2d20e65691dcc",
+          "metrics/summary.json": "a5795d9ff4e3c3c7a9ddce3702b8e1afdf91f49b78924dbdf4a0a356c70716b1",
+          "eval_run.json": "b5aa49916b936c6c40a25d2e97db9e39e4d81778dd0d8517bfc92d426e2798b1"
+        }
+      },
+      "five-refine-1": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-custom-eval-q0155-ho3d-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "292afe9dd644c05cb84b927e615908cf212adc0a052a0d4d53c29a5184c4919b",
+          "metrics/summary.json": "2119b29143565c6113f70dc675589f272fe864ea242d8ce1286b523eb86b8da4",
+          "eval_run.json": "055541c69a3ffecd2ec367beea6775e64d63a16f53a80072c453b54b478da6e2"
+        }
+      },
+      "five-refine-2": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-custom-eval-q0166-ho3d-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "21ac74658c44bf2221dd0cc392e0e6db8c029e4c96985a552f76a49ead902a05",
+          "metrics/summary.json": "c63c84a9ae8c598ab0c9c231c3a84ba29dc394db64cf875c09f8bf39164d6a96",
+          "eval_run.json": "8b71bff895cc46850f77f9c62108ce32842b5f715db77e03b49fab0806d66d51"
+        }
+      },
+      "five-refine-3": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/5-examples-overfit-adadex-refinement-custom-eval-q0148-ho3d-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "f0e219d0503c9555543fed6e75a7c3d29be6a34e86b681ac7a6ed5f0782cd159",
+          "metrics/summary.json": "d1539effdb37487c7c0c5730635f2d8ff122361db66502fc013f89b907702fb6",
+          "eval_run.json": "e34224d5512be92bd81008ce43561f40d5299c70978afedb5ebca2ac9dfdb5d8"
+        }
+      },
+      "five-refine-parallel-1": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r1-custom-eval-q0007-ho3d-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "74965758b8ab7bfdc2bb3f6940eb0705a51bfd1654554a24c542bb573479363e",
+          "metrics/summary.json": "84943dbe92711120a8f08e74dda5f19decf8c39fe7ca227f89625b3ed7b58f8e",
+          "eval_run.json": "51846ca976a251e5cdda1cf3d2e5fd8577d6badfe24e96fd78d09bbe2e91efd4"
+        }
+      },
+      "five-refine-parallel-2": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r2-custom-eval-q0007-ho3d-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "4a04ae6801854ae411da99d0324b9fe2c83461bea205b5f22917d706c1ee426b",
+          "metrics/summary.json": "40f6adb74e20b0d7c2a02dadc849ebf8140a67c66d89cf1edc93c5e213cc0021",
+          "eval_run.json": "904df2baa6d84535c3eeda087a5e90f776cc86df8deef19399dffbb53221e6cc"
+        }
+      },
+      "five-refine-parallel-3": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/controlled-parallel-70m15m-r3-custom-eval-q0004-ho3d-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "1b6f3c5f8580676aa81d682d467aa0fd92d45af27c4f08f64c97c7d1a78ac88d",
+          "metrics/summary.json": "9e9b494a190f87ba9232cb090896a001ef67100cb09e7842d48d2345dc9e48f8",
+          "eval_run.json": "b2eb81ae163460f91c65a2208d90933e7396c5267b848646781fba77eb95d29e"
+        }
+      },
+      "agile": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/agile-ho3d-18-sequence-custom-eval-baseline-ho3d-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "722af4070039f54b1883b2c435c7f156d591f89bd3e54e1fe9419830dbc96f98",
+          "metrics/summary.json": "52e7d245881fe65b3f5a8c336a9afc8f4c8fdde7458d7aa5c85207878cc70451",
+          "eval_run.json": "9029e10c9486050253204e90a9c2070a9b3c26dbb75577f467df3ede1abf4e27"
+        }
+      }
+    }
   }
 }
