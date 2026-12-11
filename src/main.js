@@ -2,6 +2,7 @@ import "./style.css";
 import { Preview2D } from "./preview-2d.js";
 import { loadReconstruction } from "./reconstruction-data.js";
 import { comparisonMetrics, metricValue } from "./metrics.js";
+import { reportMetricsTable } from "./report-metrics.js";
 import { selectedStageIndex, replayExample, replaySidebarLink, replayPanel } from "./stage-replay.js";
 
 const base = import.meta.env.BASE_URL;
@@ -168,9 +169,8 @@ document.querySelector("#app").innerHTML = `
       <div class="transport"><button id="play" aria-label="Play sequence">▶</button><span id="frame">000 / ${String(example.frameCount - 1).padStart(3, "0")}</span><input id="timeline" type="range" min="0" max="${example.frameCount - 1}" value="0" aria-label="Sequence frame" /><span id="time">0.00 s</span></div>
       ${coverageNotes}
       ${isSegment || example.hideMetrics ? "" : `<div class="metrics-inline">
-        <div class="metrics-heading"><div><div class="eyebrow">${example.metricLabel || catalog.metricLabel || "Evaluation v12"}</div><h2>Per-sequence metrics</h2></div><p>Mean performance for this sequence across the selected baselines.</p></div>
-        ${metricTable}
-        ${nativeMetricTables}
+        <div class="metrics-heading"><div><div class="eyebrow">${example.metricLabel || catalog.metricLabel || "Evaluation v12"}</div><h2>Per-sequence metrics</h2></div><p>${example.reportMetrics ? "All methods · full sequence" : "Mean performance for this sequence across the selected baselines."}</p></div>
+        ${example.reportMetrics ? reportMetricsTable(example.reportMetrics) : metricTable + nativeMetricTables}
       </div>`}
     </section>
   </main>`;

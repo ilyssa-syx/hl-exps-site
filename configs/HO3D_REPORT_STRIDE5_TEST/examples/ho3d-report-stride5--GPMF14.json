@@ -603,7 +603,7 @@
       "label": "CHOIR",
       "color": "#f97316",
       "metricStatus": "not-evaluated",
-      "metricNote": "CHOIR has not been evaluated with the site's report evaluator.",
+      "metricNote": "Paper metrics are available in the unified comparison table.",
       "coverageNote": "CHOIR: 205/205 stride-5 frames. Input: RGB + first-frame GT visible object mask.",
       "views": {
         "overlay2d": {
@@ -623,7 +623,7 @@
       "label": "AGILE",
       "color": "#06b6d4",
       "metricStatus": "not-evaluated",
-      "metricNote": "AGILE has not been evaluated with the site's report evaluator.",
+      "metricNote": "Paper metrics are available in the unified comparison table.",
       "coverageNote": "AGILE: 205/205 stride-5 frames. Input: AGILE prepared RGBD inputs.",
       "views": {
         "overlay2d": {
@@ -694,5 +694,208 @@
     }
   ],
   "metricLabel": "Report evaluation",
-  "metricNote": "Paper metrics and CHOIR native metrics are shown with their respective protocols below."
+  "metricNote": "Per-sequence paper metrics. CD and CD_h are squared distances in cm\u00b2. Evaluated frame sets can differ between methods. Missing paper evaluations are shown explicitly; legacy and CHOIR-native metrics are not substitutes.",
+  "reportMetrics": {
+    "columns": [
+      {
+        "key": "MPJPE_mm",
+        "label": "MPJPE",
+        "unit": "mm",
+        "direction": "min"
+      },
+      {
+        "key": "CD_cm2",
+        "label": "CD",
+        "unit": "cm\u00b2",
+        "direction": "min"
+      },
+      {
+        "key": "CD_h_cm2",
+        "label": "CD_h",
+        "unit": "cm\u00b2",
+        "direction": "min"
+      },
+      {
+        "key": "F5_percent",
+        "label": "F5",
+        "unit": "%",
+        "direction": "max"
+      },
+      {
+        "key": "F10_percent",
+        "label": "F10",
+        "unit": "%",
+        "direction": "max"
+      }
+    ],
+    "rows": [
+      {
+        "baselineId": "adadex",
+        "label": "AdaDex",
+        "color": "#ec4899",
+        "values": {
+          "MPJPE_mm": 5.778977870941162,
+          "CD_cm2": 0.30985963599919075,
+          "CD_h_cm2": 130.72033314733494,
+          "F5_percent": 81.56849145889282,
+          "F10_percent": 100.0
+        },
+        "evaluatedFrames": 199,
+        "source": {
+          "dataset": "ho3d",
+          "method": "adadex"
+        }
+      },
+      {
+        "baselineId": "five-refine-1",
+        "label": "5 refine 1",
+        "color": "#f43f5e",
+        "values": {
+          "MPJPE_mm": 5.778975009918213,
+          "CD_cm2": 0.3578175404724425,
+          "CD_h_cm2": 58.59414368556305,
+          "F5_percent": 74.15233254432678,
+          "F10_percent": 99.95802044868469
+        },
+        "evaluatedFrames": 199,
+        "source": {
+          "dataset": "ho3d",
+          "method": "five-refine-1"
+        }
+      },
+      {
+        "baselineId": "five-refine-2",
+        "label": "5 refine 2",
+        "color": "#14b8a6",
+        "values": {
+          "MPJPE_mm": 5.857208251953125,
+          "CD_cm2": 0.31934131688073697,
+          "CD_h_cm2": 30.184932435801752,
+          "F5_percent": 79.19389605522156,
+          "F10_percent": 100.0
+        },
+        "evaluatedFrames": 199,
+        "source": {
+          "dataset": "ho3d",
+          "method": "five-refine-2"
+        }
+      },
+      {
+        "baselineId": "five-refine-3",
+        "label": "5 refine 3",
+        "color": "#3b82f6",
+        "values": {
+          "MPJPE_mm": 6.016103267669678,
+          "CD_cm2": 0.3394093380162603,
+          "CD_h_cm2": 35.43187926365368,
+          "F5_percent": 77.22246050834656,
+          "F10_percent": 99.9940037727356
+        },
+        "evaluatedFrames": 199,
+        "source": {
+          "dataset": "ho3d",
+          "method": "five-refine-3"
+        }
+      },
+      {
+        "baselineId": "five-refine-parallel-1",
+        "label": "5 refine parallel 1",
+        "color": "#a855f7",
+        "values": {
+          "MPJPE_mm": 5.778975486755371,
+          "CD_cm2": 0.32344865561244496,
+          "CD_h_cm2": 38.22271460376402,
+          "F5_percent": 77.81119346618652,
+          "F10_percent": 100.0
+        },
+        "evaluatedFrames": 199,
+        "source": {
+          "dataset": "ho3d",
+          "method": "five-refine-parallel-1"
+        }
+      },
+      {
+        "baselineId": "five-refine-parallel-2",
+        "label": "5 refine parallel 2",
+        "color": "#f59e0b",
+        "values": {
+          "MPJPE_mm": 5.720366477966309,
+          "CD_cm2": 0.3231309646658816,
+          "CD_h_cm2": 65.93531170138306,
+          "F5_percent": 74.73943829536438,
+          "F10_percent": 100.0
+        },
+        "evaluatedFrames": 199,
+        "source": {
+          "dataset": "ho3d",
+          "method": "five-refine-parallel-2"
+        }
+      },
+      {
+        "baselineId": "five-refine-parallel-3",
+        "label": "5 refine parallel 3",
+        "color": "#84cc16",
+        "values": {
+          "MPJPE_mm": 7.067233085632324,
+          "CD_cm2": 0.3348367103002041,
+          "CD_h_cm2": 197.22074880701607,
+          "F5_percent": 77.21264362335205,
+          "F10_percent": 100.0
+        },
+        "evaluatedFrames": 199,
+        "source": {
+          "dataset": "ho3d",
+          "method": "five-refine-parallel-3"
+        }
+      },
+      {
+        "baselineId": "choir",
+        "label": "CHOIR",
+        "color": "#f97316",
+        "values": {
+          "MPJPE_mm": 20.945270538330078,
+          "CD_cm2": 0.9077577893107516,
+          "CD_h_cm2": 32.822174889394525,
+          "F5_percent": 49.0527868270874,
+          "F10_percent": 84.63956713676453
+        },
+        "evaluatedFrames": 199,
+        "source": {
+          "dataset": "ho3d",
+          "method": "choir"
+        }
+      },
+      {
+        "baselineId": "agile",
+        "label": "AGILE",
+        "color": "#06b6d4",
+        "values": {
+          "MPJPE_mm": 7.3745958507061005,
+          "CD_cm2": 0.1658620152651089,
+          "CD_h_cm2": 24.707780047486462,
+          "F5_percent": 96.56744299402388,
+          "F10_percent": 99.99999500000027
+        },
+        "evaluatedFrames": 199,
+        "source": {
+          "dataset": "ho3d",
+          "method": "agile"
+        }
+      },
+      {
+        "baselineId": "20-refine-parallel",
+        "label": "20 refine parallel",
+        "color": "#06b6d4",
+        "values": {
+          "MPJPE_mm": null,
+          "CD_cm2": null,
+          "CD_h_cm2": null,
+          "F5_percent": null,
+          "F10_percent": null
+        },
+        "missingReason": "Paper metrics for this round-8 result are unavailable; only the legacy evaluation is recorded."
+      }
+    ],
+    "note": "Per-sequence paper metrics. CD and CD_h are squared distances in cm\u00b2. Evaluated frame sets can differ between methods. Missing paper evaluations are shown explicitly; legacy and CHOIR-native metrics are not substitutes."
+  }
 }

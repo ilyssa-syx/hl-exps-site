@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Attach verified paper metrics to the 38 report pages without changing geometry."""
+import argparse
+import csv
+import hashlib
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+COLUMNS = [
+    {"key": key, "label": label, "unit": unit, "direction": direction}
+    for key, label, unit, direction in [
+        ("MPJPE_mm", "MPJPE", "mm", "min"),
+        ("CD_cm2", "CD", "cm²", "min"),
+        ("CD_h_cm2", "CD_h", "cm²", "min"),
+        ("F5_percent", "F5", "%", "max"),
+        ("F10_percent", "F10", "%", "max"),
+    ]
+]
+PAPER_NOTE = "Per-sequence paper metrics. CD and CD_h are squared distances in cm². Evaluated frame sets can differ between methods. Missing paper evaluations are shown explicitly; legacy and CHOIR-native metrics are not substitutes."
+MISSING_PAPER = "Paper metrics for this round-8 result are unavailable; only the legacy evaluation is recorded."
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_source(source):
+    root = Path(source["eval_root"])
+    for name, expected in source["sha256"].items():
+        if digest(root / name) != expected:
+            raise ValueError(f"Source changed: {root / name}")
+    summary = read(root / "metrics/summary.json")
+    identity = read(root / "eval_run.json")
+    with (root / "metrics/per_sequence.csv").open() as stream:
+        records = list(csv.DictReader(stream))
+    rows = {row["sequence_id"]: row for row in records}
+    if len(rows) != len(records):
+        raise ValueError(f"Duplicate sequence metrics: {root}")
+    return rows, summary, {**source, "identity": identity}
+
+
+def export(spec_path=ROOT / "configs/report-refinements.json",
+           sources_path=ROOT / "configs/report-metrics-sources.json"):
+    spec, source_spec = read(spec_path), read(sources_path)
+    extra = source_spec["sources"]
+    pending, missing, sources_used = [], [], {}
+    agile_import = read(ROOT / "configs/HO3D_REPORT_STRIDE5_TEST/agile-import.json")
+    agile_hashes = {s["sequenceId"]: s["provenance"]["archiveSha256"] for s in agile_import["sequences"]}
+    for dataset in spec["datasets"]:
+        ds = dataset["key"]
+        sources = dict(extra[ds])
+        for run in spec["runs"]:
+            s = run["datasets"][ds]
+            sources[run["id"]] = {"eval_root": s["eval_run"], "sha256": {
+                "metrics/per_sequence.csv": s["metrics_sha256"],
+                "metrics/summary.json": s["summary_sha256"],
+            }}
+        loaded = {method: load_source(source) for method, source in sources.items()}
+        sources_used[ds] = {method: data[2] for method, data in loaded.items()}
+        paths = sorted((ROOT / dataset["config_dir"]).glob("*.json"))
+        if len(paths) != dataset["count"]:
+            raise ValueError("Unexpected report sequence set")
+        for path in paths:
+            config = read(path)
+            sequence = config["id"].removeprefix(dataset["id_prefix"])
+            rows = []
+            # Include a metrics-only CHOIR row when reconstruction failed.
+            baselines = list(config["baselines"])
+            if not any(b["id"] == "choir" for b in baselines):
+                baselines.append({"id": "choir", "label": "CHOIR", "color": "#f97316"})
+            for baseline in baselines:
+                method = baseline["id"]
+                row = {"baselineId": method, "label": baseline["label"],
+                       "color": baseline["color"], "values": {c["key"]: None for c in COLUMNS}}
+                if method not in loaded:
+                    if method != "20-refine-parallel":
+                        raise ValueError(f"Unknown method: {method}")
+                    row["missingReason"] = MISSING_PAPER
+                else:
+                    metrics, summary, provenance = loaded[method]
+                    if summary.get("dataset", ds) != ds or summary.get("split", "test") != "test":
+                        raise ValueError("Dataset/split mismatch")
+                    record = metrics.get(sequence)
+                    if record is None or record["success"].lower() != "true":
+                        excluded = next((s for s in summary.get("excluded_reconstructions", [])
+                                         if s["sequence_id"] == sequence), None)
+                        if excluded is None:
+                            raise ValueError(f"Unexplained missing evaluation: {method}/{sequence}")
+                        row["missingReason"] = "Reconstruction failed; no predictions or paper metrics are available."
+                    else:
+                        row["values"] = {c["key"]: float(record[c["key"]]) for c in COLUMNS}
+                        if not all(math.isfinite(v) for v in row["values"].values()):
+                            raise ValueError("Nonfinite paper metric")
+                        sequence_summary = next(s for s in summary["sequences"] if s["sequence_id"] == sequence)
+                        row["evaluatedFrames"] = len(sequence_summary["evaluated_source_frame_ids"])
+                        if method == "agile":
+                            manifest = read(Path(provenance["eval_root"]) / "inputs/manifest.json")
+                            entry = next(r for r in manifest["records"] if r["sequence_id"] == sequence)
+                            if entry["input_sha256"][entry["archive"]] != agile_hashes[sequence]:
+                                raise ValueError(f"AGILE evaluation/archive mismatch: {sequence}")
+                        # Existing paper values must be byte-for-byte numerically consistent.
+                        native = baseline.get("nativeMetrics", {})
+                        if native.get("label") == "Report paper metrics":
+                            old = {c["label"]: c["value"] for c in native["columns"]}
+                            if any(old[c["label"]] != row["values"][c["key"]] for c in COLUMNS):
+                                raise ValueError("Existing paper values changed")
+                        # Keep legacy/native data as provenance, but remove stale unevaluated UI text.
+                        if method in {"agile", "choir"}:
+                            baseline["metricNote"] = "Paper metrics are available in the unified comparison table."
+                    row["source"] = {"dataset": ds, "method": method}
+                if row.get("missingReason"):
+                    missing.append({"dataset": ds, "sequenceId": sequence, **row})
+                rows.append(row)
+            config["reportMetrics"] = {"columns": COLUMNS, "rows": rows, "note": PAPER_NOTE}
+            config["metricNote"] = PAPER_NOTE
+            pending.append((path, config))
+    audit = {"sequenceCount": len(pending), "columns": COLUMNS, "sources": sources_used,
+             "totalCells": sum(len(c["reportMetrics"]["rows"]) * len(COLUMNS) for _, c in pending),
+             "missingCells": len(missing) * len(COLUMNS), "missingRows": missing,
+             "unavailableSources": source_spec["unavailable_sources"]}
+    for path, config in pending:
+        path.write_text(json.dumps(config, indent=2, allow_nan=False) + "\n")
+    (ROOT / "configs/report-metrics-audit.json").write_text(json.dumps(audit, indent=2) + "\n")
+    print(f"Updated {len(pending)} sequences; {audit['totalCells'] - audit['missingCells']}/{audit['totalCells']} paper metric cells available; {len(missing)} missing rows")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--spec", type=Path, default=ROOT / "configs/report-refinements.json")
+    parser.add_argument("--sources", type=Path, default=ROOT / "configs/report-metrics-sources.json")
+    args = parser.parse_args()
+    export(args.spec, args.sources)

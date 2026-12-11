@@ -1,0 +1,58 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import fs from "node:fs";
+import { reportMetricsTable } from "../../src/report-metrics.js";
+
+const root = new URL("../../", import.meta.url);
+const examples = ["DEXYCB_REPORT_TEST", "HO3D_REPORT_STRIDE5_TEST"].flatMap((group) => {
+  const folder = new URL(`configs/${group}/examples/`, root);
+  return fs.readdirSync(folder).filter((name) => name.endsWith(".json"))
+    .map((name) => JSON.parse(fs.readFileSync(new URL(name, folder))));
+});
+
+test("38 report pages render exactly one table with all methods visible", () => {
+  assert.equal(examples.length, 38);
+  for (const example of examples) {
+    const report = example.reportMetrics;
+    const html = reportMetricsTable(report);
+    assert.equal((html.match(/<table /g) || []).length, 1);
+    assert.equal((html.match(/<tr /g) || []).length, report.rows.length);
+    assert.ok(!html.includes(" hidden"));
+    assert.ok(!html.includes("data-baseline="));
+    assert.deepEqual(report.columns.map((c) => c.unit), ["mm", "cm²", "cm²", "%", "%"]);
+    assert.equal(new Set(report.rows.map((row) => row.baselineId)).size, report.rows.length);
+    for (const baseline of example.baselines) {
+      assert.ok(report.rows.some((row) => row.baselineId === baseline.id));
+    }
+  }
+});
+
+test("missing paper metrics cannot be filled from legacy values or disappear", () => {
+  let values = 0, missing = 0;
+  for (const example of examples) {
+    for (const row of example.reportMetrics.rows) {
+      const cells = Object.values(row.values);
+      if (row.baselineId === "20-refine-parallel") {
+        assert.ok(cells.every((v) => v === null));
+        assert.match(row.missingReason, /legacy/);
+      }
+      for (const value of cells) {
+        if (value === null) { missing++; assert.ok(row.missingReason); }
+        else { values++; assert.ok(Number.isFinite(value)); }
+      }
+    }
+  }
+  assert.equal(values, 1605);
+  assert.equal(missing, 195);
+  const gpmf = examples.find((e) => e.id === "ho3d-report-stride5--GPMF12");
+  assert.match(gpmf.reportMetrics.rows.find((r) => r.baselineId === "choir").missingReason, /Reconstruction failed/);
+});
+
+test("zero stays numeric and missing reasons are escaped", () => {
+  const html = reportMetricsTable({ columns: [{ key: "x", label: "x", unit: "%", direction: "max" }],
+    rows: [{ label: "<method>", color: "#000000", evaluatedFrames: 0, values: { x: 0 },
+      missingReason: '<img src=x onerror="bad">' }], note: "<note>" });
+  assert.match(html, />0\.000<\/td>/);
+  assert.ok(!html.includes("<img"));
+  assert.match(html, /&lt;method&gt;/);
+});

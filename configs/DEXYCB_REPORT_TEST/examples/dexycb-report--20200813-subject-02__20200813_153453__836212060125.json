@@ -603,7 +603,7 @@
       "label": "CHOIR",
       "color": "#f97316",
       "metricStatus": "not-evaluated",
-      "metricNote": "CHOIR has not been evaluated with the site's evaluation-v12 scorer.",
+      "metricNote": "Paper metrics are available in the unified comparison table.",
       "nativeMetrics": {
         "label": "CHOIR in-the-wild metrics",
         "frameCount": 72,
@@ -729,5 +729,191 @@
     }
   ],
   "metricLabel": "Report evaluation",
-  "metricNote": "Paper metrics and CHOIR native metrics are shown with their respective protocols below."
+  "metricNote": "Per-sequence paper metrics. CD and CD_h are squared distances in cm\u00b2. Evaluated frame sets can differ between methods. Missing paper evaluations are shown explicitly; legacy and CHOIR-native metrics are not substitutes.",
+  "reportMetrics": {
+    "columns": [
+      {
+        "key": "MPJPE_mm",
+        "label": "MPJPE",
+        "unit": "mm",
+        "direction": "min"
+      },
+      {
+        "key": "CD_cm2",
+        "label": "CD",
+        "unit": "cm\u00b2",
+        "direction": "min"
+      },
+      {
+        "key": "CD_h_cm2",
+        "label": "CD_h",
+        "unit": "cm\u00b2",
+        "direction": "min"
+      },
+      {
+        "key": "F5_percent",
+        "label": "F5",
+        "unit": "%",
+        "direction": "max"
+      },
+      {
+        "key": "F10_percent",
+        "label": "F10",
+        "unit": "%",
+        "direction": "max"
+      }
+    ],
+    "rows": [
+      {
+        "baselineId": "adadex",
+        "label": "AdaDex",
+        "color": "#ec4899",
+        "values": {
+          "MPJPE_mm": 8.863964080810547,
+          "CD_cm2": 1.4324755272372616,
+          "CD_h_cm2": 317.3221045278751,
+          "F5_percent": 45.692795515060425,
+          "F10_percent": 82.02996253967285
+        },
+        "evaluatedFrames": 15,
+        "source": {
+          "dataset": "dexycb",
+          "method": "adadex"
+        }
+      },
+      {
+        "baselineId": "five-refine-1",
+        "label": "5 refine 1",
+        "color": "#f43f5e",
+        "values": {
+          "MPJPE_mm": 8.863964080810547,
+          "CD_cm2": 1.4324755272372616,
+          "CD_h_cm2": 205.59034031994727,
+          "F5_percent": 45.692795515060425,
+          "F10_percent": 82.02996253967285
+        },
+        "evaluatedFrames": 15,
+        "source": {
+          "dataset": "dexycb",
+          "method": "five-refine-1"
+        }
+      },
+      {
+        "baselineId": "five-refine-2",
+        "label": "5 refine 2",
+        "color": "#14b8a6",
+        "values": {
+          "MPJPE_mm": 8.981586456298828,
+          "CD_cm2": 2.5989675096359215,
+          "CD_h_cm2": 233.49311617691924,
+          "F5_percent": 38.249993324279785,
+          "F10_percent": 71.96051478385925
+        },
+        "evaluatedFrames": 15,
+        "source": {
+          "dataset": "dexycb",
+          "method": "five-refine-2"
+        }
+      },
+      {
+        "baselineId": "five-refine-3",
+        "label": "5 refine 3",
+        "color": "#3b82f6",
+        "values": {
+          "MPJPE_mm": 9.451565742492676,
+          "CD_cm2": 1.168299940082775,
+          "CD_h_cm2": 301.6190791389246,
+          "F5_percent": 36.065638065338135,
+          "F10_percent": 84.31150913238525
+        },
+        "evaluatedFrames": 15,
+        "source": {
+          "dataset": "dexycb",
+          "method": "five-refine-3"
+        }
+      },
+      {
+        "baselineId": "five-refine-parallel-1",
+        "label": "5 refine parallel 1",
+        "color": "#a855f7",
+        "values": {
+          "MPJPE_mm": 8.863964080810547,
+          "CD_cm2": 1.4392660589001987,
+          "CD_h_cm2": 989.4169858811989,
+          "F5_percent": 45.745620131492615,
+          "F10_percent": 81.36383295059204
+        },
+        "evaluatedFrames": 15,
+        "source": {
+          "dataset": "dexycb",
+          "method": "five-refine-parallel-1"
+        }
+      },
+      {
+        "baselineId": "five-refine-parallel-2",
+        "label": "5 refine parallel 2",
+        "color": "#f59e0b",
+        "values": {
+          "MPJPE_mm": 8.809950828552246,
+          "CD_cm2": 1.4872447729071872,
+          "CD_h_cm2": 150.83086495255637,
+          "F5_percent": 44.98949646949768,
+          "F10_percent": 80.9130609035492
+        },
+        "evaluatedFrames": 15,
+        "source": {
+          "dataset": "dexycb",
+          "method": "five-refine-parallel-2"
+        }
+      },
+      {
+        "baselineId": "five-refine-parallel-3",
+        "label": "5 refine parallel 3",
+        "color": "#84cc16",
+        "values": {
+          "MPJPE_mm": 9.341859817504883,
+          "CD_cm2": 1.384368766188803,
+          "CD_h_cm2": 56.20721881519653,
+          "F5_percent": 46.855488419532776,
+          "F10_percent": 80.41338324546814
+        },
+        "evaluatedFrames": 15,
+        "source": {
+          "dataset": "dexycb",
+          "method": "five-refine-parallel-3"
+        }
+      },
+      {
+        "baselineId": "choir",
+        "label": "CHOIR",
+        "color": "#f97316",
+        "values": {
+          "MPJPE_mm": 23.876253128051758,
+          "CD_cm2": 1.969244035567042,
+          "CD_h_cm2": 101.65624099114048,
+          "F5_percent": 33.50088596343994,
+          "F10_percent": 69.8043167591095
+        },
+        "evaluatedFrames": 15,
+        "source": {
+          "dataset": "dexycb",
+          "method": "choir"
+        }
+      },
+      {
+        "baselineId": "20-refine-parallel",
+        "label": "20 refine parallel",
+        "color": "#06b6d4",
+        "values": {
+          "MPJPE_mm": null,
+          "CD_cm2": null,
+          "CD_h_cm2": null,
+          "F5_percent": null,
+          "F10_percent": null
+        },
+        "missingReason": "Paper metrics for this round-8 result are unavailable; only the legacy evaluation is recorded."
+      }
+    ],
+    "note": "Per-sequence paper metrics. CD and CD_h are squared distances in cm\u00b2. Evaluated frame sets can differ between methods. Missing paper evaluations are shown explicitly; legacy and CHOIR-native metrics are not substitutes."
+  }
 }

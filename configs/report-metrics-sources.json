@@ -1,0 +1,107 @@
+{
+  "sources": {
+    "dexycb": {
+      "choir": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/choir-dexycb-raw-firstmask-20261206-baseline-dexycb-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "b019f8141dda16a9e03346a8bd75fbea4b1b34886e68134943b1d309ca91db1a",
+          "metrics/summary.json": "4995531aa0350b987471150714eca13b83d2c475c4518570fb022d9a092b44c9",
+          "eval_run.json": "bfa5af271dc34fcee0199855d851f653eb744e147967ba2e1a89c61fe945e2e4",
+          "inputs/manifest.json": "1e22a819d1bec0504baf15027e21f78344e439ecc677a83af257c5d4f7ce61a6"
+        }
+      }
+    },
+    "ho3d": {
+      "choir": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/choir-ho3d-dense-rgb-20261207-baseline-ho3d-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "ad75416369c789e440561cb7cb1d1d0c2d72ed98d894ac280f21dafef834be8b",
+          "metrics/summary.json": "95ad85433b022f94ffa8dc1328f4a48b4c25a491c569eb0f8eab3360ea7164dc",
+          "eval_run.json": "73933b53e65ac9b8a9ad774f30b74d765f740423010770e963c00f2e569dd469",
+          "inputs/manifest.json": "e197cd1c528f9d866ae87808c31394abdb65bc7aacc6ec435633ff8633e4fda8"
+        }
+      },
+      "agile": {
+        "eval_root": "/home/ilyssa_syx/models/hoi-recon-hl/eval_runs/agile-ho3d-18-sequence-4d-hof-baseline-ho3d-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "18a9a77254693f2d95e4b448a9d3eb1e71cb0118f5f52211ed264c9454e53a77",
+          "metrics/summary.json": "656e583b93b7640ac3c6341560c2b15dc3601cb53388d217ad50de0ef567aca9",
+          "eval_run.json": "fee04de43315cdc8acc69db478bc8ab8580119b1ca7fcbc85f25901f0d7f4f1a",
+          "inputs/manifest.json": "0172fc1d411ed42f05fc177fa1b7d64b22b9bed2c5d42ae55dff51c65c9acf3e"
+        }
+      }
+    }
+  },
+  "unavailable_sources": {
+    "dexycb": {
+      "20-refine-parallel": {
+        "identity": {
+          "schema": "hoi-recon-hl/eval-run/v1",
+          "canonical_name": "20-sequence-grouped-refinement-round-8-e0008-i0002-dexycb-test",
+          "experiment": {
+            "display_name": "20-sequence grouped refinement \u2014 round 8",
+            "slug": "20-sequence-grouped-refinement-round-8",
+            "name_confirmed": true
+          },
+          "version": {
+            "kind": "epoch_iteration",
+            "epoch": 8,
+            "iteration": 2
+          },
+          "codebase": "/home/yuxuank/models/hoi-recon-hl/runs/run-20261209-controlled-parallel-fork-r6-merge-slurm-4235108/rounds/0008/winner/code",
+          "dataset": {
+            "slug": "dexycb",
+            "root": "/home/yuxuank/models/hoi-recon-hl/data/dexycb_report_adadex_full_input_v1",
+            "subset": "test"
+          },
+          "evaluator_id": "hoi-reconstruction-evaluation",
+          "paths": {
+            "predictions": "predictions",
+            "metrics": "metrics",
+            "logs": "logs"
+          },
+          "created_at": "2026-12-09T14:29:08.218463+00:00"
+        },
+        "published_provenance": "https://pub-1eb5d3d086d6442b89e5a0e0bca12d9d.r2.dev/hl-exps-site/v1/experiments/20261209-20-refine-parallel-round8-v1/export-summary.json",
+        "published_provenance_sha256": "2259012df60800fefcd0a8a3837bd738acda9771621c557ace5efbceb1f414cc",
+        "available_protocol": "hoi-reconstruction-evaluation",
+        "missing_protocol": "Report paper metrics"
+      }
+    },
+    "ho3d": {
+      "20-refine-parallel": {
+        "identity": {
+          "schema": "hoi-recon-hl/eval-run/v1",
+          "canonical_name": "20-sequence-grouped-refinement-round-8-e0008-i0002-ho3d-test",
+          "experiment": {
+            "display_name": "20-sequence grouped refinement \u2014 round 8",
+            "slug": "20-sequence-grouped-refinement-round-8",
+            "name_confirmed": true
+          },
+          "version": {
+            "kind": "epoch_iteration",
+            "epoch": 8,
+            "iteration": 2
+          },
+          "codebase": "/home/yuxuank/models/hoi-recon-hl/runs/run-20261209-controlled-parallel-fork-r6-merge-slurm-4235108/rounds/0008/winner/code",
+          "dataset": {
+            "slug": "ho3d",
+            "root": "/home/yuxuank/models/hoi-recon-hl/data/ho3d_report_stride5_adadex_full_input_v1",
+            "subset": "test"
+          },
+          "evaluator_id": "hoi-reconstruction-evaluation",
+          "paths": {
+            "predictions": "predictions",
+            "metrics": "metrics",
+            "logs": "logs"
+          },
+          "created_at": "2026-12-09T15:16:55.962265+00:00"
+        },
+        "published_provenance": "https://pub-1eb5d3d086d6442b89e5a0e0bca12d9d.r2.dev/hl-exps-site/v1/experiments/20261209-20-refine-parallel-round8-v1/export-summary.json",
+        "published_provenance_sha256": "2259012df60800fefcd0a8a3837bd738acda9771621c557ace5efbceb1f414cc",
+        "available_protocol": "hoi-reconstruction-evaluation",
+        "missing_protocol": "Report paper metrics"
+      }
+    }
+  }
+}

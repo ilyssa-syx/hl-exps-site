@@ -79,6 +79,26 @@ the deployed website has no dependency on those source checkouts.
 
 ## Development
 
+The 20 DexYCB report pages and 18 HO3D report pages each show one paper-metric
+comparison table, with all methods visible independently of geometry selection.
+Columns are MPJPE (mm), CD and CD_h (cm²), F5 and F10 (%), plus the evaluated
+frame count. Other galleries retain their existing metrics displays.
+
+```bash
+python3 scripts/export_report_metrics.py
+npm run build
+```
+
+The exporter reads the frozen sources in `configs/report-refinements.json` and
+`configs/report-metrics-sources.json`, checks their hashes, and verifies the AGILE
+archive identity against the displayed release. It preserves reconstruction URLs
+and the original legacy/native metric data. Only matching paper evaluations fill
+the unified table. Frame sets can differ by method, so the table reports their
+counts and does not mark a best method across unmatched populations.
+`configs/report-metrics-audit.json` records sources and every missing metric row.
+Currently 1,605 of 1,800 cells are available: all 38 round-8 `20 refine parallel`
+rows lack the five paper metrics, and CHOIR GPMF12 lacks reconstruction and metrics.
+
 ### Round-8 stage replay
 
 Five high-CD_h DexYCB report-test pages have a small **Stage replay** link to

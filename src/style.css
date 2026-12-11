@@ -158,6 +158,12 @@ input[type="range"] { width: 100%; accent-color: var(--mint); }
 .metric-note { margin: 13px 3px 1px; color: #68768b; font: 400 9px/1.6 "DM Mono"; }
 .native-metrics { margin-top: 28px; }
 .native-metric-table { min-width: 780px; }
+.report-metric-table { min-width: 940px; font-size: .875rem; }
+.report-metric-table thead th { font-size: .875rem; text-transform: none; }
+.report-metric-table thead small { font-size: .875rem; }
+.report-metric-table tbody th { min-width: 230px; max-width: 320px; white-space: normal; }
+.report-metric-table tbody th small { display: block; margin-top: 6px; color: #a5b3c7; font: 400 .875rem/1.5 sans-serif; }
+.report-metric-table + .metric-note { font-size: .875rem; color: #a5b3c7; }
 .coverage-note { margin: 0; padding: 12px 20px; border-top: 1px solid var(--line); color: var(--muted); font: 400 10px/1.6 "DM Mono"; }
 
 @media (max-width: 900px) {
