@@ -1071,57 +1071,34 @@
         "label": "20 refine parallel",
         "color": "#06b6d4",
         "values": {
-          "MPJPE_mm": null,
-          "CD_cm2": null,
-          "CD_h_cm2": null,
-          "F5_percent": null,
-          "F10_percent": null
+          "MPJPE_mm": 3.41336928267166,
+          "CD_cm2": 0.16705517384957555,
+          "CD_h_cm2": 2967.4084304995654,
+          "F5_percent": 93.81299236786799,
+          "F10_percent": 99.99419957838334
         },
-        "missingReason": "Paper metrics for this round-8 result are unavailable; only the legacy evaluation is recorded.",
+        "evaluatedFrames": 205,
+        "source": {
+          "dataset": "ho3d",
+          "method": "20-refine-parallel"
+        },
         "customValues": {
-          "add_aligned_mean_cm": 11.663731663692289,
-          "obj_rel_mean_cm": 18.871318299104185,
-          "cd_h_scored_mean_cm": 63.59089787180831,
+          "add_aligned_mean_cm": 11.887732934951782,
+          "obj_rel_mean_cm": 19.06241951583355,
+          "cd_h_scored_mean_cm": 64.55445825065054,
           "object_amodal_mean_iou": 0.2396068664665175,
           "hand_amodal_scored_mean_iou": 0.8304384685144192,
-          "wrist_pose_translation_mean_mm": 19.52406227065296,
+          "wrist_pose_translation_mean_mm": 36.0589647572215,
           "wrist_pose_rotation_mean_deg": null
         },
         "customMissingReasons": {
           "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
         },
+        "customEvaluatedFrames": 205,
         "customSource": {
-          "kind": "preserved site metrics",
-          "metricsSha256": "3019356aa2cfcb1d606764067ae6910060c4c2d21dd61cddba6a5e67f23f9e07",
-          "identity": {
-            "schema": "hoi-recon-hl/eval-run/v1",
-            "canonical_name": "20-sequence-grouped-refinement-round-8-e0008-i0002-ho3d-test",
-            "experiment": {
-              "display_name": "20-sequence grouped refinement \u2014 round 8",
-              "slug": "20-sequence-grouped-refinement-round-8",
-              "name_confirmed": true
-            },
-            "version": {
-              "kind": "epoch_iteration",
-              "epoch": 8,
-              "iteration": 2
-            },
-            "codebase": "/home/yuxuank/models/hoi-recon-hl/runs/run-20261209-controlled-parallel-fork-r6-merge-slurm-4235108/rounds/0008/winner/code",
-            "dataset": {
-              "slug": "ho3d",
-              "root": "/home/yuxuank/models/hoi-recon-hl/data/ho3d_report_stride5_adadex_full_input_v1",
-              "subset": "test"
-            },
-            "evaluator_id": "hoi-reconstruction-evaluation",
-            "paths": {
-              "predictions": "predictions",
-              "metrics": "metrics",
-              "logs": "logs"
-            },
-            "created_at": "2026-12-09T15:16:55.962265+00:00"
-          }
-        },
-        "customEvaluatedFrames": 205
+          "dataset": "ho3d",
+          "method": "20-refine-parallel"
+        }
       },
       {
         "baselineId": "agile",

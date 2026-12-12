@@ -1105,57 +1105,34 @@
         "label": "20 refine parallel",
         "color": "#06b6d4",
         "values": {
-          "MPJPE_mm": null,
-          "CD_cm2": null,
-          "CD_h_cm2": null,
-          "F5_percent": null,
-          "F10_percent": null
+          "MPJPE_mm": 4.313943770194264,
+          "CD_cm2": 1.8317930496214656,
+          "CD_h_cm2": 25.257842750893424,
+          "F5_percent": 45.024930853468106,
+          "F10_percent": 65.82943366802789
         },
-        "missingReason": "Paper metrics for this round-8 result are unavailable; only the legacy evaluation is recorded.",
+        "evaluatedFrames": 205,
+        "source": {
+          "dataset": "ho3d",
+          "method": "20-refine-parallel"
+        },
         "customValues": {
-          "add_aligned_mean_cm": 2.2251504472236046,
-          "obj_rel_mean_cm": 8.352619150875455,
-          "cd_h_scored_mean_cm": 4.8339343667030334,
+          "add_aligned_mean_cm": 3.34886548568293,
+          "obj_rel_mean_cm": 9.558558869199741,
+          "cd_h_scored_mean_cm": 6.502574856748286,
           "object_amodal_mean_iou": 0.7175910970599381,
           "hand_amodal_scored_mean_iou": 0.7137538658589432,
-          "wrist_pose_translation_mean_mm": 8.954354369148765,
+          "wrist_pose_translation_mean_mm": 27.885841620337104,
           "wrist_pose_rotation_mean_deg": null
         },
         "customMissingReasons": {
           "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
         },
+        "customEvaluatedFrames": 194,
         "customSource": {
-          "kind": "preserved site metrics",
-          "metricsSha256": "64b36b79850fc212a49d3428b404aa30e1734c5b86741d9d64900a4a6a1234ba",
-          "identity": {
-            "schema": "hoi-recon-hl/eval-run/v1",
-            "canonical_name": "20-sequence-grouped-refinement-round-8-e0008-i0002-ho3d-test",
-            "experiment": {
-              "display_name": "20-sequence grouped refinement \u2014 round 8",
-              "slug": "20-sequence-grouped-refinement-round-8",
-              "name_confirmed": true
-            },
-            "version": {
-              "kind": "epoch_iteration",
-              "epoch": 8,
-              "iteration": 2
-            },
-            "codebase": "/home/yuxuank/models/hoi-recon-hl/runs/run-20261209-controlled-parallel-fork-r6-merge-slurm-4235108/rounds/0008/winner/code",
-            "dataset": {
-              "slug": "ho3d",
-              "root": "/home/yuxuank/models/hoi-recon-hl/data/ho3d_report_stride5_adadex_full_input_v1",
-              "subset": "test"
-            },
-            "evaluator_id": "hoi-reconstruction-evaluation",
-            "paths": {
-              "predictions": "predictions",
-              "metrics": "metrics",
-              "logs": "logs"
-            },
-            "created_at": "2026-12-09T15:16:55.962265+00:00"
-          }
-        },
-        "customEvaluatedFrames": 194
+          "dataset": "ho3d",
+          "method": "20-refine-parallel"
+        }
       }
     ],
     "note": "Custom metrics are shown first, using scored CD-H and scored hand IoU; ordinary CD-H (cm) and paper CD_h (cm\u00b2) are separate metrics. Paper metrics follow in the same table. Each group records its own evaluated frame count; frame populations and evaluator revisions can differ by method. HO3D wrist rotation is N/A because ground truth is unavailable."

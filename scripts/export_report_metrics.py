@@ -32,7 +32,14 @@ CUSTOM_COLUMNS = [
     ]
 ]
 COMBINED_NOTE = "Custom metrics are shown first, using scored CD-H and scored hand IoU; ordinary CD-H (cm) and paper CD_h (cm²) are separate metrics. Paper metrics follow in the same table. Each group records its own evaluated frame count; frame populations and evaluator revisions can differ by method. HO3D wrist rotation is N/A because ground truth is unavailable."
-MISSING_PAPER = "Paper metrics for this round-8 result are unavailable; only the legacy evaluation is recorded."
+ROUND8 = "20-refine-parallel"
+AGILE_FIELDS = {
+    "MPJPE_mm": "wa_mpjpe_mean_mm",
+    "CD_cm2": "agile_object_cd_mean_cm2",
+    "CD_h_cm2": "agile_cd_h_mean_cm2",
+    "F5_percent": "agile_object_f5_percent",
+    "F10_percent": "agile_object_f10_percent",
+}
 
 
 def read(path):
@@ -59,11 +66,16 @@ def load_source(source):
 
 
 def export(spec_path=ROOT / "configs/report-refinements.json",
-           sources_path=ROOT / "configs/report-metrics-sources.json"):
+           sources_path=ROOT / "configs/report-metrics-sources.json", round8_only=False):
     spec, source_spec = read(spec_path), read(sources_path)
     extra = source_spec["sources"]
     pending, missing, sources_used = [], [], {}
     custom_missing, custom_sources_used = [], {}
+    if round8_only:
+        previous = read(ROOT / "configs/report-metrics-audit.json")
+        sources_used = previous["sources"]
+        custom_sources_used = previous["customSources"]
+        custom_missing = [m for m in previous["customMissingCells"] if m["method"] != ROUND8]
     agile_import = read(ROOT / "configs/HO3D_REPORT_STRIDE5_TEST/agile-import.json")
     agile_hashes = {s["sequenceId"]: s["provenance"]["archiveSha256"] for s in agile_import["sequences"]}
     for dataset in spec["datasets"]:
@@ -75,10 +87,14 @@ def export(spec_path=ROOT / "configs/report-refinements.json",
                 "metrics/per_sequence.csv": s["metrics_sha256"],
                 "metrics/summary.json": s["summary_sha256"],
             }}
-        loaded = {method: load_source(source) for method, source in sources.items()}
-        custom = {method: load_source(source) for method, source in source_spec["custom_sources"][ds].items()}
-        custom_sources_used[ds] = {method: data[2] for method, data in custom.items()}
-        sources_used[ds] = {method: data[2] for method, data in loaded.items()}
+        custom_sources = source_spec["custom_sources"][ds]
+        loaded = {m: load_source(sources[m]) for m in ([ROUND8] if round8_only else sources)}
+        custom = {m: load_source(custom_sources[m]) for m in ([ROUND8] if round8_only else custom_sources)}
+        for group, audit_group in [(loaded, sources_used), (custom, custom_sources_used)]:
+            audit_group.setdefault(ds, {}).update({m: data[2] for m, data in group.items()})
+            records, summary, source = group[ROUND8]
+            if summary["dataset"] != ds or summary["split"] != "test" or len(records) != dataset["count"]:
+                raise ValueError("Round 8 source mismatch")
         paths = sorted((ROOT / dataset["config_dir"]).glob("*.json"))
         if len(paths) != dataset["count"]:
             raise ValueError("Unexpected report sequence set")
@@ -94,10 +110,17 @@ def export(spec_path=ROOT / "configs/report-refinements.json",
                 method = baseline["id"]
                 row = {"baselineId": method, "label": baseline["label"],
                        "color": baseline["color"], "values": {c["key"]: None for c in COLUMNS}}
-                if method not in loaded:
-                    if method != "20-refine-parallel":
-                        raise ValueError(f"Unknown method: {method}")
-                    row["missingReason"] = MISSING_PAPER
+                if round8_only and method != ROUND8:
+                    existing = next(r for r in config["reportMetrics"]["rows"] if r["baselineId"] == method)
+                    rows.append(existing)
+                    if existing.get("missingReason"):
+                        missing.append({"dataset": ds, "sequenceId": sequence, **existing})
+                    continue
+                if method == ROUND8:
+                    record = loaded[method][0][sequence]
+                    row["values"] = {key: float(record[field]) for key, field in AGILE_FIELDS.items()}
+                    row["evaluatedFrames"] = int(record["frame_count"])
+                    row["source"] = {"dataset": ds, "method": method}
                 else:
                     metrics, summary, provenance = loaded[method]
                     if summary.get("dataset", ds) != ds or summary.get("split", "test") != "test":
@@ -138,25 +161,16 @@ def export(spec_path=ROOT / "configs/report-refinements.json",
                     records, custom_summary, custom_provenance = custom[method]
                     if custom_summary["dataset"] != ds or custom_summary["split"] != "test":
                         raise ValueError("Custom dataset/split mismatch")
-                    record = records.get(sequence)
+                    record = records[sequence] if method == ROUND8 else records.get(sequence)
                     if record:
                         row["customEvaluatedFrames"] = int(record["cd_h_count"])
                     row["customSource"] = {"dataset": ds, "method": method}
-                elif method == "20-refine-parallel":
-                    record = None
-                    row["customSource"] = {"kind": "preserved site metrics",
-                                           "metricsSha256": hashlib.sha256(json.dumps(baseline["metrics"], sort_keys=True).encode()).hexdigest(),
-                                           "identity": source_spec["unavailable_sources"][ds][method]["identity"]}
-                    row["customEvaluatedFrames"] = baseline["metrics"]["cdH"]["count"]
                 else:
                     raise ValueError(f"Custom source not configured: {method}")
                 for column in CUSTOM_COLUMNS:
                     key = column["key"]
-                    if method == "20-refine-parallel":
-                        value = baseline["metrics"].get(column["legacyKey"], {}).get(column["statistic"])
-                    else:
-                        raw = record.get(key) if record else None
-                        value = float(raw) if raw not in (None, "") else None
+                    raw = record.get(key) if record else None
+                    value = float(raw) if raw not in (None, "") else None
                     row["customValues"][key] = value
                     if value is None:
                         reason = ("HO3D does not supply wrist rotation ground truth."
@@ -187,5 +201,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=Path, default=ROOT / "configs/report-refinements.json")
     parser.add_argument("--sources", type=Path, default=ROOT / "configs/report-metrics-sources.json")
+    parser.add_argument("--round8-only", action="store_true", help="Keep all other published rows and their source records")
     args = parser.parse_args()
-    export(args.spec, args.sources)
+    export(args.spec, args.sources, args.round8_only)

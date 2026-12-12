@@ -9,6 +9,16 @@
           "eval_run.json": "bfa5af271dc34fcee0199855d851f653eb744e147967ba2e1a89c61fe945e2e4",
           "inputs/manifest.json": "1e22a819d1bec0504baf15027e21f78344e439ecc677a83af257c5d4f7ce61a6"
         }
+      },
+      "20-refine-parallel": {
+        "eval_root": "/home/yuxuank/models/hoi-recon-hl/eval_runs/20-sequence-grouped-refinement-round-8-agile-official-e0008-i0002-dexycb-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "def568ae76bb65773a9294ea067441e3ce6f75e8077bc99efbf70810c0c38946",
+          "metrics/summary.json": "1b357b802668f83569a26b751a20bc038f4d625b5347e3d5ca8bcb7cae325f4d",
+          "eval_run.json": "d5da4d294438c8c1a65fbe61241c00395c882f1f67984fbed9b881162d7f074f",
+          "metrics/failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "metrics/agile_report.json": "c9b5a4d3356eee97a1a6f9f40035c00b8485d5860be7d6b42bd87caafbc9cf29"
+        }
       }
     },
     "ho3d": {
@@ -29,80 +39,22 @@
           "eval_run.json": "fee04de43315cdc8acc69db478bc8ab8580119b1ca7fcbc85f25901f0d7f4f1a",
           "inputs/manifest.json": "0172fc1d411ed42f05fc177fa1b7d64b22b9bed2c5d42ae55dff51c65c9acf3e"
         }
+      },
+      "20-refine-parallel": {
+        "eval_root": "/home/yuxuank/models/hoi-recon-hl/eval_runs/20-sequence-grouped-refinement-round-8-agile-official-e0008-i0002-ho3d-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "7f551c62d9a7bcd8ff9e4ce018c3e12fa280ecdd07feae649b6d0da9b35c8160",
+          "metrics/summary.json": "3c6c5ffdfef28e6d1b7d8f00a3ab6347518eb6c8c157c1dd4b73f04fcf20e93e",
+          "eval_run.json": "edd29c1f02f45aa2d1703c5bb7a55b065194358c6146d2a2d1cf9ef4daf9a2d7",
+          "metrics/failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "metrics/agile_report.json": "865f138feca1ea8250884e310a5604fdf84bbc25ba3e32164d5aa553d32472b2"
+        }
       }
     }
   },
   "unavailable_sources": {
-    "dexycb": {
-      "20-refine-parallel": {
-        "identity": {
-          "schema": "hoi-recon-hl/eval-run/v1",
-          "canonical_name": "20-sequence-grouped-refinement-round-8-e0008-i0002-dexycb-test",
-          "experiment": {
-            "display_name": "20-sequence grouped refinement \u2014 round 8",
-            "slug": "20-sequence-grouped-refinement-round-8",
-            "name_confirmed": true
-          },
-          "version": {
-            "kind": "epoch_iteration",
-            "epoch": 8,
-            "iteration": 2
-          },
-          "codebase": "/home/yuxuank/models/hoi-recon-hl/runs/run-20261209-controlled-parallel-fork-r6-merge-slurm-4235108/rounds/0008/winner/code",
-          "dataset": {
-            "slug": "dexycb",
-            "root": "/home/yuxuank/models/hoi-recon-hl/data/dexycb_report_adadex_full_input_v1",
-            "subset": "test"
-          },
-          "evaluator_id": "hoi-reconstruction-evaluation",
-          "paths": {
-            "predictions": "predictions",
-            "metrics": "metrics",
-            "logs": "logs"
-          },
-          "created_at": "2026-12-09T14:29:08.218463+00:00"
-        },
-        "published_provenance": "https://pub-1eb5d3d086d6442b89e5a0e0bca12d9d.r2.dev/hl-exps-site/v1/experiments/20261209-20-refine-parallel-round8-v1/export-summary.json",
-        "published_provenance_sha256": "2259012df60800fefcd0a8a3837bd738acda9771621c557ace5efbceb1f414cc",
-        "available_protocol": "hoi-reconstruction-evaluation",
-        "missing_protocol": "Report paper metrics"
-      }
-    },
-    "ho3d": {
-      "20-refine-parallel": {
-        "identity": {
-          "schema": "hoi-recon-hl/eval-run/v1",
-          "canonical_name": "20-sequence-grouped-refinement-round-8-e0008-i0002-ho3d-test",
-          "experiment": {
-            "display_name": "20-sequence grouped refinement \u2014 round 8",
-            "slug": "20-sequence-grouped-refinement-round-8",
-            "name_confirmed": true
-          },
-          "version": {
-            "kind": "epoch_iteration",
-            "epoch": 8,
-            "iteration": 2
-          },
-          "codebase": "/home/yuxuank/models/hoi-recon-hl/runs/run-20261209-controlled-parallel-fork-r6-merge-slurm-4235108/rounds/0008/winner/code",
-          "dataset": {
-            "slug": "ho3d",
-            "root": "/home/yuxuank/models/hoi-recon-hl/data/ho3d_report_stride5_adadex_full_input_v1",
-            "subset": "test"
-          },
-          "evaluator_id": "hoi-reconstruction-evaluation",
-          "paths": {
-            "predictions": "predictions",
-            "metrics": "metrics",
-            "logs": "logs"
-          },
-          "created_at": "2026-12-09T15:16:55.962265+00:00"
-        },
-        "published_provenance": "https://pub-1eb5d3d086d6442b89e5a0e0bca12d9d.r2.dev/hl-exps-site/v1/experiments/20261209-20-refine-parallel-round8-v1/export-summary.json",
-        "published_provenance_sha256": "2259012df60800fefcd0a8a3837bd738acda9771621c557ace5efbceb1f414cc",
-        "available_protocol": "hoi-reconstruction-evaluation",
-        "missing_protocol": "Report paper metrics"
-      }
-    }
+    "dexycb": {},
+    "ho3d": {}
   },
   "custom_sources": {
     "dexycb": {
@@ -168,6 +120,15 @@
           "metrics/per_sequence.csv": "3124fbfc0d9fb28cf6ca4dafe49ec30b11a6598ef8297d80a803db62ecae1da6",
           "metrics/summary.json": "a4f2f22841c50ed5fd37be2217ef9a4366694764b81dfba182f3fc1e00df9d8e",
           "eval_run.json": "45283210b1ea9942b629b7a68acee6077f8263411fbdb3d6aacdaccee5d48b6e"
+        }
+      },
+      "20-refine-parallel": {
+        "eval_root": "/home/yuxuank/models/hoi-recon-hl/eval_runs/20-sequence-grouped-refinement-round-8-evaluator-4f1577c-e0008-i0002-dexycb-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "b8779f819b1897a06efe4f708138514ca1ba4f339459de068acfd66fc1c85ffa",
+          "metrics/summary.json": "ef761c61baebbcc0c458c0b3388f380f84506ccd451f03ea32b6ce4e37eee113",
+          "eval_run.json": "90a37fc4104e40224749902199502bc84e57fd29e9ece5afde80f9e604556fe7",
+          "metrics/failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
         }
       }
     },
@@ -242,6 +203,15 @@
           "metrics/per_sequence.csv": "722af4070039f54b1883b2c435c7f156d591f89bd3e54e1fe9419830dbc96f98",
           "metrics/summary.json": "52e7d245881fe65b3f5a8c336a9afc8f4c8fdde7458d7aa5c85207878cc70451",
           "eval_run.json": "9029e10c9486050253204e90a9c2070a9b3c26dbb75577f467df3ede1abf4e27"
+        }
+      },
+      "20-refine-parallel": {
+        "eval_root": "/home/yuxuank/models/hoi-recon-hl/eval_runs/20-sequence-grouped-refinement-round-8-evaluator-4f1577c-e0008-i0002-ho3d-test",
+        "sha256": {
+          "metrics/per_sequence.csv": "14de28593d23e176db16094265a2538d1367cc7041fbf6f20ad8f0f89b3d4ec8",
+          "metrics/summary.json": "76f77bc7e913ea455f7f6cd1f97b9aa2bafc0ecb933ebd71b5d9f33f904c246f",
+          "eval_run.json": "a4b27abad42d3e1d6f8c137306beb8da839d75e3880c043961f3536bf595354b",
+          "metrics/failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
         }
       }
     }

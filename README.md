@@ -102,8 +102,11 @@ counts and does not mark a best method across unmatched populations.
 Custom sources are pinned in `custom_sources` in the same source spec. Custom
 values fill 2,334 of 2,520 cells: 180 HO3D wrist rotations have no ground truth,
 and six other custom metrics are absent for the failed CHOIR GPMF12 result.
-For paper metrics, 1,605 of 1,800 cells are available: all 38 round-8 `20 refine parallel`
-rows lack the five paper metrics, and CHOIR GPMF12 lacks reconstruction and metrics.
+Paper metrics fill 1,795 of 1,800 cells. Only CHOIR GPMF12 lacks paper metrics.
+All 38 `20 refine parallel` rows use evaluator `4f1577c` for custom metrics and
+the AGILE official evaluation for paper metrics. To refresh just those rows
+from pinned sources, run `python3 scripts/export_report_metrics.py --round8-only`
+before building the site.
 
 ### Round-8 stage replay
 

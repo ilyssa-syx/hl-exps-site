@@ -1090,55 +1090,32 @@
         "label": "20 refine parallel",
         "color": "#06b6d4",
         "values": {
-          "MPJPE_mm": null,
-          "CD_cm2": null,
-          "CD_h_cm2": null,
-          "F5_percent": null,
-          "F10_percent": null
+          "MPJPE_mm": 5.381621574362119,
+          "CD_cm2": 1.2881728669248331,
+          "CD_h_cm2": 77.32711398601532,
+          "F5_percent": 75.45320252958786,
+          "F10_percent": 86.6301735001199
         },
-        "missingReason": "Paper metrics for this round-8 result are unavailable; only the legacy evaluation is recorded.",
+        "evaluatedFrames": 15,
+        "source": {
+          "dataset": "dexycb",
+          "method": "20-refine-parallel"
+        },
         "customValues": {
-          "add_aligned_mean_cm": 5.799628436565399,
-          "obj_rel_mean_cm": 8.154733292069542,
-          "cd_h_scored_mean_cm": 8.62468282511977,
+          "add_aligned_mean_cm": 6.415538918327641,
+          "obj_rel_mean_cm": 9.112101821726418,
+          "cd_h_scored_mean_cm": 9.935549966624526,
           "object_amodal_mean_iou": 0.7425229009744283,
           "hand_amodal_scored_mean_iou": 0.8371645006977144,
-          "wrist_pose_translation_mean_mm": 23.018626709453397,
+          "wrist_pose_translation_mean_mm": 28.916261688607637,
           "wrist_pose_rotation_mean_deg": 5.875244887148748
         },
         "customMissingReasons": {},
+        "customEvaluatedFrames": 61,
         "customSource": {
-          "kind": "preserved site metrics",
-          "metricsSha256": "7262f178803be71a9bfa3ddd2727fcb2f0c20f40cac669b47378491c29f5ba43",
-          "identity": {
-            "schema": "hoi-recon-hl/eval-run/v1",
-            "canonical_name": "20-sequence-grouped-refinement-round-8-e0008-i0002-dexycb-test",
-            "experiment": {
-              "display_name": "20-sequence grouped refinement \u2014 round 8",
-              "slug": "20-sequence-grouped-refinement-round-8",
-              "name_confirmed": true
-            },
-            "version": {
-              "kind": "epoch_iteration",
-              "epoch": 8,
-              "iteration": 2
-            },
-            "codebase": "/home/yuxuank/models/hoi-recon-hl/runs/run-20261209-controlled-parallel-fork-r6-merge-slurm-4235108/rounds/0008/winner/code",
-            "dataset": {
-              "slug": "dexycb",
-              "root": "/home/yuxuank/models/hoi-recon-hl/data/dexycb_report_adadex_full_input_v1",
-              "subset": "test"
-            },
-            "evaluator_id": "hoi-reconstruction-evaluation",
-            "paths": {
-              "predictions": "predictions",
-              "metrics": "metrics",
-              "logs": "logs"
-            },
-            "created_at": "2026-12-09T14:29:08.218463+00:00"
-          }
-        },
-        "customEvaluatedFrames": 61
+          "dataset": "dexycb",
+          "method": "20-refine-parallel"
+        }
       }
     ],
     "note": "Custom metrics are shown first, using scored CD-H and scored hand IoU; ordinary CD-H (cm) and paper CD_h (cm\u00b2) are separate metrics. Paper metrics follow in the same table. Each group records its own evaluated frame count; frame populations and evaluator revisions can differ by method. HO3D wrist rotation is N/A because ground truth is unavailable."

@@ -27,14 +27,15 @@ test("38 report pages render exactly one table with all methods visible", () => 
   }
 });
 
-test("missing paper metrics cannot be filled from legacy values or disappear", () => {
+test("round 8 has all five paper metrics and failed CHOIR stays unavailable", () => {
   let values = 0, missing = 0;
   for (const example of examples) {
     for (const row of example.reportMetrics.rows) {
       const cells = Object.values(row.values);
       if (row.baselineId === "20-refine-parallel") {
-        assert.ok(cells.every((v) => v === null));
-        assert.match(row.missingReason, /legacy/);
+        assert.ok(cells.every(Number.isFinite));
+        assert.ok(row.evaluatedFrames > 0 && row.customEvaluatedFrames > 0);
+        assert.equal(row.missingReason, undefined);
       }
       for (const value of cells) {
         if (value === null) { missing++; assert.ok(row.missingReason); }
@@ -42,8 +43,8 @@ test("missing paper metrics cannot be filled from legacy values or disappear", (
       }
     }
   }
-  assert.equal(values, 1605);
-  assert.equal(missing, 195);
+  assert.equal(values, 1795);
+  assert.equal(missing, 5);
   const gpmf = examples.find((e) => e.id === "ho3d-report-stride5--GPMF12");
   assert.match(gpmf.reportMetrics.rows.find((r) => r.baselineId === "choir").missingReason, /Reconstruction failed/);
 });
@@ -79,7 +80,7 @@ test("custom metrics lead the same table and remain available when paper metrics
       }
       if (row.baselineId === "20-refine-parallel") {
         assert.ok(Number.isFinite(row.customValues.cd_h_scored_mean_cm));
-        assert.equal(row.values.CD_h_cm2, null);
+        assert.ok(Number.isFinite(row.values.CD_h_cm2));
       }
     }
   }
