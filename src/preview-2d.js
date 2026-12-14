@@ -64,7 +64,7 @@ function rgb(color) {
 }
 
 function edgeIndices(faces) {
-  const edges = new Uint16Array(faces.length * 2);
+  const edges = new faces.constructor(faces.length * 2);
   for (let source = 0, target = 0; source < faces.length; source += 3, target += 6) {
     const a = faces[source], b = faces[source + 1], c = faces[source + 2];
     edges[target] = a; edges[target + 1] = b;
@@ -121,7 +121,12 @@ export class Preview2D {
     const edgeBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, edgeBuffer);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, edges, gl.STATIC_DRAW);
-    return { vertexBuffer, triangleBuffer, triangleCount: faces.length, edgeBuffer, edgeCount: edges.length, frame: -1 };
+    const wide = faces instanceof Uint32Array;
+    if (wide && !gl.getExtension("OES_element_index_uint")) {
+      throw new Error("This mesh requires 32-bit WebGL indices");
+    }
+    const indexType = wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
+    return { indexType, vertexBuffer, triangleBuffer, triangleCount: faces.length, edgeBuffer, edgeCount: edges.length, frame: -1 };
   }
 
   buildLayer(layer, data) {
@@ -174,11 +179,11 @@ export class Preview2D {
     gl.uniformMatrix4fv(this.locations.model, false, model);
     gl.uniform4f(this.locations.color, color[0], color[1], color[2], fillAlpha);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.triangleBuffer);
-    gl.drawElements(gl.TRIANGLES, mesh.triangleCount, gl.UNSIGNED_SHORT, 0);
+    gl.drawElements(gl.TRIANGLES, mesh.triangleCount, mesh.indexType, 0);
     gl.disable(gl.DEPTH_TEST);
     gl.uniform4f(this.locations.color, color[0], color[1], color[2], lineAlpha);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.edgeBuffer);
-    gl.drawElements(gl.LINES, mesh.edgeCount, gl.UNSIGNED_SHORT, 0);
+    gl.drawElements(gl.LINES, mesh.edgeCount, mesh.indexType, 0);
     gl.enable(gl.DEPTH_TEST);
   }
 

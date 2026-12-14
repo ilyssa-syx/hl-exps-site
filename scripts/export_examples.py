@@ -187,8 +187,50 @@ def catalog_html(manifest_path: str) -> str:
 '''
 
 
+def add_astra_layers(payload, spec):
+    prefix, sequence = payload["id"].split("--", 1)
+    dataset = {"dexycb-report": "dexycb", "ho3d-report-stride5": "ho3d"}[prefix]
+    report = payload["reportMetrics"]
+    rgb = payload["baselines"][0]["views"]["overlay2d"]["rgb"]
+    payload["description"] += " Astra shows the first checkpoint scoring at least 90 in each run."
+    report["note"] += " Astra scores exclude failed evaluations. Unavailable predictions are disabled."
+    for run in spec["runs"]:
+        source = run[dataset]
+        data = source["sequences"][sequence]
+        if data["frameCount"] != payload["frameCount"]:
+            raise ValueError(f"Astra timeline mismatch for {sequence}")
+        layer = {key: run[key] for key in ("id", "label", "color")}
+        if data["available"]:
+            url = f"experiments/{spec['release']}/{source['evaluation']}/{sequence}/reconstruction.json"
+            layer["views"] = {"overlay2d": {"rgb": rgb, "reconstruction": url},
+                              "scene3d": {"reconstruction": url}}
+            payload["baselines"].append(layer)
+        else:
+            layer["reason"] = "Inference failed for this sequence."
+            payload.setdefault("unavailableBaselines", []).append(layer)
+        row = {"baselineId": run["id"], "label": run["label"], "color": run["color"],
+               "source": {"evaluation": source["evaluation"], "first90Score": run["score"]},
+               "customMissingReasons": {}}
+        for key in ("values", "evaluatedFrames", "customValues", "customEvaluatedFrames"):
+            if key in data:
+                row[key] = data[key]
+        if "values" not in row:
+            row["values"] = {c["key"]: None for c in report["columns"]}
+            row["missingReason"] = "Evaluation failed." if data["available"] else layer["reason"]
+        if "customValues" not in row:
+            row["customValues"] = {c["key"]: None for c in report["customColumns"]}
+        for key, value in row["customValues"].items():
+            if value is None:
+                row["customMissingReasons"][key] = (
+                    "HO3D does not supply wrist rotation ground truth."
+                    if dataset == "ho3d" and key == "wrist_pose_rotation_mean_deg"
+                    else "Evaluation failed." if data["available"] else layer["reason"])
+        report["rows"].append(row)
+
+
 def export_collection(collection: dict) -> int:
     examples, seen = [], set()
+    astra = json.loads((ROOT / "configs/astra-first90.json").read_text())
     for group in collection["config_groups"]:
         paths = sorted(group["config_dir"].glob("*.json"))
         if not paths:
@@ -250,6 +292,8 @@ def export_collection(collection: dict) -> int:
                     raise ValueError(
                         f"{path}: {baseline.get('id')} has invalid per-sequence metrics"
                     )
+            if "reportMetrics" in payload:
+                add_astra_layers(payload, astra)
             seen.add(payload["id"])
             examples.append(payload)
             page = collection["samples_dir"] / payload["id"] / "index.html"

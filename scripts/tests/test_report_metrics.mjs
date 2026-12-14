@@ -88,3 +88,36 @@ test("custom metrics lead the same table and remain available when paper metrics
   assert.equal(unavailable, 186);
   assert.equal(noGroundTruth, 180);
 });
+
+test("Astra first-90 geometry and scoring failures stay independent on report pages", () => {
+  const manifest = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
+  const pages = manifest.examples.filter((e) => e.reportMetrics);
+  assert.equal(pages.length, 38);
+  let available = 0, paper = 0, custom = 0;
+  for (const page of pages) {
+    const rows = page.reportMetrics.rows.filter((r) => r.baselineId.startsWith("astra90-"));
+    assert.equal(new Set(rows.map((r) => r.baselineId)).size, 12);
+    assert.equal(rows.length, 12);
+    for (const row of rows) {
+      const layer = page.baselines.find((b) => b.id === row.baselineId);
+      const missing = page.unavailableBaselines?.find((b) => b.id === row.baselineId);
+      assert.notEqual(Boolean(layer), Boolean(missing));
+      assert.ok(row.source.first90Score >= 90);
+      if (layer) {
+        available++;
+        assert.equal(layer.views.overlay2d.reconstruction, layer.views.scene3d.reconstruction);
+        assert.ok(layer.views.scene3d.reconstruction.endsWith(
+          '/' + row.source.evaluation + '/' + page.id.split('--')[1] + '/reconstruction.json'));
+      }
+      if (!row.missingReason) {
+        assert.ok(layer && Object.values(row.values).every(Number.isFinite));
+        paper++;
+      }
+      if (row.customEvaluatedFrames > 0) {
+        assert.ok(layer && Number.isFinite(row.customValues.cd_h_scored_mean_cm));
+        custom++;
+      }
+    }
+  }
+  assert.deepEqual([available, paper, custom], [438, 429, 434]);
+});

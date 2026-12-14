@@ -153,7 +153,8 @@ def main() -> None:
     object_path = result_dir / "object_mesh" / "mesh.obj"
     object_mesh = trimesh.load(object_path, force="mesh", process=False)
     object_vertices = np.asarray(object_mesh.vertices, dtype="<f4")
-    object_faces = np.asarray(object_mesh.faces, dtype="<u2")
+    face_dtype = "<u4" if len(object_vertices) > 65535 else "<u2"
+    object_faces = np.asarray(object_mesh.faces, dtype=face_dtype)
     object_poses = np.asarray(obj["poses_camera"], dtype="<f4")
     object_valid = np.isfinite(object_poses).all(axis=(1, 2))
 
@@ -209,6 +210,8 @@ def main() -> None:
             "valid": object_valid.tolist(),
         },
     }
+    if face_dtype == "<u4":
+        metadata["object"]["indexType"] = "uint32"
     if object_texture is not None:
         metadata["object"]["texture"] = object_texture
     (output / "reconstruction.json").write_text(json.dumps(metadata, separators=(",", ":")) + "\n")

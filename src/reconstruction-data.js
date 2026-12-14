@@ -19,7 +19,7 @@ export async function loadReconstruction(manifestUrl) {
     typedArray(assetUrl(metadata.hand.vertices), Float32Array),
     typedArray(assetUrl(metadata.hand.faces), Uint16Array),
     typedArray(assetUrl(metadata.object.vertices), Float32Array),
-    typedArray(assetUrl(metadata.object.faces), Uint16Array),
+    typedArray(assetUrl(metadata.object.faces), metadata.object.indexType === "uint32" ? Uint32Array : Uint16Array),
     typedArray(assetUrl(metadata.object.poses), Float32Array),
     metadata.object.texture?.uv
       ? typedArray(assetUrl(metadata.object.texture.uv), Float32Array)
