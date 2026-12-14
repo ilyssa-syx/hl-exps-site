@@ -187,18 +187,16 @@ def catalog_html(manifest_path: str) -> str:
 '''
 
 
-def add_astra_layers(payload, spec):
+def add_report_layers(payload, spec, score_key):
     prefix, sequence = payload["id"].split("--", 1)
     dataset = {"dexycb-report": "dexycb", "ho3d-report-stride5": "ho3d"}[prefix]
     report = payload["reportMetrics"]
     rgb = payload["baselines"][0]["views"]["overlay2d"]["rgb"]
-    payload["description"] += " Astra shows the first checkpoint scoring at least 90 in each run."
-    report["note"] += " Astra scores exclude failed evaluations. Unavailable predictions are disabled."
     for run in spec["runs"]:
         source = run[dataset]
         data = source["sequences"][sequence]
         if data["frameCount"] != payload["frameCount"]:
-            raise ValueError(f"Astra timeline mismatch for {sequence}")
+            raise ValueError(f"Timeline mismatch for {run['id']} on {sequence}")
         layer = {key: run[key] for key in ("id", "label", "color")}
         if data["available"]:
             url = f"experiments/{spec['release']}/{source['evaluation']}/{sequence}/reconstruction.json"
@@ -209,7 +207,7 @@ def add_astra_layers(payload, spec):
             layer["reason"] = "Inference failed for this sequence."
             payload.setdefault("unavailableBaselines", []).append(layer)
         row = {"baselineId": run["id"], "label": run["label"], "color": run["color"],
-               "source": {"evaluation": source["evaluation"], "first90Score": run["score"]},
+               "source": {"evaluation": source["evaluation"], score_key: run["score"]},
                "customMissingReasons": {}}
         for key in ("values", "evaluatedFrames", "customValues", "customEvaluatedFrames"):
             if key in data:
@@ -228,9 +226,28 @@ def add_astra_layers(payload, spec):
         report["rows"].append(row)
 
 
+def label_terra_open(payload):
+    # These three Terra runs already have geometry, scores and stable layer IDs.
+    for repeat, query in enumerate(("0155", "0166", "0148"), 1):
+        layer_id = f"five-refine-{repeat}"
+        layer, = [b for b in payload["baselines"] if b["id"] == layer_id]
+        row, = [r for r in payload["reportMetrics"]["rows"] if r["baselineId"] == layer_id]
+        layer["label"] = row["label"] = f"Terra 5 Open R{repeat} · Best · q{query}"
+    payload["description"] = (
+        "Compare Terra and Astra with the other report methods. Terra Best uses the highest "
+        "training score per run. Terra 170 min uses the best score within 170 minutes. "
+        "Astra uses the first checkpoint scoring at least 90."
+    )
+    payload["reportMetrics"]["note"] += (
+        " Terra 20 Enpire R2 uses the Mask Compat adapter for inference. "
+        "Astra and Terra omit failed evaluations. Unavailable predictions are disabled."
+    )
+
+
 def export_collection(collection: dict) -> int:
     examples, seen = [], set()
     astra = json.loads((ROOT / "configs/astra-first90.json").read_text())
+    terra = json.loads((ROOT / "configs/terra-report.json").read_text())
     for group in collection["config_groups"]:
         paths = sorted(group["config_dir"].glob("*.json"))
         if not paths:
@@ -293,7 +310,9 @@ def export_collection(collection: dict) -> int:
                         f"{path}: {baseline.get('id')} has invalid per-sequence metrics"
                     )
             if "reportMetrics" in payload:
-                add_astra_layers(payload, astra)
+                label_terra_open(payload)
+                add_report_layers(payload, terra, "trainingScore")
+                add_report_layers(payload, astra, "first90Score")
             seen.add(payload["id"])
             examples.append(payload)
             page = collection["samples_dir"] / payload["id"] / "index.html"
