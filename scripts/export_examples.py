@@ -107,6 +107,10 @@ COLLECTIONS = (
                 "expected_baselines": ([],),
                 "oakink_report": True,
             },
+            {
+                "config_dir": ROOT / "configs/HO3D_TRAIN/examples",
+                "expected_baselines": (["gt", "astra38"],),
+            },
         ),
         "output": PUBLIC_DATA / "manifest.json",
         "samples_dir": ROOT / "samples",
@@ -127,6 +131,7 @@ COLLECTIONS = (
                 {"dataset": "DexYCB report", "split": "report test", "title": "DexYCB report test · reconstruction and refinement", "anchor": "dexycb-report"},
                 {"dataset": "HO3D report stride-5", "split": "report test stride-5", "title": "HO3D report test · stride 5 · reconstruction and refinement", "anchor": "ho3d-report"},
                 {"dataset": "OakInk report", "split": "report test", "title": "OakInk report test · SP0 reconstruction", "anchor": "oakink-report"},
+                {"dataset": "HO3D Train", "split": "train stride-5", "title": "HO3D Train · Astra 38 q0014", "anchor": "ho3d-train"},
             ],
             "relatedCatalogs": [],
         },

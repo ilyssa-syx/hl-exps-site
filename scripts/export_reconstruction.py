@@ -153,13 +153,22 @@ def export_bundle(result_dir: Path, mano_dir: Path, output: Path, hand_side: str
     hand_vertices, hand_faces, hand_valid = decode_hand(
         result_dir, mano_dir, timeline_frame_indices, hand_side,
     )
+    return write_geometry(result_dir, output, timeline_frame_indices, scene["intrinsics"],
+                          hand_vertices, hand_faces, hand_valid, obj["poses_camera"])
+
+
+def write_geometry(result_dir, output, timeline_frame_indices, intrinsics,
+                   hand_vertices, hand_faces, hand_valid, poses, object_valid=None):
+    """Write camera-space geometry for a decoded prediction or reference track."""
+    output.mkdir(parents=True, exist_ok=True)
     object_path = result_dir / "object_mesh" / "mesh.obj"
     object_mesh = trimesh.load(object_path, force="mesh", process=False)
     object_vertices = np.asarray(object_mesh.vertices, dtype="<f4")
     face_dtype = "<u4" if len(object_vertices) > 65535 else "<u2"
     object_faces = np.asarray(object_mesh.faces, dtype=face_dtype)
-    object_poses = np.asarray(obj["poses_camera"], dtype="<f4")
-    object_valid = np.isfinite(object_poses).all(axis=(1, 2))
+    object_poses = np.asarray(poses, dtype="<f4")
+    if object_valid is None:
+        object_valid = np.isfinite(object_poses).all(axis=(1, 2))
 
     assets = {
         "hand-vertices.bin": hand_vertices,
@@ -196,7 +205,7 @@ def export_bundle(result_dir: Path, mano_dir: Path, output: Path, hand_side: str
         "sourceFrameIndices": timeline_frame_indices.tolist(),
         "imageWidth": width,
         "imageHeight": height,
-        "intrinsics": np.asarray(scene["intrinsics"], dtype=float).tolist(),
+        "intrinsics": np.asarray(intrinsics, dtype=float).tolist(),
         "hand": {
             "vertices": "hand-vertices.bin",
             "faces": "hand-faces.bin",

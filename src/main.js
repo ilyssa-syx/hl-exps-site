@@ -133,7 +133,7 @@ const app = document.querySelector("#app");
 app.classList.toggle("report-page", Boolean(example.reportMetrics) && !example.hideMetrics);
 app.innerHTML = `
   <aside class="sidebar">
-    <a class="brand" href="${base}${catalogPath}"><span class="brand-mark">HL</span><span><strong>Experiments</strong><small>test comparison</small></span></a>
+    <a class="brand" href="${base}${catalogPath}"><span class="brand-mark">HL</span><span><strong>Experiments</strong><small>${example.split.startsWith("train") ? "training comparison" : "test comparison"}</small></span></a>
     <div class="sidebar-label">Visible baselines</div>
     <nav class="baseline-controls">${baselineControls}</nav>
     <p class="sidebar-hint">No baselines selected by default. Select a baseline to load and show it; select again to hide it.</p>

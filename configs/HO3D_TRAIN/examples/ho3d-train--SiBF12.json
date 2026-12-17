@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "id": "ho3d-train--SiBF12",
+  "label": "SiBF12",
+  "dataset": "HO3D Train",
+  "split": "train stride-5",
+  "frameCount": 205,
+  "fps": 30,
+  "objectName": "011_banana",
+  "description": "Compare ground truth with Astra 38 on a training sequence. The model received RGB and the first frame\u2019s amodal object mask.",
+  "metricLabel": "Training \u00b7 q0014",
+  "baselines": [
+    {
+      "id": "gt",
+      "label": "Ground truth",
+      "color": "#2ce4da",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261217-ho3d-train-q0014-v1/SiBF12/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261217-ho3d-train-q0014-v1/SiBF12/gt/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261217-ho3d-train-q0014-v1/SiBF12/gt/reconstruction.json"
+        }
+      },
+      "metricStatus": "not-evaluated",
+      "metricNote": "Reference geometry"
+    },
+    {
+      "id": "astra38",
+      "label": "Astra 38 \u00b7 q0014",
+      "color": "#ff905b",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261217-ho3d-train-q0014-v1/SiBF12/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261217-ho3d-train-q0014-v1/SiBF12/astra38/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261217-ho3d-train-q0014-v1/SiBF12/astra38/reconstruction.json"
+        }
+      },
+      "metrics": {
+        "addAligned": {
+          "mean": 0.7275519077370807
+        },
+        "objectAmodalIou": {
+          "mean": 0.8069493148385025,
+          "scoredMean": 0.8069493148385025
+        },
+        "handAmodalIou": {
+          "mean": 0.9191510357507845,
+          "scoredMean": 0.9191510357507845
+        },
+        "cdH": {
+          "mean": 1.4497637968237806,
+          "scoredMean": 1.4497637968237806
+        },
+        "objRel": {
+          "mean": 1.715631934795894
+        },
+        "wristTranslation": {
+          "mean": 5.683274594167384,
+          "scoredMean": 5.683274594167384
+        },
+        "wristRotation": {
+          "mean": 2.4344269942219663,
+          "scoredMean": 2.4344269942219663
+        }
+      },
+      "nativeMetrics": {
+        "label": "Astra 38 training score and diagnostics",
+        "frameCount": 205,
+        "note": "Frozen q0014 training results. The score includes all ten components.",
+        "columns": [
+          {
+            "label": "Score",
+            "unit": "/ 135",
+            "value": 115.17886394110353
+          },
+          {
+            "label": "WA-MPJPE",
+            "unit": "mm",
+            "value": 3.1306563465143196
+          },
+          {
+            "label": "Object CD",
+            "unit": "cm\u00b2",
+            "value": 0.09618267913810097
+          },
+          {
+            "label": "F5",
+            "unit": "%",
+            "value": 97.24991997632279
+          },
+          {
+            "label": "F10",
+            "unit": "%",
+            "value": 99.27583436826772
+          },
+          {
+            "label": "Relative scale",
+            "unit": "abs log ratio",
+            "value": 0.016377705951220227
+          }
+        ]
+      }
+    }
+  ],
+  "metricNote": "GT is visible on 205 of 205 frames. Training CD-H uses 205 frames and is measured in cm. Select Astra 38 to see its training metrics."
+}
