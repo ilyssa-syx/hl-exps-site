@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 import shutil
 
+from export_report_metrics import COLUMNS, CUSTOM_V3_COLUMNS
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_DATA = ROOT / "public/data"
@@ -100,6 +102,11 @@ COLLECTIONS = (
                 "optional_baselines": ["choir", "agile", "20-refine-parallel"],
                 "expected_baselines": (['adadex', 'five-refine-1', 'five-refine-2', 'five-refine-3', 'five-refine-parallel-1', 'five-refine-parallel-2', 'five-refine-parallel-3'],),
             },
+            {
+                "config_dir": ROOT / "configs/OAKINK_REPORT_TEST/examples",
+                "expected_baselines": ([],),
+                "oakink_report": True,
+            },
         ),
         "output": PUBLIC_DATA / "manifest.json",
         "samples_dir": ROOT / "samples",
@@ -108,7 +115,7 @@ COLLECTIONS = (
         "catalog": {
             "eyebrow": "DexYCB + OakInk + HO3D v3 · finalized HOI experiments",
             "title": "Experiment samples",
-            "description": "Curated DexYCB train/validation checks plus 44 held-out test sequences · per-sequence 2D/3D comparison",
+            "description": "Compare Astra reconstructions on 58 report sequences or browse earlier experiments and training examples.",
             "sampleRoot": "samples",
             "sections": [
                 {"dataset": "DexYCB", "split": "5 examples train overfit", "title": "5 examples train overfit"},
@@ -117,8 +124,9 @@ COLLECTIONS = (
                 {"dataset": "DexYCB", "split": "test", "title": "dexycb-test"},
                 {"dataset": "OakInk", "split": "test", "title": "oakink-sp0-GT-texture-11-test"},
                 {"dataset": "HO3D v3", "split": "test", "title": "HO3D_v3-TEST"},
-                {"dataset": "DexYCB report", "split": "report test", "title": "DexYCB report test · D1–D3 / E1–E3 / CHOIR"},
-                {"dataset": "HO3D report stride-5", "split": "report test stride-5", "title": "HO3D report test · stride 5 · refinement comparison"},
+                {"dataset": "DexYCB report", "split": "report test", "title": "DexYCB report test · reconstruction and refinement", "anchor": "dexycb-report"},
+                {"dataset": "HO3D report stride-5", "split": "report test stride-5", "title": "HO3D report test · stride 5 · reconstruction and refinement", "anchor": "ho3d-report"},
+                {"dataset": "OakInk report", "split": "report test", "title": "OakInk report test · SP0 reconstruction", "anchor": "oakink-report"},
             ],
             "relatedCatalogs": [],
         },
@@ -189,9 +197,9 @@ def catalog_html(manifest_path: str) -> str:
 
 def add_report_layers(payload, spec, score_key):
     prefix, sequence = payload["id"].split("--", 1)
-    dataset = {"dexycb-report": "dexycb", "ho3d-report-stride5": "ho3d"}[prefix]
+    dataset = {"dexycb-report": "dexycb", "ho3d-report-stride5": "ho3d", "oakink-report": "oakink"}[prefix]
     report = payload["reportMetrics"]
-    rgb = payload["baselines"][0]["views"]["overlay2d"]["rgb"]
+    rgb = payload.pop("rgb") if "rgb" in payload else payload["baselines"][0]["views"]["overlay2d"]["rgb"]
     for run in spec["runs"]:
         source = run[dataset]
         data = source["sequences"][sequence]
@@ -209,6 +217,9 @@ def add_report_layers(payload, spec, score_key):
         row = {"baselineId": run["id"], "label": run["label"], "color": run["color"],
                "source": {"evaluation": source["evaluation"], score_key: run["score"]},
                "customMissingReasons": {}}
+        if "customProtocol" in source:
+            row["source"].update(customProtocol=source["customProtocol"],
+                                 officialProtocol=source["officialProtocol"], codeSha256=run["codeSha256"])
         for key in ("values", "evaluatedFrames", "customValues", "customEvaluatedFrames"):
             if key in data:
                 row[key] = data[key]
@@ -233,21 +244,40 @@ def label_terra_open(payload):
         layer, = [b for b in payload["baselines"] if b["id"] == layer_id]
         row, = [r for r in payload["reportMetrics"]["rows"] if r["baselineId"] == layer_id]
         layer["label"] = row["label"] = f"Terra 5 Open R{repeat} · Best · q{query}"
-    payload["description"] = (
-        "Compare Terra and Astra with the other report methods. Terra Best uses the highest "
-        "training score per run. Terra 170 min uses the best score within 170 minutes. "
-        "Astra uses the first checkpoint scoring at least 90."
-    )
-    payload["reportMetrics"]["note"] += (
-        " Terra 20 Enpire R2 uses the Mask Compat adapter for inference. "
-        "Astra and Terra omit failed evaluations. Unavailable predictions are disabled."
-    )
+
+
+def add_reconstructions(payload, spec, oakink):
+    note = ("Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. "
+            "The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five.")
+    if oakink:
+        payload["reportMetrics"] = {"columns": COLUMNS, "customColumns": CUSTOM_V3_COLUMNS,
+                                    "rows": [], "note": note}
+    else:
+        payload["description"] = (
+            "Compare Astra Recon with earlier methods. Astra 20 trained on 20 DexYCB sequences. "
+            "Astra 38 also trained on 18 HO3D sequences."
+        )
+        note += (" Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. "
+                 "Astra refinement uses the first checkpoint scoring at least 90. Terra Best uses the "
+                 "highest training score, and Terra 170 min uses the best within 170 minutes. "
+                 "Terra 20 Enpire R2 uses the Mask Compat adapter.")
+        if payload["id"].startswith("ho3d-"):
+            note += " Only the new Recon rows use the updated HO3D wrist rotation annotations."
+        payload["reportMetrics"].update(customColumnsV3=CUSTOM_V3_COLUMNS, note=note)
+        payload["metricNote"] = note
+    report = payload["reportMetrics"]
+    add_report_layers(payload, spec, "trainingScore")
+    # Keep previous methods in their original order after the two reconstruction runs.
+    n = len(spec["runs"])
+    for items in (payload["baselines"], report["rows"]):
+        items[:] = items[-n:] + items[:-n]
 
 
 def export_collection(collection: dict) -> int:
     examples, seen = [], set()
     astra = json.loads((ROOT / "configs/astra-first90.json").read_text())
     terra = json.loads((ROOT / "configs/terra-report.json").read_text())
+    fm = json.loads((ROOT / "configs/astra-fm.json").read_text())
     for group in collection["config_groups"]:
         paths = sorted(group["config_dir"].glob("*.json"))
         if not paths:
@@ -313,6 +343,9 @@ def export_collection(collection: dict) -> int:
                 label_terra_open(payload)
                 add_report_layers(payload, terra, "trainingScore")
                 add_report_layers(payload, astra, "first90Score")
+                add_reconstructions(payload, fm, oakink=False)
+            elif group.get("oakink_report"):
+                add_reconstructions(payload, fm, oakink=True)
             seen.add(payload["id"])
             examples.append(payload)
             page = collection["samples_dir"] / payload["id"] / "index.html"

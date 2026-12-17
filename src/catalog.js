@@ -25,13 +25,19 @@ const sections = sectionConfigs.map((section) => {
     (!section.split || sample.split === section.split)
       && (!section.dataset || sample.dataset === section.dataset)
   );
-  return `<section class="catalog-section"><div class="section-title"><h2>${section.title}</h2><span>${examples.length} samples</span></div><div class="sample-grid">${examples.map(card).join("")}</div></section>`;
+  const id = section.anchor ? ` id="${section.anchor}"` : "";
+  return `<section class="catalog-section"${id}><div class="section-title"><h2>${section.title}</h2><span>${examples.length} samples</span></div><div class="sample-grid">${examples.map(card).join("")}</div></section>`;
 }).join("");
+const reports = sectionConfigs.filter((section) => section.anchor).map((section) =>
+  `<a class="catalog-link" href="#${section.anchor}">${section.dataset} ↓</a>`
+).join("");
 const related = (catalog.relatedCatalogs || []).map((item) =>
   `<a class="catalog-link" href="${base}${item.url}">${item.label}</a>`
 ).join("");
 
 document.querySelector("#app").innerHTML = `<main class="catalog">
-  <header class="catalog-head"><div class="brand-mark">HL</div><div><div class="eyebrow">${catalog.eyebrow || "DexYCB evaluation"}</div><h1>${catalog.title || "Experiment samples"}</h1><p>${catalog.description || ""}</p><nav class="catalog-links">${related}</nav></div></header>
+  <header class="catalog-head"><div class="brand-mark">HL</div><div><div class="eyebrow">${catalog.eyebrow || "DexYCB evaluation"}</div><h1>${catalog.title || "Experiment samples"}</h1><p>${catalog.description || ""}</p><nav class="catalog-links">${reports}${related}</nav></div></header>
   ${sections}
 </main>`;
+// A direct link may arrive before the async catalog has produced its sections.
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

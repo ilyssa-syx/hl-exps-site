@@ -91,7 +91,7 @@ test("custom metrics lead the same table and remain available when paper metrics
 
 test("Astra first-90 geometry and scoring failures stay independent on report pages", () => {
   const manifest = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
-  const pages = manifest.examples.filter((e) => e.reportMetrics);
+  const pages = manifest.examples.filter((e) => e.reportMetrics && e.dataset !== "OakInk report");
   assert.equal(pages.length, 38);
   let available = 0, paper = 0, custom = 0;
   for (const page of pages) {
@@ -124,7 +124,7 @@ test("Astra first-90 geometry and scoring failures stay independent on report pa
 
 test("Terra reuses 5 Open layers and distinguishes Best, 170 min and Mask Compat", () => {
   const manifest = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
-  const pages = manifest.examples.filter((e) => e.reportMetrics);
+  const pages = manifest.examples.filter((e) => e.reportMetrics && e.dataset !== "OakInk report");
   assert.equal(pages.length, 38);
   let geometry = 0, custom = 0, paper = 0;
   for (const page of pages) {
@@ -159,4 +159,70 @@ test("Terra reuses 5 Open layers and distinguishes Best, 170 min and Mask Compat
     }
   }
   assert.deepEqual([geometry, custom, paper], [455, 455, 451]);
+});
+
+test("FM20 and FM38 preserve native Custom v3 values and official frame counts across all reports", () => {
+  const manifest = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
+  const spec = JSON.parse(fs.readFileSync(new URL("configs/astra-fm.json", root)));
+  const pages = manifest.examples.filter((e) => e.reportMetrics);
+  assert.equal(pages.length, 58);
+  assert.deepEqual(spec.runs.map((r) => r.id), ["astra-fm20", "astra-fm38"]);
+  for (const [prefix, dataset, count, frames, custom, official] of [
+    ["dexycb-report--", "dexycb", 20, 1456, 1262, 255],
+    ["ho3d-report-stride5--", "ho3d", 18, 3590, 3437, 3437],
+    ["oakink-report--", "oakink", 20, 1510, 1510, 302],
+  ]) {
+    const matching = pages.filter((e) => e.id.startsWith(prefix));
+    assert.equal(matching.length, count);
+    assert.equal(matching.reduce((sum, e) => sum + e.frameCount, 0), frames);
+    for (const [index, run] of spec.runs.entries()) {
+      let customCount = 0, officialCount = 0;
+      const source = run[dataset];
+      assert.equal(Object.keys(source.sequences).length, count);
+      assert.match(source.evaluation, index === 0 ? /fm20-.*-q0048-/ : /fm38-.*-q0014-/);
+      for (const page of matching) {
+        const seq = page.id.slice(prefix.length);
+        const layer = page.baselines[index];
+        const row = page.reportMetrics.rows[index];
+        assert.equal(layer.id, run.id);
+        assert.equal(row.baselineId, run.id);
+        assert.equal(row.source.codeSha256, run.codeSha256);
+        assert.equal(row.source.customProtocol, "custom-test/v3");
+        assert.equal(row.source.officialProtocol, "hoi-4dhof/v2");
+        assert.equal(layer.views.overlay2d.reconstruction, layer.views.scene3d.reconstruction);
+        assert.equal(layer.views.scene3d.reconstruction,
+          `experiments/${spec.release}/${source.evaluation}/${seq}/reconstruction.json`);
+        assert.ok(layer.views.overlay2d.rgb.url.endsWith(`/${seq}/input-rgb.mp4`));
+        assert.equal(source.sequences[seq].frameCount, page.frameCount);
+        assert.equal(Object.keys(row.customValues).length, 7);
+        assert.equal(Object.keys(row.values).length, 5);
+        assert.ok([...Object.values(row.customValues), ...Object.values(row.values)].every(Number.isFinite));
+        assert.ok(Number.isFinite(row.customValues.wrist_pose_rotation_mean_deg));
+        assert.ok(!("cd_h_scored_mean_cm" in row.customValues));
+        const html = reportMetricsTable({ ...page.reportMetrics, rows: [row] });
+        assert.ok(html.includes(`>${row.customValues.cd_h_mean_cm.toFixed(4)}</td>`));
+        assert.ok(html.includes(`>${row.customValues.hand_amodal_mean_iou.toFixed(4)}</td>`));
+        assert.doesNotMatch(html, /Metric unavailable|>N\/A</);
+        customCount += row.customEvaluatedFrames;
+        officialCount += row.evaluatedFrames;
+      }
+      assert.equal(customCount, custom);
+      assert.equal(officialCount, official);
+    }
+  }
+});
+
+test("the 20 OakInk reports stay separate from the 11 GT-texture examples", () => {
+  const { examples } = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
+  const legacy = examples.filter((e) => e.dataset === "OakInk" && e.split === "test");
+  const reports = examples.filter((e) => e.dataset === "OakInk report");
+  assert.equal(legacy.length, 11);
+  assert.equal(reports.length, 20);
+  for (const page of legacy) {
+    assert.deepEqual(page.baselines.map((b) => b.id), ["adadex", "experiment-1", "experiment-2"]);
+    const report = reports.find((e) => e.id === "oakink-report--" + page.id);
+    assert.equal(report.frameCount, page.frameCount);
+    assert.deepEqual(report.baselines[0].views.overlay2d.rgb, page.baselines[0].views.overlay2d.rgb);
+  }
+  assert.ok(reports.every((e) => e.baselines.length === 2 && e.reportMetrics.rows.length === 2));
 });

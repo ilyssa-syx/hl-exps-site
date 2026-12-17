@@ -1,6 +1,49 @@
 # HL Experiment Viewer
 
-Static, sequence-level viewer for HOI reconstruction outputs. The finalized test
+Static, sequence-level viewer for HOI reconstruction outputs.
+
+## Astra reconstruction reports
+
+The catalog links to 20 DexYCB, 18 HO3D stride-5 and 20 OakInk SP0 report
+pages. Each page lists **Astra 20 Recon Open · q0048** and **Astra 38 Recon
+Open · q0014** first. Select either or both to compare their 2D overlays and
+3D meshes on the same RGB timeline. The separate 11-sequence OakInk
+GT-texture comparison retains its original methods and URLs.
+
+The two reconstruction rows show Custom v3 means on eligible frames, including
+HO3D wrist rotation. Earlier rows retain their scored CD-H and hand IoU
+statistics. The custom frame count covers CD-H. The five paper metrics use
+the official 4D-HOF evaluator and its own eligible frame count. OakInk uses
+original video frame IDs for official sampling and ordinal IDs for prediction.
+The viewer keeps the full input timeline for both layers.
+
+`configs/astra-fm.json` records checkpoint hashes, evaluation directories, source
+checksums and per-sequence metrics. `configs/OAKINK_REPORT_TEST/examples/`
+contains the OakInk page definitions. The standard site build reads these
+files without the training archive or its dependencies.
+
+To regenerate the browser buffers from the verified archive, choose a fresh
+release name and use Python with NumPy, PyTorch, SMPL-X and trimesh installed.
+The archive must contain `runs/`, `eval_runs/` and `data/`. Each evaluation
+supplies its frozen MANO model. Existing RGB videos are reused.
+
+```bash
+release=20261217-astra-fm115-v1
+python scripts/export_fm.py /path/to/archive --release "$release"
+npm run build
+node --test scripts/tests/*.mjs
+python -m unittest discover -s scripts/tests
+python scripts/publish_r2.py --dry-run \
+  --asset-root "r2_assets/experiments/$release" \
+  --prefix "hl-exps-site/v1/experiments/$release"
+```
+
+Upload and verify only the new release prefix before deploying the frontend.
+The browser buffers stay outside Git.
+
+## Earlier galleries
+
+The original test
 catalog contains all 20 DexYCB test sequences, the 11-sequence OakInk SP0
 GT-texture test set, and all 13 sequences from `HO3D_v3-TEST`. DexYCB uses this
 four-method comparison:
@@ -29,9 +72,8 @@ Reconstruction data is loaded only for baselines you select.
 All samples use their real input RGB, MANO hand mesh, object mesh, and per-frame
 camera-space transforms.
 
-The OakInk pages are restricted to the same 11-sequence GT-texture test set used
-by the frozen final evaluator, so all six methods share identical inputs and
-targets.
+The original OakInk pages use the 11-sequence GT-texture test set from the
+frozen final evaluator.
 
 The catalog also has a dedicated **5 examples train overfit** section for five
 fixed DexYCB training sequences. Those pages compare AdaDex with two earlier
@@ -47,7 +89,7 @@ D1–D3 and E1–E3 share the same frozen dataset, sequence set, evaluator, and
 scorer. AdaDex and Experiments B/C use earlier refinement-v12 evaluations and
 are shown as context rather than as fully protocol-matched comparisons.
 
-Two report-test sections contain **20 DexYCB** and **18 HO3D stride-5**
+The two earlier report-test sections contain **20 DexYCB** and **18 HO3D stride-5**
 sequences. Each compares **AdaDex**, **5 refine 1/2/3**, and
 **5 refine parallel 1/2/3**, retaining the existing CHOIR layer and the existing
 HO3D AGILE layer. Earlier D/E and RGB-only overfit layers have been removed
@@ -79,10 +121,9 @@ the deployed website has no dependency on those source checkouts.
 
 ## Development
 
-The 20 DexYCB report pages and 18 HO3D report pages each show one comparison
-table, with all methods visible independently of geometry selection. The first
-column group contains the user's custom evaluation: ADD-S aligned, object-relative
-motion, scored CD-H (cm), object amodal IoU, scored hand amodal IoU, wrist translation
+All 58 report pages show one comparison table, with all methods visible
+independently of geometry selection. The custom group includes ADD-S aligned,
+object-relative motion, CD-H (cm), object amodal IoU, hand amodal IoU, wrist translation
 (mm) and wrist rotation (degrees). The second group contains paper MPJPE (mm), CD
 and CD_h (cm²), F5 and F10 (%). Each group has its own evaluated frame count.
 Other galleries retain their existing metrics displays.

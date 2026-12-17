@@ -129,7 +129,9 @@ const coverageNotes = example.baselines.filter((item) => item.coverageNote).map(
   `<p class="coverage-note" hidden data-baseline-panel="${item.id}">${item.coverageNote}</p>`
 ).join("");
 
-document.querySelector("#app").innerHTML = `
+const app = document.querySelector("#app");
+app.classList.toggle("report-page", Boolean(example.reportMetrics) && !example.hideMetrics);
+app.innerHTML = `
   <aside class="sidebar">
     <a class="brand" href="${base}${catalogPath}"><span class="brand-mark">HL</span><span><strong>Experiments</strong><small>test comparison</small></span></a>
     <div class="sidebar-label">Visible baselines</div>

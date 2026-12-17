@@ -140,15 +140,18 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--hand-side", choices=("left", "right"))
     args = parser.parse_args()
-    result_dir = args.result_dir.resolve()
-    output = args.output.resolve()
+    export_bundle(args.result_dir.resolve(), args.mano_dir.resolve(), args.output.resolve(), args.hand_side)
+
+
+def export_bundle(result_dir: Path, mano_dir: Path, output: Path, hand_side: str | None) -> dict:
+    """Export one prediction, keeping the CLI and batch exports on the same decoder."""
     output.mkdir(parents=True, exist_ok=True)
 
     scene = np.load(result_dir / "scene.npz", allow_pickle=False)
     obj = np.load(result_dir / "object_results.npz", allow_pickle=False)
     timeline_frame_indices = np.asarray(scene["frame_indices"], dtype=int)
     hand_vertices, hand_faces, hand_valid = decode_hand(
-        result_dir, args.mano_dir.resolve(), timeline_frame_indices, args.hand_side,
+        result_dir, mano_dir, timeline_frame_indices, hand_side,
     )
     object_path = result_dir / "object_mesh" / "mesh.obj"
     object_mesh = trimesh.load(object_path, force="mesh", process=False)
@@ -216,6 +219,7 @@ def main() -> None:
         metadata["object"]["texture"] = object_texture
     (output / "reconstruction.json").write_text(json.dumps(metadata, separators=(",", ":")) + "\n")
     print(f"Exported {len(hand_vertices)} frames to {output}")
+    return metadata
 
 
 if __name__ == "__main__":

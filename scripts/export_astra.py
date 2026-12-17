@@ -14,7 +14,7 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def import_run(root, assets, source):
+def import_run(root, assets, source, *, custom_columns=CUSTOM_COLUMNS):
     manifest = read(root / "predictions/run_manifest.json")
     if manifest["code_sha256"] != source["code_sha256"]:
         raise ValueError(f"Wrong checkpoint for {root.name}")
@@ -40,7 +40,7 @@ def import_run(root, assets, source):
             row["evaluatedFrames"] = len(result["evaluated_source_frame_ids"])
         if seq not in failures:
             row["customValues"] = {c["key"]: float(record[c["key"]]) if record[c["key"]] else None
-                                   for c in CUSTOM_COLUMNS}
+                                   for c in custom_columns}
             row["customEvaluatedFrames"] = int(record["cd_h_count"])
         rows[seq] = row
     return {"evaluation": root.name, "sequences": rows}

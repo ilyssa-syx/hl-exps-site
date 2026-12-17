@@ -31,6 +31,14 @@ CUSTOM_COLUMNS = [
         ("wrist_pose_rotation_mean_deg", "Wrist rotation", "deg", "min", "wristRotation", "mean"),
     ]
 ]
+# Custom test v3 reports ordinary means on eligible frames, without training penalties.
+CUSTOM_V3_COLUMNS = [
+    {**column, "key": column["key"].replace("_scored_mean_", "_mean_"),
+     "label": {"cdH": "CD-H", "handAmodalIou": "Hand amodal IoU"}[column["legacyKey"]],
+     "statistic": "mean"}
+    if column["statistic"] == "scoredMean" else column
+    for column in CUSTOM_COLUMNS
+]
 COMBINED_NOTE = "Custom metrics are shown first, using scored CD-H and scored hand IoU; ordinary CD-H (cm) and paper CD_h (cm²) are separate metrics. Paper metrics follow in the same table. Each group records its own evaluated frame count; frame populations and evaluator revisions can differ by method. HO3D wrist rotation is N/A because ground truth is unavailable."
 ROUND8 = "20-refine-parallel"
 AGILE_FIELDS = {
