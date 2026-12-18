@@ -38,12 +38,7 @@ def baseline(prefix, name, label, color):
     })
 
 
-def example(source, row, prefix, truth):
-    seq = source.name
-    n = int(row["frame_count"])
-    gt = baseline(prefix, "gt", "Ground truth", "#2ce4da")
-    gt.update(metricStatus="not-evaluated", metricNote="Reference geometry")
-    pred = baseline(prefix, "astra38", "Astra 38 · q0014", "#ff905b")
+def attach_scores(pred, row, label, query):
     pred["metrics"] = {}
     for name, key in [
         ("addAligned", "add_aligned"), ("objectAmodalIou", "object_amodal"),
@@ -56,14 +51,23 @@ def example(source, row, prefix, truth):
             if column:
                 values[field] = float(row[column])
     pred["nativeMetrics"] = dict(
-        label="Astra 38 training score and diagnostics", frameCount=n,
-        note="Frozen q0014 training results. The score includes all ten components.",
+        label=f"{label} training score and diagnostics", frameCount=int(row["frame_count"]),
+        note=f"Frozen {query} training results. The score includes all ten components.",
         columns=[dict(label=label, unit=unit, value=float(row[key])) for label, unit, key in [
             ("Score", "/ 135", "score"), ("WA-MPJPE", "mm", "wa_mpjpe_mean_mm"),
             ("Object CD", "cm²", "agile_object_cd_mean_cm2"), ("F5", "%", "agile_object_f5_percent"),
             ("F10", "%", "agile_object_f10_percent"), ("Relative scale", "abs log ratio", "relative_scale_mean_abs_log_ratio"),
         ]],
     )
+
+
+def example(source, row, prefix, truth):
+    seq = source.name
+    n = int(row["frame_count"])
+    gt = baseline(prefix, "gt", "Ground truth", "#2ce4da")
+    gt.update(metricStatus="not-evaluated", metricNote="Reference geometry")
+    pred = baseline(prefix, "astra38", "Astra 38 · q0014", "#ff905b")
+    attach_scores(pred, row, "Astra 38", "q0014")
     return dict(
         schemaVersion=2, id=f"ho3d-train--{seq}", label=seq, dataset="HO3D Train",
         split="train stride-5", frameCount=n, fps=FPS, objectName=truth["object"]["name"],

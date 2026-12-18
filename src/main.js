@@ -106,10 +106,21 @@ const metricColumns = comparisonMetrics([
   { label: "Wrist trans.", unit: "mm", direction: "min", value: (m) => m.wristTranslation.mean },
   { label: "Wrist rot.", unit: "deg", direction: "min", value: (m) => m.wristRotation.mean },
 ], example.baselines);
+const trainingScore = (item) => item.nativeMetrics?.columns.find(
+  (column) => column.label === "Score" && column.unit === "/ 135"
+)?.value;
+const scores = example.baselines.map(trainingScore).filter(Number.isFinite);
+const scoreHeader = scores.length ? "<th>Score<small>↑ · / 135</small></th>" : "";
+const scoreCell = (item) => {
+  if (!scores.length) return "";
+  const score = trainingScore(item);
+  if (!Number.isFinite(score)) return "<td>—</td>";
+  return `<td class="${score === Math.max(...scores) ? "best" : ""}">${score.toFixed(3)}</td>`;
+};
 const metricTable = `<div class="metric-scroll"><table class="metric-table">
-  <thead><tr><th>Baseline</th>${metricColumns.map((metric) => `<th>${metric.label}<small>${metric.direction === "max" ? "↑" : "↓"}${metric.unit ? ` · ${metric.unit}` : ""}</small></th>`).join("")}</tr></thead>
+  <thead><tr><th>Baseline</th>${scoreHeader}${metricColumns.map((metric) => `<th>${metric.label}<small>${metric.direction === "max" ? "↑" : "↓"}${metric.unit ? ` · ${metric.unit}` : ""}</small></th>`).join("")}</tr></thead>
   <tbody>${example.baselines.map((item) => `<tr hidden data-baseline="${item.id}" style="--baseline:${colors[item.id]}">
-    <th><i></i>${item.label}</th>${metricColumns.map((metric) => {
+    <th><i></i>${item.label}</th>${scoreCell(item)}${metricColumns.map((metric) => {
       const value = metricValue(metric, item);
       if (!Number.isFinite(value)) return `<td title="${item.metricNote || "Not evaluated"}">—</td>`;
       return `<td class="${value === metric.best ? "best" : ""}">${value.toFixed(metric.digits ?? 3)}</td>`;

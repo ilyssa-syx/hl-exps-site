@@ -7,8 +7,8 @@
   "frameCount": 205,
   "fps": 30,
   "objectName": "021_bleach_cleanser",
-  "description": "Compare ground truth with Astra 38 on a training sequence. The model received RGB and the first frame\u2019s amodal object mask.",
-  "metricLabel": "Training \u00b7 q0014",
+  "description": "Compare training reconstructions with ground truth. V1 and V2 use RGB and the first frame\u2019s amodal object mask.",
+  "metricLabel": "Training \u00b7 per-sequence scores",
   "baselines": [
     {
       "id": "gt",
@@ -28,6 +28,170 @@
       },
       "metricStatus": "not-evaluated",
       "metricNote": "Reference geometry"
+    },
+    {
+      "id": "astra-fm38-val-v1",
+      "label": "Astra 38 V1 @115 \u00b7 q0053",
+      "color": "#60a5fa",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261217-ho3d-train-q0014-v1/SB12/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261217-astra-fm38-train115-v1/SB12/astra-fm38-val-v1/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261217-astra-fm38-train115-v1/SB12/astra-fm38-val-v1/reconstruction.json"
+        }
+      },
+      "metrics": {
+        "addAligned": {
+          "mean": 0.6305458824809005
+        },
+        "objectAmodalIou": {
+          "mean": 0.8803797311899139,
+          "scoredMean": 0.8803797311899139
+        },
+        "handAmodalIou": {
+          "mean": 0.8933340619250042,
+          "scoredMean": 0.8933340619250042
+        },
+        "cdH": {
+          "mean": 1.3246294652543418,
+          "scoredMean": 1.3246294652543418
+        },
+        "objRel": {
+          "mean": 1.0157800505814307
+        },
+        "wristTranslation": {
+          "mean": 6.313489841833348,
+          "scoredMean": 6.313489841833348
+        },
+        "wristRotation": {
+          "mean": 2.4936226077196073,
+          "scoredMean": 2.4936226077196073
+        }
+      },
+      "nativeMetrics": {
+        "label": "Astra 38 V1 @115 \u00b7 q0053 training score and diagnostics",
+        "frameCount": 205,
+        "note": "Frozen q0053 training results. The score includes all ten components.",
+        "columns": [
+          {
+            "label": "Score",
+            "unit": "/ 135",
+            "value": 117.91110990392053
+          },
+          {
+            "label": "WA-MPJPE",
+            "unit": "mm",
+            "value": 2.9298552384879115
+          },
+          {
+            "label": "Object CD",
+            "unit": "cm\u00b2",
+            "value": 0.19988422730512148
+          },
+          {
+            "label": "F5",
+            "unit": "%",
+            "value": 91.89210491988862
+          },
+          {
+            "label": "F10",
+            "unit": "%",
+            "value": 99.98787378787911
+          },
+          {
+            "label": "Relative scale",
+            "unit": "abs log ratio",
+            "value": 0.03315328716667605
+          }
+        ]
+      }
+    },
+    {
+      "id": "astra-fm38-val-v2",
+      "label": "Astra 38 V2 @115 \u00b7 q0061",
+      "color": "#d4e95e",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261217-ho3d-train-q0014-v1/SB12/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261217-astra-fm38-train115-v1/SB12/astra-fm38-val-v2/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261217-astra-fm38-train115-v1/SB12/astra-fm38-val-v2/reconstruction.json"
+        }
+      },
+      "metrics": {
+        "addAligned": {
+          "mean": 0.9456300697675566
+        },
+        "objectAmodalIou": {
+          "mean": 0.8773442710318217,
+          "scoredMean": 0.8773442710318217
+        },
+        "handAmodalIou": {
+          "mean": 0.8719360139311814,
+          "scoredMean": 0.8719360139311814
+        },
+        "cdH": {
+          "mean": 1.671246882182796,
+          "scoredMean": 1.671246882182796
+        },
+        "objRel": {
+          "mean": 2.1074329133821177
+        },
+        "wristTranslation": {
+          "mean": 9.820401833697064,
+          "scoredMean": 9.820401833697064
+        },
+        "wristRotation": {
+          "mean": 2.5114905264319445,
+          "scoredMean": 2.5114905264319445
+        }
+      },
+      "nativeMetrics": {
+        "label": "Astra 38 V2 @115 \u00b7 q0061 training score and diagnostics",
+        "frameCount": 205,
+        "note": "Frozen q0061 training results. The score includes all ten components.",
+        "columns": [
+          {
+            "label": "Score",
+            "unit": "/ 135",
+            "value": 111.76558035320818
+          },
+          {
+            "label": "WA-MPJPE",
+            "unit": "mm",
+            "value": 2.9495387938760578
+          },
+          {
+            "label": "Object CD",
+            "unit": "cm\u00b2",
+            "value": 0.16335136400313416
+          },
+          {
+            "label": "F5",
+            "unit": "%",
+            "value": 95.05371843086347
+          },
+          {
+            "label": "F10",
+            "unit": "%",
+            "value": 99.3156361636589
+          },
+          {
+            "label": "Relative scale",
+            "unit": "abs log ratio",
+            "value": 0.008850268545596562
+          }
+        ]
+      }
     },
     {
       "id": "astra38",
@@ -112,5 +276,5 @@
       }
     }
   ],
-  "metricNote": "GT is visible on 205 of 205 frames. Training CD-H uses 205 frames and is measured in cm. Select Astra 38 to see its training metrics."
+  "metricNote": "Hand ground truth is available on 205 of 205 frames. Select a method to see its score out of 135 and training diagnostics."
 }

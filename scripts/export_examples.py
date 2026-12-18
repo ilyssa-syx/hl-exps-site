@@ -108,8 +108,12 @@ COLLECTIONS = (
                 "oakink_report": True,
             },
             {
+                "config_dir": ROOT / "configs/DEXYCB_TRAIN/examples",
+                "expected_baselines": (["gt", "astra-fm38-val-v1", "astra-fm38-val-v2"],),
+            },
+            {
                 "config_dir": ROOT / "configs/HO3D_TRAIN/examples",
-                "expected_baselines": (["gt", "astra38"],),
+                "expected_baselines": (["gt", "astra-fm38-val-v1", "astra-fm38-val-v2", "astra38"],),
             },
         ),
         "output": PUBLIC_DATA / "manifest.json",
@@ -119,7 +123,7 @@ COLLECTIONS = (
         "catalog": {
             "eyebrow": "DexYCB + OakInk + HO3D v3 · finalized HOI experiments",
             "title": "Experiment samples",
-            "description": "Compare Astra reconstructions on 58 report sequences or browse earlier experiments and training examples.",
+            "description": "Compare Astra V1 and V2 on 58 test and 38 training sequences, or browse earlier experiments.",
             "sampleRoot": "samples",
             "sections": [
                 {"dataset": "DexYCB", "split": "5 examples train overfit", "title": "5 examples train overfit"},
@@ -131,7 +135,8 @@ COLLECTIONS = (
                 {"dataset": "DexYCB report", "split": "report test", "title": "DexYCB report test · reconstruction and refinement", "anchor": "dexycb-report"},
                 {"dataset": "HO3D report stride-5", "split": "report test stride-5", "title": "HO3D report test · stride 5 · reconstruction and refinement", "anchor": "ho3d-report"},
                 {"dataset": "OakInk report", "split": "report test", "title": "OakInk report test · SP0 reconstruction", "anchor": "oakink-report"},
-                {"dataset": "HO3D Train", "split": "train stride-5", "title": "HO3D Train · Astra 38 q0014", "anchor": "ho3d-train"},
+                {"dataset": "DexYCB Train", "split": "train", "title": "DexYCB Train · Astra 38 V1 & V2 @115", "anchor": "dexycb-train"},
+                {"dataset": "HO3D Train", "split": "train stride-5", "title": "HO3D Train · Astra 38 V1 & V2 @115 and q0014", "anchor": "ho3d-train"},
             ],
             "relatedCatalogs": [],
         },

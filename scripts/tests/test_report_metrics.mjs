@@ -263,3 +263,29 @@ test("Val @115 reports retain V1 timeout and all 115 valid reconstructions", () 
   }
   assert.equal(available, 115);
 });
+
+test("FM38 @115 training pages reproduce both checkpoints on the same 4,915 frames", () => {
+  const { examples } = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
+  const { runs } = JSON.parse(fs.readFileSync(new URL("configs/astra-fm-val115.json", root)));
+  const pages = examples.filter((p) => ["DexYCB Train", "HO3D Train"].includes(p.dataset));
+  assert.equal(pages.length, 38);
+  assert.equal(pages.filter((p) => p.dataset === "DexYCB Train").length, 20);
+  assert.equal(pages.reduce((sum, p) => sum + p.frameCount, 0), 4915);
+  for (const [i, run] of runs.entries()) {
+    const scores = pages.map((page) => {
+      const [gt, v1, v2, previous] = page.baselines;
+      assert.equal(gt.id, "gt");
+      assert.equal(previous?.id, page.dataset === "HO3D Train" ? "astra38" : undefined);
+      const layer = [v1, v2][i];
+      assert.equal(layer.id, run.id);
+      assert.equal(layer.label, run.label);
+      assert.deepEqual(layer.views.overlay2d.rgb, gt.views.overlay2d.rgb);
+      assert.equal(layer.views.overlay2d.reconstruction, layer.views.scene3d.reconstruction);
+      assert.ok(layer.views.scene3d.reconstruction.endsWith("/" + run.id + "/reconstruction.json"));
+      assert.equal(layer.nativeMetrics.frameCount, page.frameCount);
+      assert.ok(layer.nativeMetrics.columns.every((c) => Number.isFinite(c.value)));
+      return layer.nativeMetrics.columns.find((c) => c.label === "Score").value;
+    });
+    assert.ok(Math.abs(scores.reduce((a, b) => a + b) / pages.length - run.score) < 1e-6);
+  }
+});

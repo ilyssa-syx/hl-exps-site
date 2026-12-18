@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 2,
+  "id": "dexycb-train--20200903-subject-04__20200903_104428__932122060861",
+  "label": "20200903-subject-04 / 20200903_104428 / 932122060861",
+  "dataset": "DexYCB Train",
+  "split": "train",
+  "fps": 30,
+  "frameCount": 72,
+  "objectName": "005_tomato_soup_can",
+  "baselines": [
+    {
+      "id": "gt",
+      "label": "Ground truth",
+      "color": "#2ce4da",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261217-astra-fm38-train115-v1/20200903-subject-04__20200903_104428__932122060861/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261217-astra-fm38-train115-v1/20200903-subject-04__20200903_104428__932122060861/gt/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261217-astra-fm38-train115-v1/20200903-subject-04__20200903_104428__932122060861/gt/reconstruction.json"
+        }
+      },
+      "metricStatus": "not-evaluated",
+      "metricNote": "Reference geometry"
+    },
+    {
+      "id": "astra-fm38-val-v1",
+      "label": "Astra 38 V1 @115 \u00b7 q0053",
+      "color": "#60a5fa",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261217-astra-fm38-train115-v1/20200903-subject-04__20200903_104428__932122060861/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261217-astra-fm38-train115-v1/20200903-subject-04__20200903_104428__932122060861/astra-fm38-val-v1/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261217-astra-fm38-train115-v1/20200903-subject-04__20200903_104428__932122060861/astra-fm38-val-v1/reconstruction.json"
+        }
+      },
+      "metrics": {
+        "addAligned": {
+          "mean": 0.6134549644258287
+        },
+        "objectAmodalIou": {
+          "mean": 0.8758769010504087,
+          "scoredMean": 0.8758769010504087
+        },
+        "handAmodalIou": {
+          "mean": 0.7996609797243213,
+          "scoredMean": 0.7996609797243213
+        },
+        "cdH": {
+          "mean": 1.203680024772394,
+          "scoredMean": 1.203680024772394
+        },
+        "objRel": {
+          "mean": 0.9484789302625077
+        },
+        "wristTranslation": {
+          "mean": 15.932034273616603,
+          "scoredMean": 15.932034273616603
+        },
+        "wristRotation": {
+          "mean": 5.5605491419307524,
+          "scoredMean": 5.5605491419307524
+        }
+      },
+      "nativeMetrics": {
+        "label": "Astra 38 V1 @115 \u00b7 q0053 training score and diagnostics",
+        "frameCount": 72,
+        "note": "Frozen q0053 training results. The score includes all ten components.",
+        "columns": [
+          {
+            "label": "Score",
+            "unit": "/ 135",
+            "value": 113.40082039009846
+          },
+          {
+            "label": "WA-MPJPE",
+            "unit": "mm",
+            "value": 5.213763237139101
+          },
+          {
+            "label": "Object CD",
+            "unit": "cm\u00b2",
+            "value": 0.036044617993363406
+          },
+          {
+            "label": "F5",
+            "unit": "%",
+            "value": 99.85103474260802
+          },
+          {
+            "label": "F10",
+            "unit": "%",
+            "value": 99.99999500000027
+          },
+          {
+            "label": "Relative scale",
+            "unit": "abs log ratio",
+            "value": 0.024320253606060962
+          }
+        ]
+      }
+    },
+    {
+      "id": "astra-fm38-val-v2",
+      "label": "Astra 38 V2 @115 \u00b7 q0061",
+      "color": "#d4e95e",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261217-astra-fm38-train115-v1/20200903-subject-04__20200903_104428__932122060861/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261217-astra-fm38-train115-v1/20200903-subject-04__20200903_104428__932122060861/astra-fm38-val-v2/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261217-astra-fm38-train115-v1/20200903-subject-04__20200903_104428__932122060861/astra-fm38-val-v2/reconstruction.json"
+        }
+      },
+      "metrics": {
+        "addAligned": {
+          "mean": 0.6755972827474276
+        },
+        "objectAmodalIou": {
+          "mean": 0.8789814942412906,
+          "scoredMean": 0.8789814942412906
+        },
+        "handAmodalIou": {
+          "mean": 0.7869182307212079,
+          "scoredMean": 0.7869182307212079
+        },
+        "cdH": {
+          "mean": 0.984691005261218,
+          "scoredMean": 0.984691005261218
+        },
+        "objRel": {
+          "mean": 0.9236290003369811
+        },
+        "wristTranslation": {
+          "mean": 12.146737880394108,
+          "scoredMean": 12.146737880394108
+        },
+        "wristRotation": {
+          "mean": 4.962771840759965,
+          "scoredMean": 4.962771840759965
+        }
+      },
+      "nativeMetrics": {
+        "label": "Astra 38 V2 @115 \u00b7 q0061 training score and diagnostics",
+        "frameCount": 72,
+        "note": "Frozen q0061 training results. The score includes all ten components.",
+        "columns": [
+          {
+            "label": "Score",
+            "unit": "/ 135",
+            "value": 115.52568175038648
+          },
+          {
+            "label": "WA-MPJPE",
+            "unit": "mm",
+            "value": 4.99924036223008
+          },
+          {
+            "label": "Object CD",
+            "unit": "cm\u00b2",
+            "value": 0.04207435579949365
+          },
+          {
+            "label": "F5",
+            "unit": "%",
+            "value": 99.99999500000027
+          },
+          {
+            "label": "F10",
+            "unit": "%",
+            "value": 99.99999500000027
+          },
+          {
+            "label": "Relative scale",
+            "unit": "abs log ratio",
+            "value": 0.01574569358412583
+          }
+        ]
+      }
+    }
+  ],
+  "description": "Compare training reconstructions with ground truth. V1 and V2 use RGB and the first frame\u2019s amodal object mask.",
+  "metricLabel": "Training \u00b7 per-sequence scores",
+  "metricNote": "Hand ground truth is available on 61 of 72 frames. Select a method to see its score out of 135 and training diagnostics."
+}

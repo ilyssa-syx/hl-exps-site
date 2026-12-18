@@ -44,6 +44,28 @@ python scripts/publish_r2.py --dry-run \
 Upload and verify only the new release prefix before deploying the frontend.
 The browser buffers stay outside Git.
 
+## Astra @115 training comparisons
+
+The DexYCB Train and HO3D Train sections cover all 38 training sequences.
+Select V1 q0053 and V2 q0061 to compare overlays, meshes, and scores from
+the training evaluator. Both share the same RGB timeline and ground truth.
+The HO3D pages also retain the earlier Astra 38 q0014 layer.
+
+To refresh these pages, restore the two queries' original predictions under
+`runs/<run>/queries/<query>/results/train/<sequence>/`. The exporter uses
+the pinned checkpoints in `configs/astra-fm-val115.json`, the amodal FM38
+training dataset and the archived evaluation MANO models. It requires
+FFmpeg and ffprobe in addition to the reconstruction export dependencies.
+Keep the original HO3D training reference and q0014 assets available.
+
+```bash
+python scripts/export_train115.py /path/to/archive --release 20261217-astra-fm38-train115-v1
+npm run build
+```
+
+Choose a fresh release name for changed assets and publish only its prefix
+as described above.
+
 ## Earlier galleries
 
 The original test
