@@ -217,7 +217,7 @@ def add_report_layers(payload, spec, score_key):
                               "scene3d": {"reconstruction": url}}
             payload["baselines"].append(layer)
         else:
-            layer["reason"] = "Inference failed for this sequence."
+            layer["reason"] = data.get("reason", "Inference failed for this sequence.")
             payload.setdefault("unavailableBaselines", []).append(layer)
         row = {"baselineId": run["id"], "label": run["label"], "color": run["color"],
                "source": {"evaluation": source["evaluation"], score_key: run["score"]},
@@ -251,10 +251,11 @@ def label_terra_open(payload):
         layer["label"] = row["label"] = f"Terra 5 Open R{repeat} · Best · q{query}"
 
 
-def add_reconstructions(payload, spec, oakink):
+def add_reconstructions(payload, spec, val115, oakink):
     note = ("Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. "
             "The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five.")
     if oakink:
+        payload["description"] = "Compare Astra reconstructions on OakInk SP0 using RGB and an amodal first-frame object mask."
         payload["reportMetrics"] = {"columns": COLUMNS, "customColumns": CUSTOM_V3_COLUMNS,
                                     "rows": [], "note": note}
     else:
@@ -271,17 +272,23 @@ def add_reconstructions(payload, spec, oakink):
         payload["reportMetrics"].update(customColumnsV3=CUSTOM_V3_COLUMNS, note=note)
         payload["metricNote"] = note
     report = payload["reportMetrics"]
-    add_report_layers(payload, spec, "trainingScore")
-    # Keep previous methods in their original order after the two reconstruction runs.
-    n = len(spec["runs"])
-    for items in (payload["baselines"], report["rows"]):
-        items[:] = items[-n:] + items[:-n]
+    report["note"] += " V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
+    for release in (spec, val115):
+        start = len(payload["baselines"])
+        add_report_layers(payload, release, "trainingScore")
+        # An unavailable prediction still has a metrics row, but no geometry.
+        layers = payload["baselines"]
+        layers[:] = layers[start:] + layers[:start]
+        rows = report["rows"]
+        n = len(release["runs"])
+        rows[:] = rows[-n:] + rows[:-n]
 
 
 def export_collection(collection: dict) -> int:
     examples, seen = [], set()
     astra = json.loads((ROOT / "configs/astra-first90.json").read_text())
     terra = json.loads((ROOT / "configs/terra-report.json").read_text())
+    val115 = json.loads((ROOT / "configs/astra-fm-val115.json").read_text())
     fm = json.loads((ROOT / "configs/astra-fm.json").read_text())
     for group in collection["config_groups"]:
         paths = sorted(group["config_dir"].glob("*.json"))
@@ -348,9 +355,9 @@ def export_collection(collection: dict) -> int:
                 label_terra_open(payload)
                 add_report_layers(payload, terra, "trainingScore")
                 add_report_layers(payload, astra, "first90Score")
-                add_reconstructions(payload, fm, oakink=False)
+                add_reconstructions(payload, fm, val115, oakink=False)
             elif group.get("oakink_report"):
-                add_reconstructions(payload, fm, oakink=True)
+                add_reconstructions(payload, fm, val115, oakink=True)
             seen.add(payload["id"])
             examples.append(payload)
             page = collection["samples_dir"] / payload["id"] / "index.html"

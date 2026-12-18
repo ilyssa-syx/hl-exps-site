@@ -5,19 +5,22 @@ Static, sequence-level viewer for HOI reconstruction outputs.
 ## Astra reconstruction reports
 
 The catalog links to 20 DexYCB, 18 HO3D stride-5 and 20 OakInk SP0 report
-pages. Each page lists **Astra 20 Recon Open · q0048** and **Astra 38 Recon
-Open · q0014** first. Select either or both to compare their 2D overlays and
-3D meshes on the same RGB timeline. The separate 11-sequence OakInk
+pages. The first two metric rows compare **Astra 38 V1 @115 · q0053** with
+**Astra 38 V2 @115 · q0061**. Both use amodal first-frame masks. V1 timed out
+on DexYCB `20200709-subject-01__20200709_142853__836212060125`, so its
+layer is disabled and its metrics are blank there. The other 57 sequences
+have both overlays and 3D meshes. Astra 20 q0048 and Astra 38 q0014 remain
+available below them. The separate 11-sequence OakInk
 GT-texture comparison retains its original methods and URLs.
 
-The two reconstruction rows show Custom v3 means on eligible frames, including
+The four reconstruction rows show Custom v3 means on eligible frames, including
 HO3D wrist rotation. Earlier rows retain their scored CD-H and hand IoU
 statistics. The custom frame count covers CD-H. The five paper metrics use
 the official 4D-HOF evaluator and its own eligible frame count. OakInk uses
 original video frame IDs for official sampling and ordinal IDs for prediction.
 The viewer keeps the full input timeline for both layers.
 
-`configs/astra-fm.json` records checkpoint hashes, evaluation directories, source
+`configs/astra-fm.json` and `configs/astra-fm-val115.json` record checkpoint hashes, evaluation directories, source
 checksums and per-sequence metrics. `configs/OAKINK_REPORT_TEST/examples/`
 contains the OakInk page definitions. The standard site build reads these
 files without the training archive or its dependencies.
@@ -28,8 +31,8 @@ The archive must contain `runs/`, `eval_runs/` and `data/`. Each evaluation
 supplies its frozen MANO model. Existing RGB videos are reused.
 
 ```bash
-release=20261217-astra-fm115-v1
-python scripts/export_fm.py /path/to/archive --release "$release"
+release=20261217-astra-fm38-val115-v1
+python scripts/export_fm.py /path/to/archive --val115 --release "$release"
 npm run build
 node --test scripts/tests/*.mjs
 python -m unittest discover -s scripts/tests

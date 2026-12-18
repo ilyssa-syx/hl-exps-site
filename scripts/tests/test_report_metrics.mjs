@@ -182,8 +182,8 @@ test("FM20 and FM38 preserve native Custom v3 values and official frame counts a
       assert.match(source.evaluation, index === 0 ? /fm20-.*-q0048-/ : /fm38-.*-q0014-/);
       for (const page of matching) {
         const seq = page.id.slice(prefix.length);
-        const layer = page.baselines[index];
-        const row = page.reportMetrics.rows[index];
+        const layer = page.baselines.find((item) => item.id === run.id);
+        const row = page.reportMetrics.rows[index + 2];
         assert.equal(layer.id, run.id);
         assert.equal(row.baselineId, run.id);
         assert.equal(row.source.codeSha256, run.codeSha256);
@@ -224,5 +224,42 @@ test("the 20 OakInk reports stay separate from the 11 GT-texture examples", () =
     assert.equal(report.frameCount, page.frameCount);
     assert.deepEqual(report.baselines[0].views.overlay2d.rgb, page.baselines[0].views.overlay2d.rgb);
   }
-  assert.ok(reports.every((e) => e.baselines.length === 2 && e.reportMetrics.rows.length === 2));
+  assert.ok(reports.every((e) => e.baselines.length === 4 && e.reportMetrics.rows.length === 4));
+});
+
+test("Val @115 reports retain V1 timeout and all 115 valid reconstructions", () => {
+  const spec = JSON.parse(fs.readFileSync(new URL("configs/astra-fm-val115.json", root)));
+  const { examples } = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
+  const pages = examples.filter((e) => e.reportMetrics);
+  assert.deepEqual(spec.runs.map((r) => r.id), ["astra-fm38-val-v1", "astra-fm38-val-v2"]);
+  let available = 0;
+  for (const page of pages) {
+    const [prefix, seq] = page.id.split("--");
+    const dataset = prefix.split("-")[0];
+    for (const [index, run] of spec.runs.entries()) {
+      const row = page.reportMetrics.rows[index];
+      const source = run[dataset];
+      const record = source.sequences[seq];
+      assert.equal(row.baselineId, run.id);
+      assert.equal(row.source.codeSha256, run.codeSha256);
+      assert.match(source.evaluation, index ? /-v2-.*-q0061-/ : /-val-115-.*-q0053-/);
+      if (!record.available) {
+        assert.equal(index, 0);
+        assert.equal(seq, "20200709-subject-01__20200709_142853__836212060125");
+        assert.ok(!page.baselines.some((b) => b.id === run.id));
+        assert.match(row.missingReason, /timed out/);
+        assert.ok([...Object.values(row.values), ...Object.values(row.customValues)].every(v => v === null));
+        continue;
+      }
+      const layer = page.baselines.find((b) => b.id === run.id);
+      assert.equal(layer.views.overlay2d.reconstruction, layer.views.scene3d.reconstruction);
+      assert.equal(layer.views.scene3d.reconstruction,
+        `experiments/${spec.release}/${source.evaluation}/${seq}/reconstruction.json`);
+      assert.deepEqual(row.values, record.values);
+      assert.deepEqual(row.customValues, record.customValues);
+      assert.equal(page.frameCount, record.frameCount);
+      available++;
+    }
+  }
+  assert.equal(available, 115);
 });
