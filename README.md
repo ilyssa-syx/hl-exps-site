@@ -31,6 +31,12 @@ seventh row. All 58 test sequences have geometry and both sets of scores
 from `astra-recon38-amodal-mesh-90-7h-r1` q0031. Use `--mesh` with a fresh
 release name to regenerate `configs/astra-recon38-mesh.json`.
 
+The eighth row, **astra 38 recon open mesh prompt + object CD 108/140**,
+uses `astra-recon38-amodal-mesh-cd-108-7h-r1` q0024 (108.0355 training points).
+Object CD contributes up to 20 of the 140 points. All 58 sequences have
+geometry and both sets of scores. Use `--mesh-cd` with a fresh release
+name to regenerate `configs/astra-recon38-mesh-cd.json`.
+
 The reconstruction rows show Custom v3 means on eligible frames, including
 HO3D wrist rotation. Earlier rows retain their scored CD-H and hand IoU
 statistics. The custom frame count covers CD-H. The five paper metrics use
