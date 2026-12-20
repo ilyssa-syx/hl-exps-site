@@ -59,7 +59,7 @@ def main():
             for repeat in range(1, 4):
                 source = sources[f"{size[0]}{mode[0]}{repeat}"]
                 prefix = f"astra-{size}-refinement-{mode}-r{repeat}"
-                detail = "Refinement" if count == 20 and mode == "open" else f"q{source['query']:04d}"
+                detail = "Refinement" if count == 20 else f"q{source['query']:04d}"
                 run = {"id": f"astra90-{count}-{mode}-r{repeat}",
                        "label": f"Astra {count} {mode.title()} R{repeat} · {detail}",
                        "color": COLORS[len(runs)], "score": source["score"],
