@@ -13,7 +13,14 @@ have both overlays and 3D meshes. Astra 20 q0048 and Astra 38 q0014 remain
 available below them. The separate 11-sequence OakInk
 GT-texture comparison retains its original URLs.
 
-The four reconstruction rows show Custom v3 means on eligible frames, including
+The fifth row, **Astra 20 Open Reconstruction**, uses the old prompt and
+checkpoint q0031 from `astra-recon20-old-90-7h-r1` (90.4003 training points).
+All 58 sequences have geometry and Custom scores. HO3D SMu1 failed official
+evaluation with non-finite values, so its paper metrics are blank. To regenerate
+`configs/astra-recon20-open90.json`, use `--open90` in place of `--val115`
+in the export command below with a fresh release name.
+
+The five reconstruction rows show Custom v3 means on eligible frames, including
 HO3D wrist rotation. Earlier rows retain their scored CD-H and hand IoU
 statistics. The custom frame count covers CD-H. The five paper metrics use
 the official 4D-HOF evaluator and its own eligible frame count. OakInk uses

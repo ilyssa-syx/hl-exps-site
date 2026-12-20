@@ -234,7 +234,7 @@ def add_report_layers(payload, spec, score_key):
                 row[key] = data[key]
         if "values" not in row:
             row["values"] = {c["key"]: None for c in report["columns"]}
-            row["missingReason"] = "Evaluation failed." if data["available"] else layer["reason"]
+            row["missingReason"] = data.get("paperFailure", "Evaluation failed.") if data["available"] else layer["reason"]
         if "customValues" not in row:
             row["customValues"] = {c["key"]: None for c in report["customColumns"]}
         for key, value in row["customValues"].items():
@@ -268,7 +268,7 @@ def filter_gallery(payload):
         payload["description"] = f"Compare {' and '.join(labels)} on this {payload['dataset']} test sequence."
 
 
-def add_reconstructions(payload, spec, val115, oakink):
+def add_reconstructions(payload, releases, oakink):
     note = ("Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. "
             "The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five.")
     if oakink:
@@ -288,7 +288,8 @@ def add_reconstructions(payload, spec, val115, oakink):
         payload["metricNote"] = note
     report = payload["reportMetrics"]
     report["note"] += " V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
-    for release in (spec, val115):
+    # Prepend each group in reverse so the displayed order matches the config order.
+    for release in reversed(releases):
         start = len(payload["baselines"])
         add_report_layers(payload, release, "trainingScore")
         # An unavailable prediction still has a metrics row, but no geometry.
@@ -305,6 +306,8 @@ def export_collection(collection: dict) -> int:
     astra["runs"] = [run for run in astra["runs"] if not run["id"].startswith("astra90-5-")]
     val115 = json.loads((ROOT / "configs/astra-fm-val115.json").read_text())
     fm = json.loads((ROOT / "configs/astra-fm.json").read_text())
+    open90 = json.loads((ROOT / "configs/astra-recon20-open90.json").read_text())
+    releases = (val115, fm, open90)
     for group in collection["config_groups"]:
         paths = sorted(group["config_dir"].glob("*.json"))
         if not paths:
@@ -371,9 +374,9 @@ def export_collection(collection: dict) -> int:
             filter_gallery(payload)
             if "reportMetrics" in payload:
                 add_report_layers(payload, astra, "first90Score")
-                add_reconstructions(payload, fm, val115, oakink=False)
+                add_reconstructions(payload, releases, oakink=False)
             elif group.get("oakink_report"):
-                add_reconstructions(payload, fm, val115, oakink=True)
+                add_reconstructions(payload, releases, oakink=True)
             seen.add(payload["id"])
             examples.append(payload)
             page = collection["samples_dir"] / payload["id"] / "index.html"

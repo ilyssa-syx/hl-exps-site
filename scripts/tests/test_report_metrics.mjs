@@ -196,7 +196,7 @@ test("the 20 OakInk reports stay separate from the 11 GT-texture examples", () =
     assert.equal(report.frameCount, page.frameCount);
     assert.deepEqual(report.baselines[0].views.overlay2d.rgb, page.baselines[0].views.overlay2d.rgb);
   }
-  assert.ok(reports.every((e) => e.baselines.length === 4 && e.reportMetrics.rows.length === 4));
+  assert.ok(reports.every((e) => e.baselines.length === 5 && e.reportMetrics.rows.length === 5));
 });
 
 test("Val @115 reports retain V1 timeout and all 115 valid reconstructions", () => {
@@ -259,5 +259,29 @@ test("FM38 @115 training pages reproduce both checkpoints on the same 4,915 fram
       return layer.nativeMetrics.columns.find((c) => c.label === "Score").value;
     });
     assert.ok(Math.abs(scores.reduce((a, b) => a + b) / pages.length - run.score) < 1e-6);
+  }
+});
+
+test("Astra 20 Open Reconstruction keeps q0031 geometry and Custom scores even on SMu1", () => {
+  const { examples } = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
+  const pages = examples.filter((e) => e.reportMetrics);
+  assert.equal(pages.length, 58);
+  for (const page of pages) {
+    const row = page.reportMetrics.rows[4];
+    assert.equal(row.baselineId, "astra-recon20-open90");
+    assert.equal(row.label, "Astra 20 Open Reconstruction");
+    assert.match(row.source.evaluation, /^astra-recon20-old-90-7h-r1-q0031-/);
+    const layer = page.baselines.find((b) => b.id === row.baselineId);
+    assert.equal(layer.label, row.label);
+    assert.equal(layer.views.overlay2d.reconstruction, layer.views.scene3d.reconstruction);
+    assert.ok(layer.views.scene3d.reconstruction.endsWith(
+      "/" + row.source.evaluation + "/" + page.id.split("--")[1] + "/reconstruction.json"));
+    assert.ok(row.customEvaluatedFrames > 0 && Object.values(row.customValues).every(Number.isFinite));
+    if (page.id === "ho3d-report-stride5--SMu1") {
+      assert.match(row.missingReason, /non-finite/);
+      assert.ok(Object.values(row.values).every((v) => v === null));
+    } else {
+      assert.ok(row.evaluatedFrames > 0 && Object.values(row.values).every(Number.isFinite));
+    }
   }
 });

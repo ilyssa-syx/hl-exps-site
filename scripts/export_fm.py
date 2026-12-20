@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the two Astra reconstruction checkpoints from a local training and test archive."""
+"""Export Astra reconstruction checkpoints from a local training and test archive."""
 from __future__ import annotations
 
 import argparse
@@ -23,6 +23,7 @@ DATASETS = {
     "ho3d": ("ho3d_report_stride5_first_frame_gt_modal", 18, 3590),
     "oakink": ("oakink1_sp0_sample20_first_frame_gt_amodal_v1", 20, 1510),
 }
+OPEN90 = ((20, "astra-recon20-old-90-7h-r1", 31, "#fda4af"),)
 VAL115 = (
     ("38-val-v1", "astra-fm38-val-115-14h-r1", 53, "#60a5fa"),
     ("38-val-v2", "astra-fm38-val-v2-115-14h-r1", 61, "#d4e95e"),
@@ -41,7 +42,7 @@ def oakink_example(sequence, count, object_id):
         "schemaVersion": 2, "id": f"oakink-report--{sequence}",
         "label": sequence.replace("__", " / "), "objectName": object_id,
         "dataset": "OakInk report", "split": "report test", "fps": 30, "frameCount": count,
-        "description": "Compare the two Astra reconstructions on OakInk SP0. "
+        "description": "Compare Astra reconstructions on OakInk SP0. "
                        "Both use RGB and the first frame’s amodal object mask.",
         "rgb": {"type": "video", "url": f"experiments/20261116-oakink-sample20/{sequence}/input-rgb.mp4"},
         "baselines": [], "metricLabel": "Report evaluation",
@@ -87,6 +88,8 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
     paper = read(root / "metrics/official/summary.json")
     sequences = set(pred["sequence_ids"])
     missing = {TIMEOUT} if root.name == "astra-fm38-val-115-14h-r1-q0053-dexycb-test" else set()
+    # SMu1 has complete geometry and Custom scores, but 4D-HOF failed numerically.
+    paper_only = {"SMu1"} if root.name == "astra-recon20-old-90-7h-r1-q0031-ho3d-test" else set()
     successes = count - len(missing)
     if (len(sequences) != count or len(pred["sequence_ids"]) != count
             or sequences != set(custom["sequence_ids"]) or sequences != set(paper["sequence_ids"])
@@ -101,15 +104,16 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
             or not (custom["dataset"] == paper["dataset"] == dataset)
             or custom["protocol"] != "custom-test/v3" or paper["schema"] != "hoi-4dhof/v2"
             or custom["frame_count"] != frames or paper["protocol"]["stride"] != 5
-            or not (custom["successful_sequences"] == paper["successful_sequences"] == successes)
+            or custom["successful_sequences"] != successes
+            or paper["successful_sequences"] != successes - len(paper_only)
             or any(custom["coverage"][part] != successes / count for part in ("hand", "object", "hoi"))
-            or any({r["sequence_id"] for r in read(root / f)} != missing
-                   for f in ("metrics/failures.json", "metrics/official/failures.json"))):
+            or {r["sequence_id"] for r in read(root / "metrics/failures.json")} != missing
+            or {r["sequence_id"] for r in read(root / "metrics/official/failures.json")} != missing | paper_only):
         raise ValueError(f"Checkpoint, source or coverage mismatch for {root.name}")
     mano = root / "evaluation_codebase/assets/mano"
     if digest(mano / "MANO_RIGHT.pkl") != custom["evaluator"]["mano_model_files"]["MANO_RIGHT.pkl"]:
         raise ValueError(f"MANO model mismatch for {root.name}")
-    official = {row["sequence_id"]: row["evaluated_source_frame_ids"] for row in paper["sequences"] if row["success"]}
+    official = {row["sequence_id"]: row["evaluated_source_frame_ids"] for row in paper["sequences"] if row["success"] or row["sequence_id"] in paper_only}
     if set(official) != sequences - missing or len(paper["sequences"]) != count:
         raise ValueError(f"Missing or duplicate official rows for {root.name}")
     for seq in sorted(sequences - missing):
@@ -123,12 +127,16 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
                 raise ValueError(f"OakInk inputs differ for {seq}")
     result = import_run(root, assets, candidate, custom_columns=CUSTOM_V3_COLUMNS)
     rows = result["sequences"]
+    for seq in paper_only:
+        if "values" in rows[seq]:
+            raise ValueError(f"Unexpected official scores for {seq}")
+        rows[seq]["paperFailure"] = "4D-HOF encountered non-finite values."
     for seq in missing:
         if rows[seq]["available"] or "values" in rows[seq] or "customValues" in rows[seq]:
             raise ValueError(f"Unexpected data for timed-out sequence {seq}")
         rows[seq]["reason"] = "Inference timed out after 2 hours."
     if sum(row["frameCount"] for row in rows.values()) != frames or any(
-        not row["available"] or not row["customEvaluatedFrames"] or not row["evaluatedFrames"]
+        not row["available"] or not row["customEvaluatedFrames"] or (seq not in paper_only and not row["evaluatedFrames"])
         or None in row["customValues"].values() for seq, row in rows.items() if seq not in missing
     ):
         raise ValueError(f"Incomplete report for {root.name}")
@@ -142,10 +150,11 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
     return result
 
 
-def export(archive, assets, val115=False):
+def export(archive, assets, val115=False, open90=False):
     datasets = VAL_DATASETS if val115 else DATASETS
     runs, oakink = [], {}
-    for size, slug, query, color in (VAL115 if val115 else CANDIDATES):
+    candidates = OPEN90 if open90 else VAL115 if val115 else CANDIDATES
+    for size, slug, query, color in candidates:
         training = archive / "runs" / f"run-{slug}"
         state = read(training / "state.json")
         candidate = read(training / f"queries/{query:04d}/response.json")
@@ -154,6 +163,8 @@ def export(archive, assets, val115=False):
             raise ValueError(f"Unexpected best query for {slug}")
         run = {"id": f"astra-fm{size}", "label": f"Astra {size} Recon Open · q{query:04d}",
                "color": color, "score": candidate["score"], "codeSha256": candidate["code_sha256"]}
+        if open90:
+            run.update(id="astra-recon20-open90", label="Astra 20 Open Reconstruction")
         if val115:
             version = size.split("-")[-1].upper()
             run["label"] = f"Astra 38 {version} @115 · q{query:04d}"
@@ -169,7 +180,9 @@ def export(archive, assets, val115=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="Root containing runs/, eval_runs/ and data/")
-    parser.add_argument("--val115", action="store_true", help="Export FM38 Val V1 and V2 @115")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--open90", action="store_true", help="Export Astra 20 Open Reconstruction q0031")
+    group.add_argument("--val115", action="store_true", help="Export FM38 Val V1 and V2 @115")
     parser.add_argument("--release", required=True, help="New immutable R2 release directory name")
     parser.add_argument("--asset-root", type=Path, default=ROOT / "r2_assets")
     args = parser.parse_args()
@@ -179,13 +192,15 @@ def main():
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         assets = Path(tmp) / args.release
-        runs, oakink = export(args.archive, assets, args.val115)
+        runs, oakink = export(args.archive, assets, args.val115, args.open90)
         spec = json.dumps({"release": args.release, "runs": runs}, indent=2, allow_nan=False)
         assets.rename(dest)
     OAKINK.mkdir(parents=True, exist_ok=True)
-    for example in ([] if args.val115 else oakink.values()):
+    for example in ([] if args.val115 or args.open90 else oakink.values()):
         (OAKINK / (example["id"] + ".json")).write_text(json.dumps(example, indent=2) + "\n")
     target = "astra-fm-val115.json" if args.val115 else "astra-fm.json"
+    if args.open90:
+        target = "astra-recon20-open90.json"
     (ROOT / "configs" / target).write_text(spec + "\n")
     print(f"Exported {len(runs)} candidates across {sum(v[1] for v in DATASETS.values())} pages to {dest}")
 
