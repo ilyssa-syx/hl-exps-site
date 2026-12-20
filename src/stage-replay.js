@@ -36,7 +36,7 @@ export function replayPanel(replay, index) {
   const fmt = (value) => Number.isFinite(value) ? value.toFixed(2) : "—";
   const delta = (value) => Number.isFinite(value) ? `${value > 0 ? "+" : ""}${value.toFixed(2)}` : "—";
   return `<section class="replay-panel" aria-label="Stage replay results">
-    <div class="replay-heading"><div><div class="eyebrow">20 refine parallel · stage replay</div>
+    <div class="replay-heading"><div><div class="eyebrow">Stage replay</div>
       <h2>Reconstruction stages</h2></div><div class="replay-pager">
       <button type="button" data-replay-stage="${index - 1}" ${index === 0 ? "disabled" : ""}>Previous stage</button>
       <button type="button" data-replay-stage="${index + 1}" ${index === replay.stages.length - 1 ? "disabled" : ""}>Next stage</button>

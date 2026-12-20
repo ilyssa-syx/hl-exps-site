@@ -11,7 +11,7 @@ on DexYCB `20200709-subject-01__20200709_142853__836212060125`, so its
 layer is disabled and its metrics are blank there. The other 57 sequences
 have both overlays and 3D meshes. Astra 20 q0048 and Astra 38 q0014 remain
 available below them. The separate 11-sequence OakInk
-GT-texture comparison retains its original methods and URLs.
+GT-texture comparison retains its original URLs.
 
 The four reconstruction rows show Custom v3 means on eligible frames, including
 HO3D wrist rotation. Earlier rows retain their scored CD-H and hand IoU
@@ -70,16 +70,8 @@ as described above.
 
 The original test
 catalog contains all 20 DexYCB test sequences, the 11-sequence OakInk SP0
-GT-texture test set, and all 13 sequences from `HO3D_v3-TEST`. DexYCB uses this
-four-method comparison:
-
-- **AdaDex** (dataset-provided input reconstruction);
-- **Experiment A** (formerly baseline + lower batch; epoch 0 / iteration 28);
-- **Experiment B** (`run-20261113-five-case-from-zero`, query 154 refinement);
-- **Experiment C** (formerly 5 examples overfitting reconstruction; stitched query 154).
-
-OakInk retains its existing AdaDex, Experiment 1, and Experiment 2 comparison.
-All other methods are omitted from the finalized DexYCB and OakInk test pages.
+GT-texture test set, and all 13 sequences from `HO3D_v3-TEST`. DexYCB compares AdaDex and Experiment A. OakInk compares
+AdaDex and Experiment 1.
 Each sample has one
 shareable page containing:
 
@@ -100,25 +92,13 @@ camera-space transforms.
 The original OakInk pages use the 11-sequence GT-texture test set from the
 frozen final evaluator.
 
-The catalog also has a dedicated **5 examples train overfit** section for five
-fixed DexYCB training sequences. Those pages compare AdaDex with two earlier
-five-case experiments and the best candidates from six independent seven-hour
-RGB-only overfit runs:
+The report pages show Astra 20 refinement alongside reconstruction methods,
+AdaDex, CHOIR and, on HO3D, AGILE where available. The site exporter omits
+Terra, parallel refinement, five-example runs and their stage replays.
+Historical input configs and asset generation instructions remain available
+for reproducibility. The counts below describe those original inputs.
 
-- **Experiment B** (`run-20261113-five-case-from-zero`, query 150);
-- **Experiment C** (`run-20261121-five-case-rgb-unitless-textured-mesh-adapt-v1`, query 40);
-- **D1**, **D2**, and **D3** (queries 138, 162, and 168);
-- **E1**, **E2**, and **E3** (train-GT-assisted queries 199, 139, and 175).
-
-D1–D3 and E1–E3 share the same frozen dataset, sequence set, evaluator, and
-scorer. AdaDex and Experiments B/C use earlier refinement-v12 evaluations and
-are shown as context rather than as fully protocol-matched comparisons.
-
-The two earlier report-test sections contain **20 DexYCB** and **18 HO3D stride-5**
-sequences. Each compares **AdaDex**, **5 refine 1/2/3**, and
-**5 refine parallel 1/2/3**, retaining the existing CHOIR layer and the existing
-HO3D AGILE layer. Earlier D/E and RGB-only overfit layers have been removed
-from these two sections. Other galleries are unchanged.
+### Historical report inputs
 
 `configs/report-refinements.json` records the confirmed display names, exact
 frozen codebases, dataset roots, evaluator outputs and metric checksums.
@@ -174,33 +154,7 @@ the AGILE official evaluation for paper metrics. To refresh just those rows
 from pinned sources, run `python3 scripts/export_report_metrics.py --round8-only`
 before building the site.
 
-### Round-8 stage replay
-
-Five high-CD_h DexYCB report-test pages have a small **Stage replay** link to
-the right of **20 refine parallel**. The link opens execution-ordered stages
-with per-stage and per-frame historical CD_h in cm, source operations, and the
-existing 2D/3D viewer. Only selected, previous, and original-final geometry is
-loaded. The viewer preserves the video frame and 2D/3D tab when changing stages.
-Rejected candidate branches are excluded. Initial checkpoints include input
-repair, interpolation, and fallback; raw input with invalid camera shape is
-reported as unavailable. Replay endpoints are labeled separately from the
-original final outputs when their geometry does not match exactly.
-
-Regenerate a new immutable asset release with:
-
-```bash
-python scripts/export_stage_replay.py \
-  --replay-root /path/to/completed/canonical-eval-run \
-  --spec /path/to/confirmed/replay-spec.json \
-  --mano-dir /path/to/mano \
-  --release YYYYMMDD-round8-dexycb-stage-replay-vN
-npm run build
-```
-
-The exporter updates `configs/DEXYCB_REPORT_TEST/examples/` and writes geometry
-and replay metadata below `r2_assets/experiments/<release>/`. All reconstruction
-sources are build-time inputs. Upload that release before deploying the frontend;
-do not commit the generated geometry to Git.
+## Local development
 
 ```bash
 npm install

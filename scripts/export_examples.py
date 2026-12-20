@@ -126,7 +126,6 @@ COLLECTIONS = (
             "description": "Compare Astra V1 and V2 on 58 test and 38 training sequences, or browse earlier experiments.",
             "sampleRoot": "samples",
             "sections": [
-                {"dataset": "DexYCB", "split": "5 examples train overfit", "title": "5 examples train overfit"},
                 {"dataset": "DexYCB", "split": "train", "title": "dexycb-train · visible error cases"},
                 {"dataset": "DexYCB", "split": "validation", "title": "dexycb-validation · visible error cases"},
                 {"dataset": "DexYCB", "split": "test", "title": "dexycb-test"},
@@ -247,13 +246,26 @@ def add_report_layers(payload, spec, score_key):
         report["rows"].append(row)
 
 
-def label_terra_open(payload):
-    # These three Terra runs already have geometry, scores and stable layer IDs.
-    for repeat, query in enumerate(("0155", "0166", "0148"), 1):
-        layer_id = f"five-refine-{repeat}"
-        layer, = [b for b in payload["baselines"] if b["id"] == layer_id]
-        row, = [r for r in payload["reportMetrics"]["rows"] if r["baselineId"] == layer_id]
-        layer["label"] = row["label"] = f"Terra 5 Open R{repeat} · Best · q{query}"
+def filter_gallery(payload):
+    # Historical test pages used aliases for the five-example runs.
+    excluded = {"experiment-b", "experiment-c", "experiment-2",
+                "five-examples-overfit", "five-examples-overfit-reconstruction",
+                "20-refine-parallel"}
+
+    def visible(key):
+        return key not in excluded and not key.startswith("five-refine-")
+
+    for field in ("baselines", "unavailableBaselines"):
+        if field in payload:
+            payload[field] = [b for b in payload[field] if visible(b["id"])]
+    if "reportMetrics" in payload:
+        report = payload["reportMetrics"]
+        report["rows"] = [r for r in report["rows"] if visible(r["baselineId"])]
+    if "stageReplay" in payload and not visible(payload["stageReplay"]["baselineId"]):
+        del payload["stageReplay"]
+    if payload["split"] == "test" and payload["dataset"] in ("DexYCB", "OakInk"):
+        labels = [b["label"] for b in payload["baselines"]]
+        payload["description"] = f"Compare {' and '.join(labels)} on this {payload['dataset']} test sequence."
 
 
 def add_reconstructions(payload, spec, val115, oakink):
@@ -269,9 +281,7 @@ def add_reconstructions(payload, spec, val115, oakink):
             "Astra 38 also trained on 18 HO3D sequences."
         )
         note += (" Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. "
-                 "Astra refinement uses the first checkpoint scoring at least 90. Terra Best uses the "
-                 "highest training score, and Terra 170 min uses the best within 170 minutes. "
-                 "Terra 20 Enpire R2 uses the Mask Compat adapter.")
+                 "Astra refinement uses the first checkpoint scoring at least 90.")
         if payload["id"].startswith("ho3d-"):
             note += " Only the new Recon rows use the updated HO3D wrist rotation annotations."
         payload["reportMetrics"].update(customColumnsV3=CUSTOM_V3_COLUMNS, note=note)
@@ -292,7 +302,7 @@ def add_reconstructions(payload, spec, val115, oakink):
 def export_collection(collection: dict) -> int:
     examples, seen = [], set()
     astra = json.loads((ROOT / "configs/astra-first90.json").read_text())
-    terra = json.loads((ROOT / "configs/terra-report.json").read_text())
+    astra["runs"] = [run for run in astra["runs"] if not run["id"].startswith("astra90-5-")]
     val115 = json.loads((ROOT / "configs/astra-fm-val115.json").read_text())
     fm = json.loads((ROOT / "configs/astra-fm.json").read_text())
     for group in collection["config_groups"]:
@@ -301,6 +311,8 @@ def export_collection(collection: dict) -> int:
             raise ValueError(f"no example configs found below {group['config_dir']}")
         for path in paths:
             payload = json.loads(path.read_text(encoding="utf-8"))
+            if payload.get("split") == "5 examples train overfit":
+                continue
             missing = REQUIRED - payload.keys()
             if missing:
                 raise ValueError(f"{path}: missing {sorted(missing)}")
@@ -356,9 +368,8 @@ def export_collection(collection: dict) -> int:
                     raise ValueError(
                         f"{path}: {baseline.get('id')} has invalid per-sequence metrics"
                     )
+            filter_gallery(payload)
             if "reportMetrics" in payload:
-                label_terra_open(payload)
-                add_report_layers(payload, terra, "trainingScore")
                 add_report_layers(payload, astra, "first90Score")
                 add_reconstructions(payload, fm, val115, oakink=False)
             elif group.get("oakink_report"):
@@ -368,7 +379,9 @@ def export_collection(collection: dict) -> int:
             page = collection["samples_dir"] / payload["id"] / "index.html"
             page.parent.mkdir(parents=True, exist_ok=True)
             replay = payload.get("stageReplay")
-            if replay is not None:
+            if replay is None:
+                (page.parent / "stage-replay/index.html").unlink(missing_ok=True)
+            else:
                 if replay.get("baselineId") not in baseline_ids or not isinstance(replay.get("data"), str):
                     raise ValueError(f"{path}: stage replay must reference an existing baseline and data asset")
                 replay_page = page.parent / "stage-replay/index.html"
