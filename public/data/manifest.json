@@ -15998,6 +15998,23 @@
           }
         },
         {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200709-subject-01__20200709_141754__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200709-subject-01__20200709_141754__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200709-subject-01__20200709_141754__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
           "id": "adadex",
           "label": "AdaDex",
           "color": "#ec4899",
@@ -16512,6 +16529,37 @@
             "customEvaluatedFrames": 63
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 5.411610007286072,
+              "CD_cm2": 0.0767216630398971,
+              "CD_h_cm2": 5.508395555327059,
+              "F5_percent": 99.55079642195061,
+              "F10_percent": 99.99999500000027
+            },
+            "evaluatedFrames": 13,
+            "customValues": {
+              "add_aligned_mean_cm": 0.7802534393138356,
+              "obj_rel_mean_cm": 0.7956226931452016,
+              "cd_h_mean_cm": 2.281665820924063,
+              "object_amodal_mean_iou": 0.9001420065760612,
+              "hand_amodal_mean_iou": 0.835528916782803,
+              "wrist_pose_translation_mean_mm": 23.636138189406623,
+              "wrist_pose_rotation_mean_deg": 4.740383519066705
+            },
+            "customEvaluatedFrames": 63
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -16888,6 +16936,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20200709-subject-01__20200709_142853__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200709-subject-01__20200709_142853__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200709-subject-01__20200709_142853__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200709-subject-01__20200709_142853__836212060125/reconstruction.json"
             }
           }
         },
@@ -17413,6 +17478,37 @@
             "customEvaluatedFrames": 67
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 8.877666667103767,
+              "CD_cm2": 0.87438971573474,
+              "CD_h_cm2": 22.69847665240031,
+              "F5_percent": 55.17525984539118,
+              "F10_percent": 84.92479040966295
+            },
+            "evaluatedFrames": 14,
+            "customValues": {
+              "add_aligned_mean_cm": 0.9413513412346711,
+              "obj_rel_mean_cm": 1.1050807777026745,
+              "cd_h_mean_cm": 2.584865441962854,
+              "object_amodal_mean_iou": 0.9114708086928806,
+              "hand_amodal_mean_iou": 0.7255922271244561,
+              "wrist_pose_translation_mean_mm": 25.063162931755407,
+              "wrist_pose_rotation_mean_deg": 8.481996991741124
+            },
+            "customEvaluatedFrames": 67
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -17814,6 +17910,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20200813-subject-02__20200813_153453__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200813-subject-02__20200813_153453__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200813-subject-02__20200813_153453__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200813-subject-02__20200813_153453__836212060125/reconstruction.json"
             }
           }
         },
@@ -18332,6 +18445,37 @@
             "customEvaluatedFrames": 72
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 8.867437951266766,
+              "CD_cm2": 3.1705486507079597,
+              "CD_h_cm2": 28.975667473765323,
+              "F5_percent": 40.244886836982275,
+              "F10_percent": 66.89574627547414
+            },
+            "evaluatedFrames": 15,
+            "customValues": {
+              "add_aligned_mean_cm": 1.3497430599398084,
+              "obj_rel_mean_cm": 5.870948810471406,
+              "cd_h_mean_cm": 5.104894472493066,
+              "object_amodal_mean_iou": 0.697663340303633,
+              "hand_amodal_mean_iou": 0.8402000053061379,
+              "wrist_pose_translation_mean_mm": 18.336359792285496,
+              "wrist_pose_rotation_mean_deg": 6.259588228331672
+            },
+            "customEvaluatedFrames": 72
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -18725,6 +18869,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20200813-subject-02__20200813_154204__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200813-subject-02__20200813_154204__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200813-subject-02__20200813_154204__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200813-subject-02__20200813_154204__836212060125/reconstruction.json"
             }
           }
         },
@@ -19243,6 +19404,37 @@
             "customEvaluatedFrames": 72
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 6.432782858610153,
+              "CD_cm2": 1.093915289686969,
+              "CD_h_cm2": 4.722949049672629,
+              "F5_percent": 50.59434860990234,
+              "F10_percent": 81.68531090329905
+            },
+            "evaluatedFrames": 15,
+            "customValues": {
+              "add_aligned_mean_cm": 1.065904171930419,
+              "obj_rel_mean_cm": 1.0606349780106208,
+              "cd_h_mean_cm": 2.1047408365541034,
+              "object_amodal_mean_iou": 0.8823846454421679,
+              "hand_amodal_mean_iou": 0.851335211760468,
+              "wrist_pose_translation_mean_mm": 17.985569344626533,
+              "wrist_pose_rotation_mean_deg": 4.306086838245392
+            },
+            "customEvaluatedFrames": 72
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -19636,6 +19828,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20200820-subject-03__20200820_141856__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200820-subject-03__20200820_141856__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200820-subject-03__20200820_141856__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200820-subject-03__20200820_141856__836212060125/reconstruction.json"
             }
           }
         },
@@ -20150,6 +20359,37 @@
               "hand_amodal_mean_iou": 0.8136644845917111,
               "wrist_pose_translation_mean_mm": 12.498019316839793,
               "wrist_pose_rotation_mean_deg": 7.277923129853749
+            },
+            "customEvaluatedFrames": 63
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 7.245949935168028,
+              "CD_cm2": 0.13271193413954246,
+              "CD_h_cm2": 2.8416924181053673,
+              "F5_percent": 97.93100423637824,
+              "F10_percent": 99.99999500000027
+            },
+            "evaluatedFrames": 13,
+            "customValues": {
+              "add_aligned_mean_cm": 0.97595174693399,
+              "obj_rel_mean_cm": 2.0285504261608907,
+              "cd_h_mean_cm": 1.7284673376688882,
+              "object_amodal_mean_iou": 0.870924648311403,
+              "hand_amodal_mean_iou": 0.8596573046275547,
+              "wrist_pose_translation_mean_mm": 13.249199783991253,
+              "wrist_pose_rotation_mean_deg": 7.235473080286904
             },
             "customEvaluatedFrames": 63
           },
@@ -21065,6 +21305,44 @@
             "customEvaluatedFrames": 61
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {
+              "add_aligned_mean_cm": "Inference failed. No prediction was produced.",
+              "obj_rel_mean_cm": "Inference failed. No prediction was produced.",
+              "cd_h_scored_mean_cm": "Inference failed. No prediction was produced.",
+              "object_amodal_mean_iou": "Inference failed. No prediction was produced.",
+              "hand_amodal_scored_mean_iou": "Inference failed. No prediction was produced.",
+              "wrist_pose_translation_mean_mm": "Inference failed. No prediction was produced.",
+              "wrist_pose_rotation_mean_deg": "Inference failed. No prediction was produced."
+            },
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Inference failed. No prediction was produced.",
+            "customValues": {
+              "add_aligned_mean_cm": null,
+              "obj_rel_mean_cm": null,
+              "cd_h_scored_mean_cm": null,
+              "object_amodal_mean_iou": null,
+              "hand_amodal_scored_mean_iou": null,
+              "wrist_pose_translation_mean_mm": null,
+              "wrist_pose_rotation_mean_deg": null
+            }
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -21363,7 +21641,15 @@
             "statistic": "mean"
           }
         ]
-      }
+      },
+      "unavailableBaselines": [
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "reason": "Inference failed. No prediction was produced."
+        }
+      ]
     },
     {
       "schemaVersion": 2,
@@ -21458,6 +21744,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20200903-subject-04__20200903_103554__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200903-subject-04__20200903_103554__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200903-subject-04__20200903_103554__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200903-subject-04__20200903_103554__836212060125/reconstruction.json"
             }
           }
         },
@@ -21972,6 +22275,37 @@
               "hand_amodal_mean_iou": 0.8045317667429565,
               "wrist_pose_translation_mean_mm": 18.740552589541576,
               "wrist_pose_rotation_mean_deg": 5.020799136064092
+            },
+            "customEvaluatedFrames": 61
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 6.690890062600374,
+              "CD_cm2": 0.7791104735488078,
+              "CD_h_cm2": 1.8589844707113505,
+              "F5_percent": 54.874426500121295,
+              "F10_percent": 88.01139802155058
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 0.820094272091582,
+              "obj_rel_mean_cm": 0.5702953913108739,
+              "cd_h_mean_cm": 1.5891675206481433,
+              "object_amodal_mean_iou": 0.9203727720557032,
+              "hand_amodal_mean_iou": 0.8094132855290272,
+              "wrist_pose_translation_mean_mm": 18.783075864197777,
+              "wrist_pose_rotation_mean_deg": 5.114793634805523
             },
             "customEvaluatedFrames": 61
           },
@@ -22887,6 +23221,44 @@
             "customEvaluatedFrames": 55
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {
+              "add_aligned_mean_cm": "Inference failed. No prediction was produced.",
+              "obj_rel_mean_cm": "Inference failed. No prediction was produced.",
+              "cd_h_scored_mean_cm": "Inference failed. No prediction was produced.",
+              "object_amodal_mean_iou": "Inference failed. No prediction was produced.",
+              "hand_amodal_scored_mean_iou": "Inference failed. No prediction was produced.",
+              "wrist_pose_translation_mean_mm": "Inference failed. No prediction was produced.",
+              "wrist_pose_rotation_mean_deg": "Inference failed. No prediction was produced."
+            },
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Inference failed. No prediction was produced.",
+            "customValues": {
+              "add_aligned_mean_cm": null,
+              "obj_rel_mean_cm": null,
+              "cd_h_scored_mean_cm": null,
+              "object_amodal_mean_iou": null,
+              "hand_amodal_scored_mean_iou": null,
+              "wrist_pose_translation_mean_mm": null,
+              "wrist_pose_rotation_mean_deg": null
+            }
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -23185,7 +23557,15 @@
             "statistic": "mean"
           }
         ]
-      }
+      },
+      "unavailableBaselines": [
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "reason": "Inference failed. No prediction was produced."
+        }
+      ]
     },
     {
       "schemaVersion": 2,
@@ -23280,6 +23660,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20200908-subject-05__20200908_144138__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200908-subject-05__20200908_144138__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200908-subject-05__20200908_144138__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200908-subject-05__20200908_144138__836212060125/reconstruction.json"
             }
           }
         },
@@ -23798,6 +24195,37 @@
             "customEvaluatedFrames": 63
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 7.06019951030612,
+              "CD_cm2": 0.17231278589967494,
+              "CD_h_cm2": 10.426612547164439,
+              "F5_percent": 92.29273500178004,
+              "F10_percent": 99.02072470704805
+            },
+            "evaluatedFrames": 13,
+            "customValues": {
+              "add_aligned_mean_cm": 0.9621345206267304,
+              "obj_rel_mean_cm": 1.1448829180862703,
+              "cd_h_mean_cm": 3.4923627830687023,
+              "object_amodal_mean_iou": 0.8322311422477165,
+              "hand_amodal_mean_iou": 0.8243666726445394,
+              "wrist_pose_translation_mean_mm": 16.0117387695918,
+              "wrist_pose_rotation_mean_deg": 4.738587351072402
+            },
+            "customEvaluatedFrames": 63
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -24191,6 +24619,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20200908-subject-05__20200908_152416__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200908-subject-05__20200908_152416__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200908-subject-05__20200908_152416__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200908-subject-05__20200908_152416__836212060125/reconstruction.json"
             }
           }
         },
@@ -24709,6 +25154,37 @@
             "customEvaluatedFrames": 61
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 6.314132362604141,
+              "CD_cm2": 3.717466554980998,
+              "CD_h_cm2": 23.978132663607656,
+              "F5_percent": 56.96254361692971,
+              "F10_percent": 81.63622280294919
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 1.850662471519576,
+              "obj_rel_mean_cm": 1.5568035401298965,
+              "cd_h_mean_cm": 5.082375002689049,
+              "object_amodal_mean_iou": 0.7913779190017117,
+              "hand_amodal_mean_iou": 0.7804723636048739,
+              "wrist_pose_translation_mean_mm": 31.89820173920178,
+              "wrist_pose_rotation_mean_deg": 7.304143413168485
+            },
+            "customEvaluatedFrames": 61
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -25102,6 +25578,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20200918-subject-06__20200918_113441__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200918-subject-06__20200918_113441__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200918-subject-06__20200918_113441__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200918-subject-06__20200918_113441__836212060125/reconstruction.json"
             }
           }
         },
@@ -25620,6 +26113,37 @@
             "customEvaluatedFrames": 63
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 4.58992226049304,
+              "CD_cm2": 0.26991651905176095,
+              "CD_h_cm2": 1.8381588118634904,
+              "F5_percent": 85.00188232341303,
+              "F10_percent": 99.99999500000027
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 0.7037953114187395,
+              "obj_rel_mean_cm": 0.8541504437301614,
+              "cd_h_mean_cm": 1.4988883960814703,
+              "object_amodal_mean_iou": 0.9057166729424451,
+              "hand_amodal_mean_iou": 0.8292108386281937,
+              "wrist_pose_translation_mean_mm": 17.5956846267458,
+              "wrist_pose_rotation_mean_deg": 3.234958085748884
+            },
+            "customEvaluatedFrames": 63
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -26013,6 +26537,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20200918-subject-06__20200918_114747__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200918-subject-06__20200918_114747__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200918-subject-06__20200918_114747__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200918-subject-06__20200918_114747__836212060125/reconstruction.json"
             }
           }
         },
@@ -26531,6 +27072,37 @@
             "customEvaluatedFrames": 61
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 5.999814718961716,
+              "CD_cm2": 0.8767284249210647,
+              "CD_h_cm2": 2.5433180471417125,
+              "F5_percent": 63.1683054499299,
+              "F10_percent": 85.6488239178787
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 0.7820963031715817,
+              "obj_rel_mean_cm": 0.9586755293946136,
+              "cd_h_mean_cm": 1.831343834517432,
+              "object_amodal_mean_iou": 0.8602419479025735,
+              "hand_amodal_mean_iou": 0.795752001590416,
+              "wrist_pose_translation_mean_mm": 13.860614643722284,
+              "wrist_pose_rotation_mean_deg": 6.1796044423931935
+            },
+            "customEvaluatedFrames": 61
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -26924,6 +27496,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20200928-subject-07__20200928_144300__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200928-subject-07__20200928_144300__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200928-subject-07__20200928_144300__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200928-subject-07__20200928_144300__836212060125/reconstruction.json"
             }
           }
         },
@@ -27442,6 +28031,37 @@
             "customEvaluatedFrames": 61
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 8.77044815570116,
+              "CD_cm2": 1.0991537350363378,
+              "CD_h_cm2": 7.268663290393229,
+              "F5_percent": 40.24549946132309,
+              "F10_percent": 82.8599361871022
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 1.4135763355203577,
+              "obj_rel_mean_cm": 1.197387899490622,
+              "cd_h_mean_cm": 2.868075761638704,
+              "object_amodal_mean_iou": 0.8923604931380298,
+              "hand_amodal_mean_iou": 0.7860156639677579,
+              "wrist_pose_translation_mean_mm": 21.16622468291736,
+              "wrist_pose_rotation_mean_deg": 7.180124365892566
+            },
+            "customEvaluatedFrames": 61
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -27835,6 +28455,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20200928-subject-07__20200928_153800__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200928-subject-07__20200928_153800__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200928-subject-07__20200928_153800__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20200928-subject-07__20200928_153800__836212060125/reconstruction.json"
             }
           }
         },
@@ -28353,6 +28990,37 @@
             "customEvaluatedFrames": 61
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 5.024534184485674,
+              "CD_cm2": 1.4904916459260664,
+              "CD_h_cm2": 3.575371191346097,
+              "F5_percent": 53.276428410424046,
+              "F10_percent": 82.55773443097328
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 1.2214312255382538,
+              "obj_rel_mean_cm": 1.5982148621401842,
+              "cd_h_mean_cm": 2.3224920835651335,
+              "object_amodal_mean_iou": 0.8800078713231616,
+              "hand_amodal_mean_iou": 0.7679975882905429,
+              "wrist_pose_translation_mean_mm": 12.64348985718899,
+              "wrist_pose_rotation_mean_deg": 5.276758842780942
+            },
+            "customEvaluatedFrames": 61
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -28746,6 +29414,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20201002-subject-08__20201002_105558__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201002-subject-08__20201002_105558__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20201002-subject-08__20201002_105558__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20201002-subject-08__20201002_105558__836212060125/reconstruction.json"
             }
           }
         },
@@ -29264,6 +29949,37 @@
             "customEvaluatedFrames": 59
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 9.409251622855663,
+              "CD_cm2": 1.0136103286446523,
+              "CD_h_cm2": 5.941084750020404,
+              "F5_percent": 42.397822542416456,
+              "F10_percent": 84.81796265656959
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 1.1084178678087286,
+              "obj_rel_mean_cm": 0.8964650684374398,
+              "cd_h_mean_cm": 2.3195813429557672,
+              "object_amodal_mean_iou": 0.9063778898200473,
+              "hand_amodal_mean_iou": 0.8221779485880318,
+              "wrist_pose_translation_mean_mm": 15.538903753636246,
+              "wrist_pose_rotation_mean_deg": 5.93270399610875
+            },
+            "customEvaluatedFrames": 59
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -29657,6 +30373,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20201002-subject-08__20201002_110940__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201002-subject-08__20201002_110940__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20201002-subject-08__20201002_110940__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20201002-subject-08__20201002_110940__836212060125/reconstruction.json"
             }
           }
         },
@@ -30137,6 +30870,37 @@
               "hand_amodal_mean_iou": 0.7398152159432233,
               "wrist_pose_translation_mean_mm": 21.815012414576643,
               "wrist_pose_rotation_mean_deg": 6.132004104428372
+            },
+            "customEvaluatedFrames": 59
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 9.024540893733501,
+              "CD_cm2": 2.070863179576258,
+              "CD_h_cm2": 13.254438150245493,
+              "F5_percent": 39.14494695570654,
+              "F10_percent": 68.71682923738128
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 1.3977736309170723,
+              "obj_rel_mean_cm": 4.471369564572585,
+              "cd_h_mean_cm": 3.9801770347659873,
+              "object_amodal_mean_iou": 0.8245905852980084,
+              "hand_amodal_mean_iou": 0.7396411471447703,
+              "wrist_pose_translation_mean_mm": 22.418273238812464,
+              "wrist_pose_rotation_mean_deg": 6.58168225369211
             },
             "customEvaluatedFrames": 59
           },
@@ -31080,6 +31844,44 @@
             "customEvaluatedFrames": 74
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {
+              "add_aligned_mean_cm": "Inference failed. No prediction was produced.",
+              "obj_rel_mean_cm": "Inference failed. No prediction was produced.",
+              "cd_h_scored_mean_cm": "Inference failed. No prediction was produced.",
+              "object_amodal_mean_iou": "Inference failed. No prediction was produced.",
+              "hand_amodal_scored_mean_iou": "Inference failed. No prediction was produced.",
+              "wrist_pose_translation_mean_mm": "Inference failed. No prediction was produced.",
+              "wrist_pose_rotation_mean_deg": "Inference failed. No prediction was produced."
+            },
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Inference failed. No prediction was produced.",
+            "customValues": {
+              "add_aligned_mean_cm": null,
+              "obj_rel_mean_cm": null,
+              "cd_h_scored_mean_cm": null,
+              "object_amodal_mean_iou": null,
+              "hand_amodal_scored_mean_iou": null,
+              "wrist_pose_translation_mean_mm": null,
+              "wrist_pose_rotation_mean_deg": null
+            }
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -31378,7 +32180,15 @@
             "statistic": "mean"
           }
         ]
-      }
+      },
+      "unavailableBaselines": [
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "reason": "Inference failed. No prediction was produced."
+        }
+      ]
     },
     {
       "schemaVersion": 2,
@@ -31473,6 +32283,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20201015-subject-09__20201015_143700__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201015-subject-09__20201015_143700__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20201015-subject-09__20201015_143700__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20201015-subject-09__20201015_143700__836212060125/reconstruction.json"
             }
           }
         },
@@ -31991,6 +32818,37 @@
             "customEvaluatedFrames": 74
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 8.406471461057663,
+              "CD_cm2": 0.5270711977806722,
+              "CD_h_cm2": 12.352581787202784,
+              "F5_percent": 68.74223408668928,
+              "F10_percent": 94.20998560533008
+            },
+            "evaluatedFrames": 15,
+            "customValues": {
+              "add_aligned_mean_cm": 1.2486288120617737,
+              "obj_rel_mean_cm": 2.601160091794517,
+              "cd_h_mean_cm": 3.9222477513390617,
+              "object_amodal_mean_iou": 0.8068115630665341,
+              "hand_amodal_mean_iou": 0.8067492214409081,
+              "wrist_pose_translation_mean_mm": 29.314692819440687,
+              "wrist_pose_rotation_mean_deg": 6.627060709772883
+            },
+            "customEvaluatedFrames": 74
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -32384,6 +33242,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20201022-subject-10__20201022_111209__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201022-subject-10__20201022_111209__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20201022-subject-10__20201022_111209__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20201022-subject-10__20201022_111209__836212060125/reconstruction.json"
             }
           }
         },
@@ -32902,6 +33777,37 @@
             "customEvaluatedFrames": 59
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 5.785869434475899,
+              "CD_cm2": 3.713652665855121,
+              "CD_h_cm2": 14.070606237790235,
+              "F5_percent": 19.84553963564948,
+              "F10_percent": 49.03684054954427
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 1.8801275955306158,
+              "obj_rel_mean_cm": 2.2871703445111256,
+              "cd_h_mean_cm": 3.9040104494256487,
+              "object_amodal_mean_iou": 0.8836953085329797,
+              "hand_amodal_mean_iou": 0.806228751853361,
+              "wrist_pose_translation_mean_mm": 19.06679476721812,
+              "wrist_pose_rotation_mean_deg": 4.475590625051725
+            },
+            "customEvaluatedFrames": 59
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -33295,6 +34201,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-dexycb-test/20201022-subject-10__20201022_111745__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201022-subject-10__20201022_111745__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20201022-subject-10__20201022_111745__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-dexycb-test/20201022-subject-10__20201022_111745__836212060125/reconstruction.json"
             }
           }
         },
@@ -33813,6 +34736,37 @@
             "customEvaluatedFrames": 53
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-dexycb-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 8.269892074167728,
+              "CD_cm2": 1.155159790805151,
+              "CD_h_cm2": 28.859321366532843,
+              "F5_percent": 34.90773590669336,
+              "F10_percent": 80.15025341151612
+            },
+            "evaluatedFrames": 11,
+            "customValues": {
+              "add_aligned_mean_cm": 1.9080260694026947,
+              "obj_rel_mean_cm": 2.0520829067526147,
+              "cd_h_mean_cm": 5.343549669913526,
+              "object_amodal_mean_iou": 0.926037110388279,
+              "hand_amodal_mean_iou": 0.8176144114080465,
+              "wrist_pose_translation_mean_mm": 21.494520745187437,
+              "wrist_pose_rotation_mean_deg": 5.704874378330302
+            },
+            "customEvaluatedFrames": 53
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -34206,6 +35160,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/ABF12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/ABF12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/ABF12/reconstruction.json"
             }
           }
         },
@@ -34677,6 +35648,37 @@
             "customEvaluatedFrames": 178
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 5.884561222046614,
+              "CD_cm2": 1.4845047445115154,
+              "CD_h_cm2": 30.529756957525116,
+              "F5_percent": 41.32926302753296,
+              "F10_percent": 77.38599392001976
+            },
+            "evaluatedFrames": 178,
+            "customValues": {
+              "add_aligned_mean_cm": 2.0661583569612394,
+              "obj_rel_mean_cm": 6.034514701635824,
+              "cd_h_mean_cm": 5.799201615740744,
+              "object_amodal_mean_iou": 0.8408151520102212,
+              "hand_amodal_mean_iou": 0.8200423911716161,
+              "wrist_pose_translation_mean_mm": 11.863000258970796,
+              "wrist_pose_rotation_mean_deg": 4.2424557682838335
+            },
+            "customEvaluatedFrames": 178
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -35133,6 +36135,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/ABF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/ABF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/ABF14/reconstruction.json"
             }
           }
         },
@@ -35617,6 +36636,37 @@
               "hand_amodal_mean_iou": 0.7077029193385264,
               "wrist_pose_translation_mean_mm": 23.08122255561057,
               "wrist_pose_rotation_mean_deg": 4.8186863118343135
+            },
+            "customEvaluatedFrames": 178
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 7.403723429888487,
+              "CD_cm2": 0.9549035384503808,
+              "CD_h_cm2": 17.995203759950257,
+              "F5_percent": 52.93569648286749,
+              "F10_percent": 85.2225130629529
+            },
+            "evaluatedFrames": 178,
+            "customValues": {
+              "add_aligned_mean_cm": 2.2005142207895774,
+              "obj_rel_mean_cm": 5.2883720956953235,
+              "cd_h_mean_cm": 4.219611004497228,
+              "object_amodal_mean_iou": 0.8259727027309075,
+              "hand_amodal_mean_iou": 0.8223848727981696,
+              "wrist_pose_translation_mean_mm": 11.734535593665049,
+              "wrist_pose_rotation_mean_deg": 5.243729666377721
             },
             "customEvaluatedFrames": 178
           },
@@ -36518,6 +37568,44 @@
             "customEvaluatedFrames": 192
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {
+              "add_aligned_mean_cm": "Inference failed. No prediction was produced.",
+              "obj_rel_mean_cm": "Inference failed. No prediction was produced.",
+              "cd_h_scored_mean_cm": "Inference failed. No prediction was produced.",
+              "object_amodal_mean_iou": "Inference failed. No prediction was produced.",
+              "hand_amodal_scored_mean_iou": "Inference failed. No prediction was produced.",
+              "wrist_pose_translation_mean_mm": "Inference failed. No prediction was produced.",
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Inference failed. No prediction was produced.",
+            "customValues": {
+              "add_aligned_mean_cm": null,
+              "obj_rel_mean_cm": null,
+              "cd_h_scored_mean_cm": null,
+              "object_amodal_mean_iou": null,
+              "hand_amodal_scored_mean_iou": null,
+              "wrist_pose_translation_mean_mm": null,
+              "wrist_pose_rotation_mean_deg": null
+            }
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -36889,6 +37977,12 @@
           "label": "Astra 20 Enpire R2 \u00b7 Refinement",
           "color": "#c084fc",
           "reason": "Inference failed for this sequence."
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "reason": "Inference failed. No prediction was produced."
         }
       ]
     },
@@ -37422,6 +38516,44 @@
             "customEvaluatedFrames": 192
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {
+              "add_aligned_mean_cm": "Inference failed. No prediction was produced.",
+              "obj_rel_mean_cm": "Inference failed. No prediction was produced.",
+              "cd_h_scored_mean_cm": "Inference failed. No prediction was produced.",
+              "object_amodal_mean_iou": "Inference failed. No prediction was produced.",
+              "hand_amodal_scored_mean_iou": "Inference failed. No prediction was produced.",
+              "wrist_pose_translation_mean_mm": "Inference failed. No prediction was produced.",
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Inference failed. No prediction was produced.",
+            "customValues": {
+              "add_aligned_mean_cm": null,
+              "obj_rel_mean_cm": null,
+              "cd_h_scored_mean_cm": null,
+              "object_amodal_mean_iou": null,
+              "hand_amodal_scored_mean_iou": null,
+              "wrist_pose_translation_mean_mm": null,
+              "wrist_pose_rotation_mean_deg": null
+            }
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -37804,6 +38936,12 @@
           "label": "Astra 20 Enpire R3 \u00b7 Refinement",
           "color": "#e879f9",
           "reason": "Inference failed for this sequence."
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "reason": "Inference failed. No prediction was produced."
         }
       ]
     },
@@ -37900,6 +39038,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/GPMF12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/GPMF12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/GPMF12/reconstruction.json"
             }
           }
         },
@@ -38313,6 +39468,37 @@
               "hand_amodal_mean_iou": 0.7372043609020099,
               "wrist_pose_translation_mean_mm": 15.491518933569367,
               "wrist_pose_rotation_mean_deg": 3.9594632578854583
+            },
+            "customEvaluatedFrames": 199
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 6.898371037095785,
+              "CD_cm2": 0.7657675404101427,
+              "CD_h_cm2": 17.086258883595942,
+              "F5_percent": 50.587157785136085,
+              "F10_percent": 89.77471580539557
+            },
+            "evaluatedFrames": 199,
+            "customValues": {
+              "add_aligned_mean_cm": 1.7607239056472204,
+              "obj_rel_mean_cm": 10.270094392002758,
+              "cd_h_mean_cm": 4.0064469977239865,
+              "object_amodal_mean_iou": 0.7826399398808503,
+              "hand_amodal_mean_iou": 0.8177325114532931,
+              "wrist_pose_translation_mean_mm": 10.69771892281633,
+              "wrist_pose_rotation_mean_deg": 4.684322887928642
             },
             "customEvaluatedFrames": 199
           },
@@ -38804,6 +39990,23 @@
           }
         },
         {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/GPMF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/GPMF14/reconstruction.json"
+            }
+          }
+        },
+        {
           "id": "adadex",
           "label": "AdaDex",
           "color": "#ec4899",
@@ -39271,6 +40474,37 @@
             "customEvaluatedFrames": 199
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 8.170431479811668,
+              "CD_cm2": 1.9233703116395395,
+              "CD_h_cm2": 17.035155100864042,
+              "F5_percent": 37.96319173279322,
+              "F10_percent": 69.92668636901281
+            },
+            "evaluatedFrames": 199,
+            "customValues": {
+              "add_aligned_mean_cm": 2.2684683080893664,
+              "obj_rel_mean_cm": 11.467242722898119,
+              "cd_h_mean_cm": 4.090909065313674,
+              "object_amodal_mean_iou": 0.7600483591832108,
+              "hand_amodal_mean_iou": 0.8346134160631266,
+              "wrist_pose_translation_mean_mm": 10.16548762549108,
+              "wrist_pose_rotation_mean_deg": 5.7670827936287505
+            },
+            "customEvaluatedFrames": 199
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -39727,6 +40961,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/GSF13/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF13/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/GSF13/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/GSF13/reconstruction.json"
             }
           }
         },
@@ -40198,6 +41449,37 @@
             "customEvaluatedFrames": 205
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 3.7859382573515177,
+              "CD_cm2": 4.807424213677107,
+              "CD_h_cm2": 70.8155718047385,
+              "F5_percent": 62.25130724735257,
+              "F10_percent": 79.33851735651237
+            },
+            "evaluatedFrames": 205,
+            "customValues": {
+              "add_aligned_mean_cm": 5.344602301353362,
+              "obj_rel_mean_cm": 16.69488478072134,
+              "cd_h_mean_cm": 9.46951097395362,
+              "object_amodal_mean_iou": 0.5048693783399535,
+              "hand_amodal_mean_iou": 0.9078365189273183,
+              "wrist_pose_translation_mean_mm": 20.401409972586283,
+              "wrist_pose_rotation_mean_deg": 2.961164569563982
+            },
+            "customEvaluatedFrames": 205
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -40658,6 +41940,23 @@
           }
         },
         {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/GSF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/GSF14/reconstruction.json"
+            }
+          }
+        },
+        {
           "id": "adadex",
           "label": "AdaDex",
           "color": "#ec4899",
@@ -41104,6 +42403,37 @@
               "hand_amodal_mean_iou": 0.8069420282433672,
               "wrist_pose_translation_mean_mm": 20.550861781980934,
               "wrist_pose_rotation_mean_deg": 4.11032021191062
+            },
+            "customEvaluatedFrames": 205
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 7.228164467960596,
+              "CD_cm2": 0.5067391583704829,
+              "CD_h_cm2": 14.20812899894587,
+              "F5_percent": 90.02547731475221,
+              "F10_percent": 96.98925235967518
+            },
+            "evaluatedFrames": 205,
+            "customValues": {
+              "add_aligned_mean_cm": 1.9495013805424295,
+              "obj_rel_mean_cm": 4.659913767859632,
+              "cd_h_mean_cm": 3.6775931274018636,
+              "object_amodal_mean_iou": 0.5323686351136463,
+              "hand_amodal_mean_iou": 0.8866556900303538,
+              "wrist_pose_translation_mean_mm": 15.319952030879696,
+              "wrist_pose_rotation_mean_deg": 5.014596884425093
             },
             "customEvaluatedFrames": 205
           },
@@ -41575,6 +42905,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/MC1/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC1/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/MC1/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/MC1/reconstruction.json"
             }
           }
         },
@@ -42063,6 +43410,37 @@
             "customEvaluatedFrames": 164
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 5.068282596766949,
+              "CD_cm2": 3.232913292344229,
+              "CD_h_cm2": 60.625635912387736,
+              "F5_percent": 31.166056674426358,
+              "F10_percent": 64.01812505136945
+            },
+            "evaluatedFrames": 164,
+            "customValues": {
+              "add_aligned_mean_cm": 3.1517185772337566,
+              "obj_rel_mean_cm": 8.197723229238592,
+              "cd_h_mean_cm": 8.20135217468913,
+              "object_amodal_mean_iou": 0.6803241495679064,
+              "hand_amodal_mean_iou": 0.8341427336378795,
+              "wrist_pose_translation_mean_mm": 12.715539964960843,
+              "wrist_pose_rotation_mean_deg": 4.394370644012603
+            },
+            "customEvaluatedFrames": 164
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -42506,6 +43884,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/MC4/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC4/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/MC4/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/MC4/reconstruction.json"
             }
           }
         },
@@ -42994,6 +44389,37 @@
             "customEvaluatedFrames": 180
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 11.834406293928623,
+              "CD_cm2": 3.418377179167845,
+              "CD_h_cm2": 96.61345447658807,
+              "F5_percent": 33.20212462693192,
+              "F10_percent": 57.28612911615443
+            },
+            "evaluatedFrames": 180,
+            "customValues": {
+              "add_aligned_mean_cm": 4.261115052964953,
+              "obj_rel_mean_cm": 13.680757834425185,
+              "cd_h_mean_cm": 10.200359119309319,
+              "object_amodal_mean_iou": 0.7283524807128642,
+              "hand_amodal_mean_iou": 0.7348255212108294,
+              "wrist_pose_translation_mean_mm": 17.879819844828713,
+              "wrist_pose_rotation_mean_deg": 8.480710910426247
+            },
+            "customEvaluatedFrames": 180
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -43437,6 +44863,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/MDF12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MDF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/MDF12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/MDF12/reconstruction.json"
             }
           }
         },
@@ -43925,6 +45368,37 @@
             "customEvaluatedFrames": 197
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 5.150991026312113,
+              "CD_cm2": 4.892594892895277,
+              "CD_h_cm2": 22.48870639469208,
+              "F5_percent": 31.786516929586817,
+              "F10_percent": 59.33154178929719
+            },
+            "evaluatedFrames": 197,
+            "customValues": {
+              "add_aligned_mean_cm": 2.7673973159741627,
+              "obj_rel_mean_cm": 7.858415025590482,
+              "cd_h_mean_cm": 4.833914294460703,
+              "object_amodal_mean_iou": 0.572315048672221,
+              "hand_amodal_mean_iou": 0.8451639628652389,
+              "wrist_pose_translation_mean_mm": 13.965902284922333,
+              "wrist_pose_rotation_mean_deg": 3.078793426758142
+            },
+            "customEvaluatedFrames": 197
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -44368,6 +45842,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/MDF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MDF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/MDF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/MDF14/reconstruction.json"
             }
           }
         },
@@ -44856,6 +46347,37 @@
             "customEvaluatedFrames": 197
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 6.103314459323883,
+              "CD_cm2": 1.4780482201766048,
+              "CD_h_cm2": 20.91563207155692,
+              "F5_percent": 56.97540378049711,
+              "F10_percent": 83.46043064861752
+            },
+            "evaluatedFrames": 197,
+            "customValues": {
+              "add_aligned_mean_cm": 2.942601470777831,
+              "obj_rel_mean_cm": 8.773677192172226,
+              "cd_h_mean_cm": 4.831611914683115,
+              "object_amodal_mean_iou": 0.6550785912777567,
+              "hand_amodal_mean_iou": 0.8705088317696819,
+              "wrist_pose_translation_mean_mm": 14.839039138125889,
+              "wrist_pose_rotation_mean_deg": 3.1996357285129235
+            },
+            "customEvaluatedFrames": 197
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -45299,6 +46821,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/SM2/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM2/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/SM2/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/SM2/reconstruction.json"
             }
           }
         },
@@ -45787,6 +47326,37 @@
             "customEvaluatedFrames": 180
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 6.001600529998541,
+              "CD_cm2": 0.6968082027138749,
+              "CD_h_cm2": 24.89666397945548,
+              "F5_percent": 46.04206915495684,
+              "F10_percent": 95.93187915198685
+            },
+            "evaluatedFrames": 180,
+            "customValues": {
+              "add_aligned_mean_cm": 3.1768364191055296,
+              "obj_rel_mean_cm": 8.678959468556515,
+              "cd_h_mean_cm": 5.06976367632548,
+              "object_amodal_mean_iou": 0.7539167958829138,
+              "hand_amodal_mean_iou": 0.8163569028178851,
+              "wrist_pose_translation_mean_mm": 15.121975865628984,
+              "wrist_pose_rotation_mean_deg": 4.403686299920082
+            },
+            "customEvaluatedFrames": 180
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -46230,6 +47800,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/SM4/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM4/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/SM4/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/SM4/reconstruction.json"
             }
           }
         },
@@ -46718,6 +48305,37 @@
             "customEvaluatedFrames": 175
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 5.413159262388945,
+              "CD_cm2": 0.9873603432306133,
+              "CD_h_cm2": 15.48568034994257,
+              "F5_percent": 56.41250117028373,
+              "F10_percent": 91.41405723080167
+            },
+            "evaluatedFrames": 175,
+            "customValues": {
+              "add_aligned_mean_cm": 2.437124729156494,
+              "obj_rel_mean_cm": 7.229173348210324,
+              "cd_h_mean_cm": 4.029331133706229,
+              "object_amodal_mean_iou": 0.7729494227681841,
+              "hand_amodal_mean_iou": 0.8364658526011876,
+              "wrist_pose_translation_mean_mm": 15.946226750782557,
+              "wrist_pose_rotation_mean_deg": 4.4152516106196815
+            },
+            "customEvaluatedFrames": 175
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -47161,6 +48779,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/SMu1/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu1/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/SMu1/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/SMu1/reconstruction.json"
             }
           }
         },
@@ -47649,6 +49284,37 @@
             "missingReason": "4D-HOF encountered non-finite values."
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 3.445014823228121,
+              "CD_cm2": 1.0726272914741295,
+              "CD_h_cm2": 23.37596242770465,
+              "F5_percent": 72.51776781233238,
+              "F10_percent": 86.75821486568024
+            },
+            "evaluatedFrames": 203,
+            "customValues": {
+              "add_aligned_mean_cm": 1.0648149765771011,
+              "obj_rel_mean_cm": 3.0042993514844687,
+              "cd_h_mean_cm": 5.262217702536748,
+              "object_amodal_mean_iou": 0.8260072408051327,
+              "hand_amodal_mean_iou": 0.8351416846214257,
+              "wrist_pose_translation_mean_mm": 9.858893524543404,
+              "wrist_pose_rotation_mean_deg": 2.3418714427595657
+            },
+            "customEvaluatedFrames": 203
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -48092,6 +49758,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/SMu40/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu40/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/SMu40/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/SMu40/reconstruction.json"
             }
           }
         },
@@ -48580,6 +50263,37 @@
             "customEvaluatedFrames": 205
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 3.6686768289655447,
+              "CD_cm2": 0.4459355526119222,
+              "CD_h_cm2": 6.67640325974563,
+              "F5_percent": 80.5476752825406,
+              "F10_percent": 95.84316838814226
+            },
+            "evaluatedFrames": 205,
+            "customValues": {
+              "add_aligned_mean_cm": 1.2941950533448197,
+              "obj_rel_mean_cm": 6.495130486932456,
+              "cd_h_mean_cm": 2.601048291601786,
+              "object_amodal_mean_iou": 0.774336515112621,
+              "hand_amodal_mean_iou": 0.8635274293946057,
+              "wrist_pose_translation_mean_mm": 12.087610846031003,
+              "wrist_pose_rotation_mean_deg": 2.607554631407668
+            },
+            "customEvaluatedFrames": 205
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -49023,6 +50737,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/ShSu10/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ShSu10/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/ShSu10/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/ShSu10/reconstruction.json"
             }
           }
         },
@@ -49511,6 +51242,37 @@
             "customEvaluatedFrames": 194
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 5.2514225244522095,
+              "CD_cm2": 2.336640129872285,
+              "CD_h_cm2": 23.63921632837656,
+              "F5_percent": 22.045334241761953,
+              "F10_percent": 58.196947805412414
+            },
+            "evaluatedFrames": 194,
+            "customValues": {
+              "add_aligned_mean_cm": 1.9769022341856022,
+              "obj_rel_mean_cm": 5.91164917508478,
+              "cd_h_mean_cm": 5.170159067075277,
+              "object_amodal_mean_iou": 0.856859630837883,
+              "hand_amodal_mean_iou": 0.8220076935807454,
+              "wrist_pose_translation_mean_mm": 17.672591646922005,
+              "wrist_pose_rotation_mean_deg": 3.8376440977312853
+            },
+            "customEvaluatedFrames": 194
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -49954,6 +51716,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-ho3d-test/ShSu12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ShSu12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/ShSu12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-ho3d-test/ShSu12/reconstruction.json"
             }
           }
         },
@@ -50442,6 +52221,37 @@
             "customEvaluatedFrames": 194
           },
           {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-ho3d-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 4.930432420223951,
+              "CD_cm2": 2.8112683910912737,
+              "CD_h_cm2": 24.000728528058314,
+              "F5_percent": 34.41687955052977,
+              "F10_percent": 61.61371309442426
+            },
+            "evaluatedFrames": 194,
+            "customValues": {
+              "add_aligned_mean_cm": 2.031324609653237,
+              "obj_rel_mean_cm": 12.820096965531766,
+              "cd_h_mean_cm": 4.6811859957950634,
+              "object_amodal_mean_iou": 0.7899759066166337,
+              "hand_amodal_mean_iou": 0.8212168563887016,
+              "wrist_pose_translation_mean_mm": 13.704066328166686,
+              "wrist_pose_rotation_mean_deg": 3.19377999806527
+            },
+            "customEvaluatedFrames": 194
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -50887,6 +52697,23 @@
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/A01006_0003_0001__2021-10-12-17-00-30__north_west/reconstruction.json"
             }
           }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/A01006_0003_0001__2021-10-12-17-00-30__north_west/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/A01006_0003_0001__2021-10-12-17-00-30__north_west/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/A01006_0003_0001__2021-10-12-17-00-30__north_west/reconstruction.json"
+            }
+          }
         }
       ],
       "metricLabel": "Report evaluation",
@@ -51143,6 +52970,37 @@
               "wrist_pose_rotation_mean_deg": 12.356897606168474
             },
             "customEvaluatedFrames": 70
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 21.286513656377792,
+              "CD_cm2": 1.01129486894587,
+              "CD_h_cm2": 9.099267009475037,
+              "F5_percent": 54.41946508032503,
+              "F10_percent": 84.41389662329672
+            },
+            "evaluatedFrames": 14,
+            "customValues": {
+              "add_aligned_mean_cm": 0.8593791459287916,
+              "obj_rel_mean_cm": 1.255487527892304,
+              "cd_h_mean_cm": 4.244807059424264,
+              "object_amodal_mean_iou": 0.8734867777143206,
+              "hand_amodal_mean_iou": 0.670730413709368,
+              "wrist_pose_translation_mean_mm": 37.96870615822928,
+              "wrist_pose_rotation_mean_deg": 11.569255883353097
+            },
+            "customEvaluatedFrames": 70
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -51241,6 +53099,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/A01008_0001_0002__2021-10-12-17-10-54__south_west/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/A01008_0001_0002__2021-10-12-17-10-54__south_west/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/A01008_0001_0002__2021-10-12-17-10-54__south_west/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/A01008_0001_0002__2021-10-12-17-10-54__south_west/reconstruction.json"
             }
           }
         }
@@ -51499,6 +53374,37 @@
               "wrist_pose_rotation_mean_deg": 15.33934113750719
             },
             "customEvaluatedFrames": 73
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 21.008802577853203,
+              "CD_cm2": 3.8067826080969533,
+              "CD_h_cm2": 102.78593499807847,
+              "F5_percent": 25.47846026634225,
+              "F10_percent": 49.087011773704894
+            },
+            "evaluatedFrames": 15,
+            "customValues": {
+              "add_aligned_mean_cm": 5.180213502008621,
+              "obj_rel_mean_cm": 4.627421233971997,
+              "cd_h_mean_cm": 11.15539438430577,
+              "object_amodal_mean_iou": 0.784469482833392,
+              "hand_amodal_mean_iou": 0.7614486593089692,
+              "wrist_pose_translation_mean_mm": 59.199557474214735,
+              "wrist_pose_rotation_mean_deg": 14.805923252889555
+            },
+            "customEvaluatedFrames": 73
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -51597,6 +53503,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/A01023_0002_0002__2021-10-12-17-13-36__south_west/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/A01023_0002_0002__2021-10-12-17-13-36__south_west/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/A01023_0002_0002__2021-10-12-17-13-36__south_west/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/A01023_0002_0002__2021-10-12-17-13-36__south_west/reconstruction.json"
             }
           }
         }
@@ -51855,6 +53778,37 @@
               "wrist_pose_rotation_mean_deg": 10.476881250739098
             },
             "customEvaluatedFrames": 64
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 16.63796417415142,
+              "CD_cm2": 2.0588237938788816,
+              "CD_h_cm2": 8.820222375223235,
+              "F5_percent": 38.91985362092813,
+              "F10_percent": 72.5992060264067
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 1.4526013992726803,
+              "obj_rel_mean_cm": 1.316667561515397,
+              "cd_h_mean_cm": 4.05021945014596,
+              "object_amodal_mean_iou": 0.8785992544144392,
+              "hand_amodal_mean_iou": 0.756356512196362,
+              "wrist_pose_translation_mean_mm": 49.62185209989548,
+              "wrist_pose_rotation_mean_deg": 8.980361707508564
+            },
+            "customEvaluatedFrames": 64
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -51953,6 +53907,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/A02012_0001_0004__2021-10-02-11-14-03__north_east/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/A02012_0001_0004__2021-10-02-11-14-03__north_east/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/A02012_0001_0004__2021-10-02-11-14-03__north_east/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/A02012_0001_0004__2021-10-02-11-14-03__north_east/reconstruction.json"
             }
           }
         }
@@ -52211,6 +54182,37 @@
               "wrist_pose_rotation_mean_deg": 18.722817662182976
             },
             "customEvaluatedFrames": 85
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 24.166075512766838,
+              "CD_cm2": 0.8497574786120377,
+              "CD_h_cm2": 12.086553845925007,
+              "F5_percent": 58.218922968432665,
+              "F10_percent": 88.20346994467523
+            },
+            "evaluatedFrames": 17,
+            "customValues": {
+              "add_aligned_mean_cm": 2.6821801648420447,
+              "obj_rel_mean_cm": 2.8526044553464525,
+              "cd_h_mean_cm": 4.792283784641939,
+              "object_amodal_mean_iou": 0.8020676539224737,
+              "hand_amodal_mean_iou": 0.742696921264424,
+              "wrist_pose_translation_mean_mm": 62.09693073945887,
+              "wrist_pose_rotation_mean_deg": 19.51292215235093
+            },
+            "customEvaluatedFrames": 85
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -52309,6 +54311,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/A02028_0002_0005__2021-10-02-13-47-42__north_west/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/A02028_0002_0005__2021-10-02-13-47-42__north_west/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/A02028_0002_0005__2021-10-02-13-47-42__north_west/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/A02028_0002_0005__2021-10-02-13-47-42__north_west/reconstruction.json"
             }
           }
         }
@@ -52567,6 +54586,37 @@
               "wrist_pose_rotation_mean_deg": 8.091895432539388
             },
             "customEvaluatedFrames": 71
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 17.243709415197372,
+              "CD_cm2": 1.2096750701657695,
+              "CD_h_cm2": 33.57440011790435,
+              "F5_percent": 25.522316084205627,
+              "F10_percent": 88.10717008867991
+            },
+            "evaluatedFrames": 14,
+            "customValues": {
+              "add_aligned_mean_cm": 2.900728833507484,
+              "obj_rel_mean_cm": 2.0505531867378783,
+              "cd_h_mean_cm": 5.643545976826842,
+              "object_amodal_mean_iou": 0.7958233574746361,
+              "hand_amodal_mean_iou": 0.6567102192153393,
+              "wrist_pose_translation_mean_mm": 90.4081416600187,
+              "wrist_pose_rotation_mean_deg": 8.52650065825019
+            },
+            "customEvaluatedFrames": 71
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -52665,6 +54715,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/A16013_0002_0005__2021-10-03-16-23-27__north_west/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/A16013_0002_0005__2021-10-03-16-23-27__north_west/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/A16013_0002_0005__2021-10-03-16-23-27__north_west/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/A16013_0002_0005__2021-10-03-16-23-27__north_west/reconstruction.json"
             }
           }
         }
@@ -52923,6 +54990,37 @@
               "wrist_pose_rotation_mean_deg": 11.907107256352901
             },
             "customEvaluatedFrames": 64
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 20.263290032744408,
+              "CD_cm2": 1.1576186411676792,
+              "CD_h_cm2": 10.762577227636077,
+              "F5_percent": 33.29084691506124,
+              "F10_percent": 82.12524248608625
+            },
+            "evaluatedFrames": 13,
+            "customValues": {
+              "add_aligned_mean_cm": 0.9798024808987975,
+              "obj_rel_mean_cm": 0.7453147294757992,
+              "cd_h_mean_cm": 4.201095513999462,
+              "object_amodal_mean_iou": 0.9188766200095415,
+              "hand_amodal_mean_iou": 0.6714461101219058,
+              "wrist_pose_translation_mean_mm": 46.578042685985565,
+              "wrist_pose_rotation_mean_deg": 11.2911257147789
+            },
+            "customEvaluatedFrames": 64
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -53021,6 +55119,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/C10001_0002_0003__2021-09-28-18-20-41__south_west/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/C10001_0002_0003__2021-09-28-18-20-41__south_west/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/C10001_0002_0003__2021-09-28-18-20-41__south_west/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/C10001_0002_0003__2021-09-28-18-20-41__south_west/reconstruction.json"
             }
           }
         }
@@ -53279,6 +55394,37 @@
               "wrist_pose_rotation_mean_deg": 11.627857865709247
             },
             "customEvaluatedFrames": 66
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 18.10344308614731,
+              "CD_cm2": 3.050775067032662,
+              "CD_h_cm2": 28.35628985146065,
+              "F5_percent": 24.64511397467133,
+              "F10_percent": 54.527112453283934
+            },
+            "evaluatedFrames": 14,
+            "customValues": {
+              "add_aligned_mean_cm": 1.4488418806682934,
+              "obj_rel_mean_cm": 0.9298964177177718,
+              "cd_h_mean_cm": 6.309587063211383,
+              "object_amodal_mean_iou": 0.9216984420111685,
+              "hand_amodal_mean_iou": 0.7290283527338144,
+              "wrist_pose_translation_mean_mm": 65.77505429585774,
+              "wrist_pose_rotation_mean_deg": 11.865039464199182
+            },
+            "customEvaluatedFrames": 66
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -53377,6 +55523,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/C12001_0003_0005__2021-10-03-16-31-50__south_west/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/C12001_0003_0005__2021-10-03-16-31-50__south_west/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/C12001_0003_0005__2021-10-03-16-31-50__south_west/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/C12001_0003_0005__2021-10-03-16-31-50__south_west/reconstruction.json"
             }
           }
         }
@@ -53635,6 +55798,37 @@
               "wrist_pose_rotation_mean_deg": 18.21352238441581
             },
             "customEvaluatedFrames": 67
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 15.09611215442419,
+              "CD_cm2": 4.213783279642187,
+              "CD_h_cm2": 42.33893377300243,
+              "F5_percent": 38.530592818316606,
+              "F10_percent": 67.01644790854637
+            },
+            "evaluatedFrames": 13,
+            "customValues": {
+              "add_aligned_mean_cm": 2.079783823952746,
+              "obj_rel_mean_cm": 2.2715518338866816,
+              "cd_h_mean_cm": 7.7598664155646935,
+              "object_amodal_mean_iou": 0.8328054351593132,
+              "hand_amodal_mean_iou": 0.7210858126184834,
+              "wrist_pose_translation_mean_mm": 89.69303427169572,
+              "wrist_pose_rotation_mean_deg": 18.284747308759545
+            },
+            "customEvaluatedFrames": 67
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -53733,6 +55927,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/C13001_0001_0006__2021-10-03-16-27-54__south_east/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/C13001_0001_0006__2021-10-03-16-27-54__south_east/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/C13001_0001_0006__2021-10-03-16-27-54__south_east/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/C13001_0001_0006__2021-10-03-16-27-54__south_east/reconstruction.json"
             }
           }
         }
@@ -53991,6 +56202,37 @@
               "wrist_pose_rotation_mean_deg": 10.909312200546264
             },
             "customEvaluatedFrames": 85
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 21.957164630293846,
+              "CD_cm2": 1.6251605774974802,
+              "CD_h_cm2": 188.57773898589042,
+              "F5_percent": 33.733356545120365,
+              "F10_percent": 71.91702840218113
+            },
+            "evaluatedFrames": 17,
+            "customValues": {
+              "add_aligned_mean_cm": 2.1755106056437774,
+              "obj_rel_mean_cm": 3.276681927866732,
+              "cd_h_mean_cm": 17.214625611024744,
+              "object_amodal_mean_iou": 0.7902246814221143,
+              "hand_amodal_mean_iou": 0.7941920196308809,
+              "wrist_pose_translation_mean_mm": 39.568260147992305,
+              "wrist_pose_rotation_mean_deg": 10.338043428869808
+            },
+            "customEvaluatedFrames": 85
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -54089,6 +56331,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/C14001_0002_0007__2021-10-03-14-28-39__south_east/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/C14001_0002_0007__2021-10-03-14-28-39__south_east/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/C14001_0002_0007__2021-10-03-14-28-39__south_east/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/C14001_0002_0007__2021-10-03-14-28-39__south_east/reconstruction.json"
             }
           }
         }
@@ -54347,6 +56606,37 @@
               "wrist_pose_rotation_mean_deg": 14.262530941433377
             },
             "customEvaluatedFrames": 90
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 22.82680571079254,
+              "CD_cm2": 1.7469638632696824,
+              "CD_h_cm2": 38.49847856314866,
+              "F5_percent": 42.75393564835486,
+              "F10_percent": 71.10348047600318
+            },
+            "evaluatedFrames": 18,
+            "customValues": {
+              "add_aligned_mean_cm": 1.7292149557007683,
+              "obj_rel_mean_cm": 0.6723581208177748,
+              "cd_h_mean_cm": 10.12438563770718,
+              "object_amodal_mean_iou": 0.8657390011681451,
+              "hand_amodal_mean_iou": 0.6898607366614872,
+              "wrist_pose_translation_mean_mm": 53.64214384290907,
+              "wrist_pose_rotation_mean_deg": 13.957519393497043
+            },
+            "customEvaluatedFrames": 90
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -54445,6 +56735,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/C22001_0001_0010__2021-10-04-15-17-39__north_east/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/C22001_0001_0010__2021-10-04-15-17-39__north_east/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/C22001_0001_0010__2021-10-04-15-17-39__north_east/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/C22001_0001_0010__2021-10-04-15-17-39__north_east/reconstruction.json"
             }
           }
         }
@@ -54703,6 +57010,37 @@
               "wrist_pose_rotation_mean_deg": 13.367183679821848
             },
             "customEvaluatedFrames": 87
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 14.169775880873203,
+              "CD_cm2": 0.6705130273984476,
+              "CD_h_cm2": 46.268834047224516,
+              "F5_percent": 70.03020703424025,
+              "F10_percent": 93.08841833937781
+            },
+            "evaluatedFrames": 17,
+            "customValues": {
+              "add_aligned_mean_cm": 3.3897373402255706,
+              "obj_rel_mean_cm": 6.582718783263983,
+              "cd_h_mean_cm": 8.117132504781088,
+              "object_amodal_mean_iou": 0.7367763868693648,
+              "hand_amodal_mean_iou": 0.7080337644993574,
+              "wrist_pose_translation_mean_mm": 40.355569028306284,
+              "wrist_pose_rotation_mean_deg": 13.344196001688639
+            },
+            "customEvaluatedFrames": 87
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -54801,6 +57139,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/C35001_0001_0002__2021-10-09-13-16-38__north_west/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/C35001_0001_0002__2021-10-09-13-16-38__north_west/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/C35001_0001_0002__2021-10-09-13-16-38__north_west/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/C35001_0001_0002__2021-10-09-13-16-38__north_west/reconstruction.json"
             }
           }
         }
@@ -55059,6 +57414,37 @@
               "wrist_pose_rotation_mean_deg": 5.796566624608305
             },
             "customEvaluatedFrames": 72
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 10.958806611597538,
+              "CD_cm2": 0.46529218891183777,
+              "CD_h_cm2": 23.824300611427834,
+              "F5_percent": 76.06964013528163,
+              "F10_percent": 94.73150890335806
+            },
+            "evaluatedFrames": 14,
+            "customValues": {
+              "add_aligned_mean_cm": 0.7695929172138373,
+              "obj_rel_mean_cm": 0.9710974846130342,
+              "cd_h_mean_cm": 5.139768891864353,
+              "object_amodal_mean_iou": 0.7599146884555618,
+              "hand_amodal_mean_iou": 0.7708978255589803,
+              "wrist_pose_translation_mean_mm": 25.686787552303738,
+              "wrist_pose_rotation_mean_deg": 6.564277933703528
+            },
+            "customEvaluatedFrames": 72
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -55157,6 +57543,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/O02001_0003_0005__2021-10-02-14-12-34__south_east/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/O02001_0003_0005__2021-10-02-14-12-34__south_east/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/O02001_0003_0005__2021-10-02-14-12-34__south_east/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/O02001_0003_0005__2021-10-02-14-12-34__south_east/reconstruction.json"
             }
           }
         }
@@ -55415,6 +57818,37 @@
               "wrist_pose_rotation_mean_deg": 14.466983726059182
             },
             "customEvaluatedFrames": 69
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 22.74683304131031,
+              "CD_cm2": 0.6142273296603298,
+              "CD_h_cm2": 76.81079674806928,
+              "F5_percent": 56.6428603406538,
+              "F10_percent": 95.78400669252574
+            },
+            "evaluatedFrames": 14,
+            "customValues": {
+              "add_aligned_mean_cm": 0.9752009424610414,
+              "obj_rel_mean_cm": 2.060938389521599,
+              "cd_h_mean_cm": 6.432070034137671,
+              "object_amodal_mean_iou": 0.8319257972896963,
+              "hand_amodal_mean_iou": 0.6792120916256006,
+              "wrist_pose_translation_mean_mm": 46.12766755145529,
+              "wrist_pose_rotation_mean_deg": 15.345673747684645
+            },
+            "customEvaluatedFrames": 69
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -55513,6 +57947,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/O03003_0003_0008__2021-10-03-14-22-50__south_east/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/O03003_0003_0008__2021-10-03-14-22-50__south_east/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/O03003_0003_0008__2021-10-03-14-22-50__south_east/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/O03003_0003_0008__2021-10-03-14-22-50__south_east/reconstruction.json"
             }
           }
         }
@@ -55771,6 +58222,37 @@
               "wrist_pose_rotation_mean_deg": 11.119575950834486
             },
             "customEvaluatedFrames": 81
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 15.942627564072609,
+              "CD_cm2": 0.5061891736392226,
+              "CD_h_cm2": 6.109327464007332,
+              "F5_percent": 66.37196734587113,
+              "F10_percent": 95.60629680724928
+            },
+            "evaluatedFrames": 16,
+            "customValues": {
+              "add_aligned_mean_cm": 1.3109065691630046,
+              "obj_rel_mean_cm": 1.8754939998077647,
+              "cd_h_mean_cm": 3.5035103780251964,
+              "object_amodal_mean_iou": 0.77052351170116,
+              "hand_amodal_mean_iou": 0.7021391406471347,
+              "wrist_pose_translation_mean_mm": 31.263315153710636,
+              "wrist_pose_rotation_mean_deg": 11.668982814859461
+            },
+            "customEvaluatedFrames": 81
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -55869,6 +58351,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/O24001_0001_0009__2021-10-04-15-51-45__south_west/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/O24001_0001_0009__2021-10-04-15-51-45__south_west/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/O24001_0001_0009__2021-10-04-15-51-45__south_west/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/O24001_0001_0009__2021-10-04-15-51-45__south_west/reconstruction.json"
             }
           }
         }
@@ -56127,6 +58626,37 @@
               "wrist_pose_rotation_mean_deg": 12.513125567369059
             },
             "customEvaluatedFrames": 71
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 22.406386211514473,
+              "CD_cm2": 1.0606195933832947,
+              "CD_h_cm2": 15.93630239821938,
+              "F5_percent": 67.92335092694745,
+              "F10_percent": 86.59635335014755
+            },
+            "evaluatedFrames": 14,
+            "customValues": {
+              "add_aligned_mean_cm": 0.7160839228562905,
+              "obj_rel_mean_cm": 0.6834476466481907,
+              "cd_h_mean_cm": 5.266083682087106,
+              "object_amodal_mean_iou": 0.782247115608672,
+              "hand_amodal_mean_iou": 0.8101949767327644,
+              "wrist_pose_translation_mean_mm": 51.44955471200003,
+              "wrist_pose_rotation_mean_deg": 11.088811565452898
+            },
+            "customEvaluatedFrames": 71
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -56225,6 +58755,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/S10006_0002_0001__2021-09-27-19-03-49__south_east/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/S10006_0002_0001__2021-09-27-19-03-49__south_east/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/S10006_0002_0001__2021-09-27-19-03-49__south_east/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/S10006_0002_0001__2021-09-27-19-03-49__south_east/reconstruction.json"
             }
           }
         }
@@ -56483,6 +59030,37 @@
               "wrist_pose_rotation_mean_deg": 7.244523640888841
             },
             "customEvaluatedFrames": 67
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 12.103264220058918,
+              "CD_cm2": 8.219096143204604,
+              "CD_h_cm2": 21.115358703820863,
+              "F5_percent": 10.639545753154007,
+              "F10_percent": 28.99894615036585
+            },
+            "evaluatedFrames": 13,
+            "customValues": {
+              "add_aligned_mean_cm": 2.322370240937418,
+              "obj_rel_mean_cm": 1.1666674019793528,
+              "cd_h_mean_cm": 3.7073903368480168,
+              "object_amodal_mean_iou": 0.8678611490263868,
+              "hand_amodal_mean_iou": 0.7460430113237295,
+              "wrist_pose_translation_mean_mm": 14.900959626952215,
+              "wrist_pose_rotation_mean_deg": 7.926585747234857
+            },
+            "customEvaluatedFrames": 67
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -56581,6 +59159,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/S10009_0003_0002__2021-09-27-21-05-04__north_east/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/S10009_0003_0002__2021-09-27-21-05-04__north_east/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/S10009_0003_0002__2021-09-27-21-05-04__north_east/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/S10009_0003_0002__2021-09-27-21-05-04__north_east/reconstruction.json"
             }
           }
         }
@@ -56839,6 +59434,37 @@
               "wrist_pose_rotation_mean_deg": 12.660215440687242
             },
             "customEvaluatedFrames": 91
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 13.045919127762318,
+              "CD_cm2": 8.261276873904402,
+              "CD_h_cm2": 121.04509703274691,
+              "F5_percent": 12.365562179782136,
+              "F10_percent": 36.49058921204254
+            },
+            "evaluatedFrames": 18,
+            "customValues": {
+              "add_aligned_mean_cm": 2.7418971428504357,
+              "obj_rel_mean_cm": 5.333078417131522,
+              "cd_h_mean_cm": 15.259011069496909,
+              "object_amodal_mean_iou": 0.5704201975898756,
+              "hand_amodal_mean_iou": 0.780469509271475,
+              "wrist_pose_translation_mean_mm": 42.7073474925953,
+              "wrist_pose_rotation_mean_deg": 12.531013917791974
+            },
+            "customEvaluatedFrames": 91
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -56937,6 +59563,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/S10017_0003_0002__2021-09-27-21-42-52__north_east/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/S10017_0003_0002__2021-09-27-21-42-52__north_east/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/S10017_0003_0002__2021-09-27-21-42-52__north_east/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/S10017_0003_0002__2021-09-27-21-42-52__north_east/reconstruction.json"
             }
           }
         }
@@ -57195,6 +59838,37 @@
               "wrist_pose_rotation_mean_deg": 7.958451457645582
             },
             "customEvaluatedFrames": 92
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 12.237591668963432,
+              "CD_cm2": 4.05654645708888,
+              "CD_h_cm2": 146.64350524228195,
+              "F5_percent": 17.01818999448073,
+              "F10_percent": 52.17444697077824
+            },
+            "evaluatedFrames": 19,
+            "customValues": {
+              "add_aligned_mean_cm": 2.2951027414073115,
+              "obj_rel_mean_cm": 3.3068693276522887,
+              "cd_h_mean_cm": 11.264063399770986,
+              "object_amodal_mean_iou": 0.8621444430040277,
+              "hand_amodal_mean_iou": 0.7432628099037253,
+              "wrist_pose_translation_mean_mm": 42.00462774608446,
+              "wrist_pose_rotation_mean_deg": 8.48616163626961
+            },
+            "customEvaluatedFrames": 92
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -57293,6 +59967,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/Y03006_0003_0008__2021-10-03-14-19-09__north_west/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/Y03006_0003_0008__2021-10-03-14-19-09__north_west/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/Y03006_0003_0008__2021-10-03-14-19-09__north_west/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/Y03006_0003_0008__2021-10-03-14-19-09__north_west/reconstruction.json"
             }
           }
         }
@@ -57551,6 +60242,37 @@
               "wrist_pose_rotation_mean_deg": 17.373243022972428
             },
             "customEvaluatedFrames": 71
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 24.712201207876205,
+              "CD_cm2": 0.8699215593222285,
+              "CD_h_cm2": 19.393942844555855,
+              "F5_percent": 53.266321494626936,
+              "F10_percent": 89.31786665378625
+            },
+            "evaluatedFrames": 15,
+            "customValues": {
+              "add_aligned_mean_cm": 1.3191854869815665,
+              "obj_rel_mean_cm": 1.8993704547316026,
+              "cd_h_mean_cm": 5.575775542729337,
+              "object_amodal_mean_iou": 0.8851912886324064,
+              "hand_amodal_mean_iou": 0.6971009018975245,
+              "wrist_pose_translation_mean_mm": 34.58201188100895,
+              "wrist_pose_rotation_mean_deg": 17.284986106442734
+            },
+            "customEvaluatedFrames": 71
           }
         ],
         "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
@@ -57649,6 +60371,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261220-astra-recon20-open90-v1/astra-recon20-old-90-7h-r1-q0031-oakink-test/Y03021_0001_0000__2021-10-03-15-17-19__north_east/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra-recon20-simplified",
+          "label": "Astra 20 Open Reconstruction Simplified Prompt",
+          "color": "#c4a7ff",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261116-oakink-sample20/Y03021_0001_0000__2021-10-03-15-17-19__north_east/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/Y03021_0001_0000__2021-10-03-15-17-19__north_east/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261220-astra-recon20-simplified-v1/astra-recon20-new-90-7h-r1-q0014-oakink-test/Y03021_0001_0000__2021-10-03-15-17-19__north_east/reconstruction.json"
             }
           }
         }
@@ -57905,6 +60644,37 @@
               "hand_amodal_mean_iou": 0.751632823331936,
               "wrist_pose_translation_mean_mm": 40.90586974169757,
               "wrist_pose_rotation_mean_deg": 13.777202557873082
+            },
+            "customEvaluatedFrames": 74
+          },
+          {
+            "baselineId": "astra-recon20-simplified",
+            "label": "Astra 20 Open Reconstruction Simplified Prompt",
+            "color": "#c4a7ff",
+            "source": {
+              "evaluation": "astra-recon20-new-90-7h-r1-q0014-oakink-test",
+              "trainingScore": 90.08551467637476,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v2",
+              "codeSha256": "4cbb60aa577851a95f3472f87c641789e15ccd8546f626cdc9ec770b6178d8cf"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 20.20760253071785,
+              "CD_cm2": 3.0861816227132755,
+              "CD_h_cm2": 98.24917146484287,
+              "F5_percent": 18.319850884970773,
+              "F10_percent": 47.990239764157025
+            },
+            "evaluatedFrames": 15,
+            "customValues": {
+              "add_aligned_mean_cm": 3.011720368991027,
+              "obj_rel_mean_cm": 4.986387718177681,
+              "cd_h_mean_cm": 8.275779437374425,
+              "object_amodal_mean_iou": 0.8364587555060515,
+              "hand_amodal_mean_iou": 0.7401618385637129,
+              "wrist_pose_translation_mean_mm": 44.96932754001102,
+              "wrist_pose_rotation_mean_deg": 12.530969529538542
             },
             "customEvaluatedFrames": 74
           }

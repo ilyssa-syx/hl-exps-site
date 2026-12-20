@@ -24,6 +24,7 @@ DATASETS = {
     "oakink": ("oakink1_sp0_sample20_first_frame_gt_amodal_v1", 20, 1510),
 }
 OPEN90 = ((20, "astra-recon20-old-90-7h-r1", 31, "#fda4af"),)
+SIMPLIFIED = ((20, "astra-recon20-new-90-7h-r1", 14, "#c4a7ff"),)
 VAL115 = (
     ("38-val-v1", "astra-fm38-val-115-14h-r1", 53, "#60a5fa"),
     ("38-val-v2", "astra-fm38-val-v2-115-14h-r1", 61, "#d4e95e"),
@@ -34,6 +35,14 @@ VAL_DATASETS = {
     "oakink": DATASETS["oakink"],
 }
 TIMEOUT = "20200709-subject-01__20200709_142853__836212060125"
+FAILED = {
+    "astra-recon20-new-90-7h-r1-q0014-dexycb-test": {
+        "20200820-subject-03__20200820_143330__836212060125",
+        "20200903-subject-04__20200903_113012__836212060125",
+        "20201015-subject-09__20201015_142940__836212060125",
+    },
+    "astra-recon20-new-90-7h-r1-q0014-ho3d-test": {"BB12", "BB13"},
+}
 OAKINK = ROOT / "configs/OAKINK_REPORT_TEST/examples"
 
 
@@ -87,7 +96,10 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
     custom = read(root / "metrics/summary.json")
     paper = read(root / "metrics/official/summary.json")
     sequences = set(pred["sequence_ids"])
-    missing = {TIMEOUT} if root.name == "astra-fm38-val-115-14h-r1-q0053-dexycb-test" else set()
+    timed_out = {TIMEOUT} if root.name == "astra-fm38-val-115-14h-r1-q0053-dexycb-test" else set()
+    expected_status = {seq: "failed" for seq in FAILED.get(root.name, ())}
+    expected_status.update({seq: "timed_out" for seq in timed_out})
+    missing = set(expected_status)
     # SMu1 has complete geometry and Custom scores, but 4D-HOF failed numerically.
     paper_only = {"SMu1"} if root.name == "astra-recon20-old-90-7h-r1-q0031-ho3d-test" else set()
     successes = count - len(missing)
@@ -95,7 +107,7 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
             or sequences != set(custom["sequence_ids"]) or sequences != set(paper["sequence_ids"])
             or pred["status"] != ("partial" if missing else "complete") or pred["exit_code"] != int(bool(missing))
             or set(pred["sequences"]) != sequences
-            or any(v["status"] != ("timed_out" if k in missing else "complete")
+            or any(v["status"] != expected_status.get(k, "complete")
                    for k, v in pred["sequences"].items())
             or pred["code_sha256"] != candidate["code_sha256"]
             or Path(pred["dataset_root"]).name != name
@@ -133,8 +145,9 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
         rows[seq]["paperFailure"] = "4D-HOF encountered non-finite values."
     for seq in missing:
         if rows[seq]["available"] or "values" in rows[seq] or "customValues" in rows[seq]:
-            raise ValueError(f"Unexpected data for timed-out sequence {seq}")
-        rows[seq]["reason"] = "Inference timed out after 2 hours."
+            raise ValueError(f"Unexpected data for missing sequence {seq}")
+        rows[seq]["reason"] = ("Inference timed out after 2 hours." if seq in timed_out
+                               else "Inference failed. No prediction was produced.")
     if sum(row["frameCount"] for row in rows.values()) != frames or any(
         not row["available"] or not row["customEvaluatedFrames"] or (seq not in paper_only and not row["evaluatedFrames"])
         or None in row["customValues"].values() for seq, row in rows.items() if seq not in missing
@@ -150,10 +163,10 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
     return result
 
 
-def export(archive, assets, val115=False, open90=False):
-    datasets = VAL_DATASETS if val115 else DATASETS
+def export(archive, assets, profile):
+    datasets = VAL_DATASETS if profile == "val115" else DATASETS
     runs, oakink = [], {}
-    candidates = OPEN90 if open90 else VAL115 if val115 else CANDIDATES
+    candidates = {"open90": OPEN90, "simplified": SIMPLIFIED, "val115": VAL115, "fm": CANDIDATES}[profile]
     for size, slug, query, color in candidates:
         training = archive / "runs" / f"run-{slug}"
         state = read(training / "state.json")
@@ -163,9 +176,11 @@ def export(archive, assets, val115=False, open90=False):
             raise ValueError(f"Unexpected best query for {slug}")
         run = {"id": f"astra-fm{size}", "label": f"Astra {size} Recon Open · q{query:04d}",
                "color": color, "score": candidate["score"], "codeSha256": candidate["code_sha256"]}
-        if open90:
+        if profile == "open90":
             run.update(id="astra-recon20-open90", label="Astra 20 Open Reconstruction")
-        if val115:
+        elif profile == "simplified":
+            run.update(id="astra-recon20-simplified", label="Astra 20 Open Reconstruction Simplified Prompt")
+        elif profile == "val115":
             version = size.split("-")[-1].upper()
             run["label"] = f"Astra 38 {version} @115 · q{query:04d}"
         for dataset in datasets:
@@ -181,8 +196,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="Root containing runs/, eval_runs/ and data/")
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--open90", action="store_true", help="Export Astra 20 Open Reconstruction q0031")
-    group.add_argument("--val115", action="store_true", help="Export FM38 Val V1 and V2 @115")
+    parser.set_defaults(profile="fm")
+    group.add_argument("--simplified", dest="profile", action="store_const", const="simplified",
+                       help="Export Astra 20 Open Reconstruction Simplified Prompt q0014")
+    group.add_argument("--open90", dest="profile", action="store_const", const="open90", help="Export Astra 20 Open Reconstruction q0031")
+    group.add_argument("--val115", dest="profile", action="store_const", const="val115", help="Export FM38 Val V1 and V2 @115")
     parser.add_argument("--release", required=True, help="New immutable R2 release directory name")
     parser.add_argument("--asset-root", type=Path, default=ROOT / "r2_assets")
     args = parser.parse_args()
@@ -192,15 +210,16 @@ def main():
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         assets = Path(tmp) / args.release
-        runs, oakink = export(args.archive, assets, args.val115, args.open90)
+        runs, oakink = export(args.archive, assets, args.profile)
         spec = json.dumps({"release": args.release, "runs": runs}, indent=2, allow_nan=False)
         assets.rename(dest)
     OAKINK.mkdir(parents=True, exist_ok=True)
-    for example in ([] if args.val115 or args.open90 else oakink.values()):
+    for example in (oakink.values() if args.profile == "fm" else []):
         (OAKINK / (example["id"] + ".json")).write_text(json.dumps(example, indent=2) + "\n")
-    target = "astra-fm-val115.json" if args.val115 else "astra-fm.json"
-    if args.open90:
-        target = "astra-recon20-open90.json"
+    target = {
+        "fm": "astra-fm.json", "val115": "astra-fm-val115.json",
+        "open90": "astra-recon20-open90.json", "simplified": "astra-recon20-simplified.json",
+    }[args.profile]
     (ROOT / "configs" / target).write_text(spec + "\n")
     print(f"Exported {len(runs)} candidates across {sum(v[1] for v in DATASETS.values())} pages to {dest}")
 

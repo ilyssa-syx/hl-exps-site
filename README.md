@@ -20,7 +20,13 @@ evaluation with non-finite values, so its paper metrics are blank. To regenerate
 `configs/astra-recon20-open90.json`, use `--open90` in place of `--val115`
 in the export command below with a fresh release name.
 
-The five reconstruction rows show Custom v3 means on eligible frames, including
+The sixth row, **Astra 20 Open Reconstruction Simplified Prompt**, uses
+`astra-recon20-new-90-7h-r1` q0014 (90.0855 training points). Inference
+succeeded on 17/20 DexYCB, 16/18 HO3D and 20/20 OakInk sequences. Failed
+sequences have a disabled layer and blank metrics. Use `--simplified`
+with a fresh release name to regenerate `configs/astra-recon20-simplified.json`.
+
+The six reconstruction rows show Custom v3 means on eligible frames, including
 HO3D wrist rotation. Earlier rows retain their scored CD-H and hand IoU
 statistics. The custom frame count covers CD-H. The five paper metrics use
 the official 4D-HOF evaluator and its own eligible frame count. OakInk uses

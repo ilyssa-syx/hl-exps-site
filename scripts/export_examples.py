@@ -307,7 +307,8 @@ def export_collection(collection: dict) -> int:
     val115 = json.loads((ROOT / "configs/astra-fm-val115.json").read_text())
     fm = json.loads((ROOT / "configs/astra-fm.json").read_text())
     open90 = json.loads((ROOT / "configs/astra-recon20-open90.json").read_text())
-    releases = (val115, fm, open90)
+    simplified = json.loads((ROOT / "configs/astra-recon20-simplified.json").read_text())
+    releases = (val115, fm, open90, simplified)
     for group in collection["config_groups"]:
         paths = sorted(group["config_dir"].glob("*.json"))
         if not paths:
