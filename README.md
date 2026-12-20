@@ -26,8 +26,8 @@ succeeded on 17/20 DexYCB, 16/18 HO3D and 20/20 OakInk sequences. Failed
 sequences have a disabled layer and blank metrics. Use `--simplified`
 with a fresh release name to regenerate `configs/astra-recon20-simplified.json`.
 
-DexYCB and HO3D also include **astra 38 recon open mesh prompt** in the
-seventh row. All 38 test sequences have geometry and both sets of scores
+DexYCB, HO3D and OakInk include **astra 38 recon open mesh prompt** in the
+seventh row. All 58 test sequences have geometry and both sets of scores
 from `astra-recon38-amodal-mesh-90-7h-r1` q0031. Use `--mesh` with a fresh
 release name to regenerate `configs/astra-recon38-mesh.json`.
 

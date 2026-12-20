@@ -166,8 +166,6 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
 
 def export(archive, assets, profile):
     datasets = VAL_DATASETS if profile == "val115" else DATASETS
-    if profile == "mesh":
-        datasets = {key: DATASETS[key] for key in ("dexycb", "ho3d")}
     runs, oakink = [], {}
     candidates = {"mesh": MESH, "open90": OPEN90, "simplified": SIMPLIFIED, "val115": VAL115, "fm": CANDIDATES}[profile]
     for size, slug, query, color in candidates:
@@ -203,7 +201,7 @@ def main():
     group = parser.add_mutually_exclusive_group()
     parser.set_defaults(profile="fm")
     group.add_argument("--mesh", dest="profile", action="store_const", const="mesh",
-                       help="Export Astra 38 mesh prompt q0031 on DexYCB and HO3D")
+                       help="Export Astra 38 mesh prompt q0031 on DexYCB, HO3D and OakInk")
     group.add_argument("--simplified", dest="profile", action="store_const", const="simplified",
                        help="Export Astra 20 Open Reconstruction Simplified Prompt q0014")
     group.add_argument("--open90", dest="profile", action="store_const", const="open90", help="Export Astra 20 Open Reconstruction q0031")

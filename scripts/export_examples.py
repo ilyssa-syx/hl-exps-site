@@ -309,7 +309,7 @@ def export_collection(collection: dict) -> int:
     open90 = json.loads((ROOT / "configs/astra-recon20-open90.json").read_text())
     simplified = json.loads((ROOT / "configs/astra-recon20-simplified.json").read_text())
     mesh = json.loads((ROOT / "configs/astra-recon38-mesh.json").read_text())
-    releases = (val115, fm, open90, simplified)
+    releases = (val115, fm, open90, simplified, mesh)
     for group in collection["config_groups"]:
         paths = sorted(group["config_dir"].glob("*.json"))
         if not paths:
@@ -376,7 +376,7 @@ def export_collection(collection: dict) -> int:
             filter_gallery(payload)
             if "reportMetrics" in payload:
                 add_report_layers(payload, astra, "first90Score")
-                add_reconstructions(payload, (*releases, mesh), oakink=False)
+                add_reconstructions(payload, releases, oakink=False)
             elif group.get("oakink_report"):
                 add_reconstructions(payload, releases, oakink=True)
             seen.add(payload["id"])
