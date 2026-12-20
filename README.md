@@ -26,7 +26,12 @@ succeeded on 17/20 DexYCB, 16/18 HO3D and 20/20 OakInk sequences. Failed
 sequences have a disabled layer and blank metrics. Use `--simplified`
 with a fresh release name to regenerate `configs/astra-recon20-simplified.json`.
 
-The six reconstruction rows show Custom v3 means on eligible frames, including
+DexYCB and HO3D also include **astra 38 recon open mesh prompt** in the
+seventh row. All 38 test sequences have geometry and both sets of scores
+from `astra-recon38-amodal-mesh-90-7h-r1` q0031. Use `--mesh` with a fresh
+release name to regenerate `configs/astra-recon38-mesh.json`.
+
+The reconstruction rows show Custom v3 means on eligible frames, including
 HO3D wrist rotation. Earlier rows retain their scored CD-H and hand IoU
 statistics. The custom frame count covers CD-H. The five paper metrics use
 the official 4D-HOF evaluator and its own eligible frame count. OakInk uses

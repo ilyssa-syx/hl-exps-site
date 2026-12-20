@@ -23,6 +23,7 @@ DATASETS = {
     "ho3d": ("ho3d_report_stride5_first_frame_gt_modal", 18, 3590),
     "oakink": ("oakink1_sp0_sample20_first_frame_gt_amodal_v1", 20, 1510),
 }
+MESH = ((38, "astra-recon38-amodal-mesh-90-7h-r1", 31, "#2dd4bf"),)
 OPEN90 = ((20, "astra-recon20-old-90-7h-r1", 31, "#fda4af"),)
 SIMPLIFIED = ((20, "astra-recon20-new-90-7h-r1", 14, "#c4a7ff"),)
 VAL115 = (
@@ -165,8 +166,10 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
 
 def export(archive, assets, profile):
     datasets = VAL_DATASETS if profile == "val115" else DATASETS
+    if profile == "mesh":
+        datasets = {key: DATASETS[key] for key in ("dexycb", "ho3d")}
     runs, oakink = [], {}
-    candidates = {"open90": OPEN90, "simplified": SIMPLIFIED, "val115": VAL115, "fm": CANDIDATES}[profile]
+    candidates = {"mesh": MESH, "open90": OPEN90, "simplified": SIMPLIFIED, "val115": VAL115, "fm": CANDIDATES}[profile]
     for size, slug, query, color in candidates:
         training = archive / "runs" / f"run-{slug}"
         state = read(training / "state.json")
@@ -176,7 +179,9 @@ def export(archive, assets, profile):
             raise ValueError(f"Unexpected best query for {slug}")
         run = {"id": f"astra-fm{size}", "label": f"Astra {size} Recon Open · q{query:04d}",
                "color": color, "score": candidate["score"], "codeSha256": candidate["code_sha256"]}
-        if profile == "open90":
+        if profile == "mesh":
+            run.update(id="astra-recon38-mesh", label="astra 38 recon open mesh prompt")
+        elif profile == "open90":
             run.update(id="astra-recon20-open90", label="Astra 20 Open Reconstruction")
         elif profile == "simplified":
             run.update(id="astra-recon20-simplified", label="Astra 20 Open Reconstruction Simplified Prompt")
@@ -197,6 +202,8 @@ def main():
     parser.add_argument("archive", type=Path, help="Root containing runs/, eval_runs/ and data/")
     group = parser.add_mutually_exclusive_group()
     parser.set_defaults(profile="fm")
+    group.add_argument("--mesh", dest="profile", action="store_const", const="mesh",
+                       help="Export Astra 38 mesh prompt q0031 on DexYCB and HO3D")
     group.add_argument("--simplified", dest="profile", action="store_const", const="simplified",
                        help="Export Astra 20 Open Reconstruction Simplified Prompt q0014")
     group.add_argument("--open90", dest="profile", action="store_const", const="open90", help="Export Astra 20 Open Reconstruction q0031")
@@ -217,11 +224,12 @@ def main():
     for example in (oakink.values() if args.profile == "fm" else []):
         (OAKINK / (example["id"] + ".json")).write_text(json.dumps(example, indent=2) + "\n")
     target = {
+        "mesh": "astra-recon38-mesh.json",
         "fm": "astra-fm.json", "val115": "astra-fm-val115.json",
         "open90": "astra-recon20-open90.json", "simplified": "astra-recon20-simplified.json",
     }[args.profile]
     (ROOT / "configs" / target).write_text(spec + "\n")
-    print(f"Exported {len(runs)} candidates across {sum(v[1] for v in DATASETS.values())} pages to {dest}")
+    print(f"Exported {len(runs)} candidates across {sum(v[1] for k, v in DATASETS.items() if k in runs[0])} pages to {dest}")
 
 
 if __name__ == "__main__":

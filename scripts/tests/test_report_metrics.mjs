@@ -319,3 +319,33 @@ test("simplified prompt q0014 publishes 53 reconstructions and preserves five fa
   }
   assert.deepEqual(counts, { dexycb: 17, ho3d: 16, oakink: 20 });
 });
+
+test("mesh prompt q0031 covers only the 38 DexYCB and HO3D report pages", () => {
+  const { examples } = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
+  const spec = JSON.parse(fs.readFileSync(new URL("configs/astra-recon38-mesh.json", root)));
+  const [run] = spec.runs;
+  const counts = { dexycb: 0, ho3d: 0 };
+  for (const page of examples) {
+    const [prefix, seq] = page.id.split("--");
+    const dataset = prefix.split("-")[0];
+    const rows = page.reportMetrics?.rows.filter((r) => r.baselineId === run.id) ?? [];
+    const layers = page.baselines.filter((b) => b.id === run.id);
+    if (!page.reportMetrics || !(dataset in counts)) {
+      assert.equal(rows.length + layers.length, 0);
+      continue;
+    }
+    assert.equal(rows.length, 1);
+    assert.equal(layers.length, 1);
+    const [row] = rows;
+    assert.equal(row.label, "astra 38 recon open mesh prompt");
+    assert.equal(row.source.evaluation, "astra-recon38-amodal-mesh-90-7h-r1-q0031-" + dataset + "-test");
+    assert.equal(row.source.codeSha256, run.codeSha256);
+    assert.ok([...Object.values(row.values), ...Object.values(row.customValues)].every(Number.isFinite));
+    for (const view of ["overlay2d", "scene3d"]) {
+      assert.equal(layers[0].views[view].reconstruction,
+        `experiments/${spec.release}/${row.source.evaluation}/${seq}/reconstruction.json`);
+    }
+    counts[dataset]++;
+  }
+  assert.deepEqual(counts, { dexycb: 20, ho3d: 18 });
+});
