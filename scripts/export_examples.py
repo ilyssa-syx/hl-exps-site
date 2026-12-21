@@ -130,7 +130,7 @@ COLLECTIONS = (
             "description": "Explore self-recorded interactions, compare Astra V1 and V2 on 58 test and 38 training sequences, or browse earlier experiments.",
             "sampleRoot": "samples",
             "sections": [
-                {"dataset": "RealSense", "split": "0529", "title": "RealSense · Self-recorded interactions", "anchor": "realsense"},
+                {"dataset": "RealSense", "title": "RealSense · Self-recorded interactions", "anchor": "realsense"},
                 {"dataset": "DexYCB", "split": "train", "title": "dexycb-train · visible error cases"},
                 {"dataset": "DexYCB", "split": "validation", "title": "dexycb-validation · visible error cases"},
                 {"dataset": "DexYCB", "split": "test", "title": "dexycb-test"},

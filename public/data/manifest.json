@@ -8,7 +8,6 @@
     "sections": [
       {
         "dataset": "RealSense",
-        "split": "0529",
         "title": "RealSense \u00b7 Self-recorded interactions",
         "anchor": "realsense"
       },
@@ -130,6 +129,38 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261221-astra-realsense-v1/pen/reconstruction.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "id": "realsense-0609-fork",
+      "label": "Fork",
+      "dataset": "RealSense",
+      "split": "0609",
+      "fps": 60,
+      "frameCount": 1200,
+      "objectName": "Fork",
+      "description": "20 seconds of single-camera RGB video. The fork is tracked in all 1,200 frames. The right hand is tracked from frame 74 through 1158.",
+      "hideMetrics": true,
+      "directReconstruction": true,
+      "baselines": [
+        {
+          "id": "astra-direct",
+          "label": "Astra 6.3",
+          "color": "#36cabe",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261221-astra-realsense-v1/0609-fork/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261221-astra-realsense-v1/0609-fork/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261221-astra-realsense-v1/0609-fork/reconstruction.json"
             }
           }
         }
