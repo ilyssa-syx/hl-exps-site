@@ -196,7 +196,7 @@ test("the 20 OakInk reports stay separate from the 11 GT-texture examples", () =
     assert.equal(report.frameCount, page.frameCount);
     assert.deepEqual(report.baselines[0].views.overlay2d.rgb, page.baselines[0].views.overlay2d.rgb);
   }
-  assert.ok(reports.every((e) => e.baselines.length === 8 && e.reportMetrics.rows.length === 8));
+  assert.ok(reports.every((e) => e.baselines.length === 9 && e.reportMetrics.rows.length === 9));
 });
 
 test("Val @115 reports retain V1 timeout and all 115 valid reconstructions", () => {
@@ -320,9 +320,10 @@ test("simplified prompt q0014 publishes 53 reconstructions and preserves five fa
   assert.deepEqual(counts, { dexycb: 17, ho3d: 16, oakink: 20 });
 });
 
-for (const [id, label, scorer, query, index] of [
+for (const [id, label, runSuffix, query, index] of [
   ["astra-recon38-mesh", "astra 38 recon open mesh prompt", "90", "q0031", 6],
   ["astra-recon38-mesh-cd", "astra 38 recon open mesh prompt + object CD 108/140", "cd-108", "q0024", 7],
+  ["astra-recon38-mesh-val-cd", "astra 38 recon open mesh prompt + val + object CD 108/140", "val-cd-108", "q0023", 8],
 ]) {
   test(`mesh prompt ${query} covers all 58 report pages`, () => {
     const { examples } = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
@@ -344,7 +345,7 @@ for (const [id, label, scorer, query, index] of [
       const [row] = rows;
       assert.equal(row.label, label);
       assert.equal(page.reportMetrics.rows[index].baselineId, id);
-      assert.equal(row.source.evaluation, `astra-recon38-amodal-mesh-${scorer}-7h-r1-${query}-${dataset}-test`);
+      assert.equal(row.source.evaluation, `astra-recon38-amodal-mesh-${runSuffix}-7h-r1-${query}-${dataset}-test`);
       assert.equal(row.source.codeSha256, run.codeSha256);
       assert.ok([...Object.values(row.values), ...Object.values(row.customValues)].every(Number.isFinite));
       for (const view of ["overlay2d", "scene3d"]) {

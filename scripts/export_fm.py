@@ -23,6 +23,7 @@ DATASETS = {
     "ho3d": ("ho3d_report_stride5_first_frame_gt_modal", 18, 3590),
     "oakink": ("oakink1_sp0_sample20_first_frame_gt_amodal_v1", 20, 1510),
 }
+MESH_VAL_CD = ((38, "astra-recon38-amodal-mesh-val-cd-108-7h-r1", 23, "#fbbf24"),)
 MESH_CD = ((38, "astra-recon38-amodal-mesh-cd-108-7h-r1", 24, "#f472b6"),)
 MESH = ((38, "astra-recon38-amodal-mesh-90-7h-r1", 31, "#2dd4bf"),)
 OPEN90 = ((20, "astra-recon20-old-90-7h-r1", 31, "#fda4af"),)
@@ -168,7 +169,10 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
 def export(archive, assets, profile):
     datasets = VAL_DATASETS if profile == "val115" else DATASETS
     runs, oakink = [], {}
-    candidates = {"mesh_cd": MESH_CD, "mesh": MESH, "open90": OPEN90, "simplified": SIMPLIFIED, "val115": VAL115, "fm": CANDIDATES}[profile]
+    candidates = {
+        "mesh_val_cd": MESH_VAL_CD, "mesh_cd": MESH_CD, "mesh": MESH,
+        "open90": OPEN90, "simplified": SIMPLIFIED, "val115": VAL115, "fm": CANDIDATES,
+    }[profile]
     for size, slug, query, color in candidates:
         training = archive / "runs" / f"run-{slug}"
         state = read(training / "state.json")
@@ -182,6 +186,9 @@ def export(archive, assets, profile):
             run.update(id="astra-recon38-mesh", label="astra 38 recon open mesh prompt")
         elif profile == "mesh_cd":
             run.update(id="astra-recon38-mesh-cd", label="astra 38 recon open mesh prompt + object CD 108/140")
+        elif profile == "mesh_val_cd":
+            run.update(id="astra-recon38-mesh-val-cd",
+                       label="astra 38 recon open mesh prompt + val + object CD 108/140")
         elif profile == "open90":
             run.update(id="astra-recon20-open90", label="Astra 20 Open Reconstruction")
         elif profile == "simplified":
@@ -203,6 +210,8 @@ def main():
     parser.add_argument("archive", type=Path, help="Root containing runs/, eval_runs/ and data/")
     group = parser.add_mutually_exclusive_group()
     parser.set_defaults(profile="fm")
+    group.add_argument("--mesh-val-cd", dest="profile", action="store_const", const="mesh_val_cd",
+                       help="Export Astra 38 q0023 with Open Mesh, validation and Object CD on all three reports")
     group.add_argument("--mesh-cd", dest="profile", action="store_const", const="mesh_cd",
                        help="Export Astra 38 mesh prompt with Object CD q0024 on all three reports")
     group.add_argument("--mesh", dest="profile", action="store_const", const="mesh",
@@ -227,6 +236,7 @@ def main():
     for example in (oakink.values() if args.profile == "fm" else []):
         (OAKINK / (example["id"] + ".json")).write_text(json.dumps(example, indent=2) + "\n")
     target = {
+        "mesh_val_cd": "astra-recon38-mesh-val-cd.json",
         "mesh_cd": "astra-recon38-mesh-cd.json",
         "mesh": "astra-recon38-mesh.json",
         "fm": "astra-fm.json", "val115": "astra-fm-val115.json",
