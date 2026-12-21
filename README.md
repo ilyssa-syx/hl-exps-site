@@ -9,35 +9,34 @@ pages. The first two metric rows compare **Astra 38 V1 @115 · q0053** with
 **Astra 38 V2 @115 · q0061**. Both use amodal first-frame masks. V1 timed out
 on DexYCB `20200709-subject-01__20200709_142853__836212060125`, so its
 layer is disabled and its metrics are blank there. The other 57 sequences
-have both overlays and 3D meshes. Astra 20 q0048 and Astra 38 q0014 remain
-available below them. The separate 11-sequence OakInk
+have both overlays and 3D meshes. Astra 38 q0014 follows in the third row. The separate 11-sequence OakInk
 GT-texture comparison retains its original URLs.
 
-The fifth row, **Astra 20 Open Reconstruction**, uses the old prompt and
+The fourth row, **Astra 20 Open Reconstruction**, uses the old prompt and
 checkpoint q0031 from `astra-recon20-old-90-7h-r1` (90.4003 training points).
 All 58 sequences have geometry and Custom scores. HO3D SMu1 failed official
 evaluation with non-finite values, so its paper metrics are blank. To regenerate
 `configs/astra-recon20-open90.json`, use `--open90` in place of `--val115`
 in the export command below with a fresh release name.
 
-The sixth row, **Astra 20 Open Reconstruction Simplified Prompt**, uses
+The fifth row, **Astra 20 Open Reconstruction Simplified Prompt**, uses
 `astra-recon20-new-90-7h-r1` q0014 (90.0855 training points). Inference
 succeeded on 17/20 DexYCB, 16/18 HO3D and 20/20 OakInk sequences. Failed
 sequences have a disabled layer and blank metrics. Use `--simplified`
 with a fresh release name to regenerate `configs/astra-recon20-simplified.json`.
 
 DexYCB, HO3D and OakInk include **astra 38 recon open mesh prompt** in the
-seventh row. All 58 test sequences have geometry and both sets of scores
+sixth row. All 58 test sequences have geometry and both sets of scores
 from `astra-recon38-amodal-mesh-90-7h-r1` q0031. Use `--mesh` with a fresh
 release name to regenerate `configs/astra-recon38-mesh.json`.
 
-The eighth row, **astra 38 recon open mesh prompt + object CD 108/140**,
+The seventh row, **astra 38 recon open mesh prompt + object CD 108/140**,
 uses `astra-recon38-amodal-mesh-cd-108-7h-r1` q0024 (108.0355 training points).
 Object CD contributes up to 20 of the 140 points. All 58 sequences have
 geometry and both sets of scores. Use `--mesh-cd` with a fresh release
 name to regenerate `configs/astra-recon38-mesh-cd.json`.
 
-The ninth row, **astra 38 recon open mesh prompt + val + object CD 108/140**,
+The eighth row, **astra 38 recon open mesh prompt + val + object CD 108/140**,
 uses `astra-recon38-amodal-mesh-val-cd-108-7h-r1` q0023 (108.0979 training points).
 The prompt asks the agent to hold out examples from the training set during
 development. The scorer still evaluates all 38 training sequences. All 58 test

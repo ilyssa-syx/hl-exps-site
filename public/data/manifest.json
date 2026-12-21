@@ -16048,23 +16048,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200709-subject-01__20200709_141754__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200709-subject-01__20200709_141754__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200709-subject-01__20200709_141754__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -16588,37 +16571,6 @@
             "customEvaluatedFrames": 63
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 6.2367175705730915,
-              "CD_cm2": 0.7841007701382914,
-              "CD_h_cm2": 5.356311186712801,
-              "F5_percent": 41.287003102410324,
-              "F10_percent": 89.45291512994208
-            },
-            "evaluatedFrames": 13,
-            "customValues": {
-              "add_aligned_mean_cm": 0.7597111256586181,
-              "obj_rel_mean_cm": 0.8640459203751574,
-              "cd_h_mean_cm": 2.548861785540505,
-              "object_amodal_mean_iou": 0.8995512856377496,
-              "hand_amodal_mean_iou": 0.8020131323072646,
-              "wrist_pose_translation_mean_mm": 26.16411286308652,
-              "wrist_pose_rotation_mean_deg": 5.352681606534928
-            },
-            "customEvaluatedFrames": 63
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -17130,23 +17082,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-dexycb-test/20200709-subject-01__20200709_142853__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200709-subject-01__20200709_142853__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200709-subject-01__20200709_142853__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200709-subject-01__20200709_142853__836212060125/reconstruction.json"
             }
           }
         },
@@ -17677,37 +17612,6 @@
               "hand_amodal_mean_iou": 0.679925871651564,
               "wrist_pose_translation_mean_mm": 27.35830566064635,
               "wrist_pose_rotation_mean_deg": 6.032441032466604
-            },
-            "customEvaluatedFrames": 67
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 8.954837918281555,
-              "CD_cm2": 0.0837296162125778,
-              "CD_h_cm2": 30.709107562527993,
-              "F5_percent": 99.99999500000027,
-              "F10_percent": 99.99999500000027
-            },
-            "evaluatedFrames": 14,
-            "customValues": {
-              "add_aligned_mean_cm": 0.39168429294148005,
-              "obj_rel_mean_cm": 0.6963491558467281,
-              "cd_h_mean_cm": 3.314060571478374,
-              "object_amodal_mean_iou": 0.9436141808290739,
-              "hand_amodal_mean_iou": 0.7204465470207271,
-              "wrist_pose_translation_mean_mm": 29.517585612055083,
-              "wrist_pose_rotation_mean_deg": 9.424633086617312
             },
             "customEvaluatedFrames": 67
           },
@@ -18252,23 +18156,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200813-subject-02__20200813_153453__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200813-subject-02__20200813_153453__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200813-subject-02__20200813_153453__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -18788,37 +18675,6 @@
               "hand_amodal_mean_iou": 0.811078762014707,
               "wrist_pose_translation_mean_mm": 21.70810517999861,
               "wrist_pose_rotation_mean_deg": 5.817123086916076
-            },
-            "customEvaluatedFrames": 72
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 7.219149731099606,
-              "CD_cm2": 0.8646412535221537,
-              "CD_h_cm2": 9.498474057165971,
-              "F5_percent": 55.40581136342691,
-              "F10_percent": 89.37408858850245
-            },
-            "evaluatedFrames": 15,
-            "customValues": {
-              "add_aligned_mean_cm": 1.3538206186559465,
-              "obj_rel_mean_cm": 5.027060140593266,
-              "cd_h_mean_cm": 2.814925299750434,
-              "object_amodal_mean_iou": 0.8659755968385272,
-              "hand_amodal_mean_iou": 0.8365039957894219,
-              "wrist_pose_translation_mean_mm": 15.383208162254757,
-              "wrist_pose_rotation_mean_deg": 6.5105818874306145
             },
             "customEvaluatedFrames": 72
           },
@@ -19355,23 +19211,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200813-subject-02__20200813_154204__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200813-subject-02__20200813_154204__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200813-subject-02__20200813_154204__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -19891,37 +19730,6 @@
               "hand_amodal_mean_iou": 0.8490408261617025,
               "wrist_pose_translation_mean_mm": 17.446285049120586,
               "wrist_pose_rotation_mean_deg": 3.5288240796782904
-            },
-            "customEvaluatedFrames": 72
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 6.3185798935592175,
-              "CD_cm2": 0.14015046126920666,
-              "CD_h_cm2": 19.552069550468325,
-              "F5_percent": 96.53538394468765,
-              "F10_percent": 99.88726557137605
-            },
-            "evaluatedFrames": 15,
-            "customValues": {
-              "add_aligned_mean_cm": 0.8352639579938518,
-              "obj_rel_mean_cm": 1.4124025377169462,
-              "cd_h_mean_cm": 2.6305712776051626,
-              "object_amodal_mean_iou": 0.899310388498836,
-              "hand_amodal_mean_iou": 0.8590619323982133,
-              "wrist_pose_translation_mean_mm": 19.245305240154266,
-              "wrist_pose_rotation_mean_deg": 4.473473330338796
             },
             "customEvaluatedFrames": 72
           },
@@ -20458,23 +20266,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200820-subject-03__20200820_141856__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200820-subject-03__20200820_141856__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200820-subject-03__20200820_141856__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -20994,37 +20785,6 @@
               "hand_amodal_mean_iou": 0.8332216417978681,
               "wrist_pose_translation_mean_mm": 11.262411700354683,
               "wrist_pose_rotation_mean_deg": 4.998781892988417
-            },
-            "customEvaluatedFrames": 63
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 7.926602847874165,
-              "CD_cm2": 2.5856983595341756,
-              "CD_h_cm2": 85.31148231436006,
-              "F5_percent": 20.4221845410511,
-              "F10_percent": 61.02940379804669
-            },
-            "evaluatedFrames": 13,
-            "customValues": {
-              "add_aligned_mean_cm": 5.603685264786084,
-              "obj_rel_mean_cm": 6.725697892888541,
-              "cd_h_mean_cm": 8.39829360871088,
-              "object_amodal_mean_iou": 0.6664326774577299,
-              "hand_amodal_mean_iou": 0.8030500960728478,
-              "wrist_pose_translation_mean_mm": 15.730293304201156,
-              "wrist_pose_rotation_mean_deg": 7.502874145432124
             },
             "customEvaluatedFrames": 63
           },
@@ -21561,23 +21321,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200820-subject-03__20200820_143330__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200820-subject-03__20200820_143330__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200820-subject-03__20200820_143330__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -22080,37 +21823,6 @@
               "hand_amodal_mean_iou": 0.8989639751246719,
               "wrist_pose_translation_mean_mm": 17.01599683917937,
               "wrist_pose_rotation_mean_deg": 4.882896356895322
-            },
-            "customEvaluatedFrames": 61
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 7.7309515327215195,
-              "CD_cm2": 0.7726080047090387,
-              "CD_h_cm2": 1.546040564709953,
-              "F5_percent": 68.07317937553005,
-              "F10_percent": 86.77940919567786
-            },
-            "evaluatedFrames": 12,
-            "customValues": {
-              "add_aligned_mean_cm": 0.5631533301359898,
-              "obj_rel_mean_cm": 1.6025325063080207,
-              "cd_h_mean_cm": 1.4037268239943708,
-              "object_amodal_mean_iou": 0.8311932570225483,
-              "hand_amodal_mean_iou": 0.886333062023413,
-              "wrist_pose_translation_mean_mm": 6.956137563361496,
-              "wrist_pose_rotation_mean_deg": 5.9404171255768325
             },
             "customEvaluatedFrames": 61
           },
@@ -22662,23 +22374,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200903-subject-04__20200903_103554__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200903-subject-04__20200903_103554__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200903-subject-04__20200903_103554__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -23198,37 +22893,6 @@
               "hand_amodal_mean_iou": 0.8087800096292965,
               "wrist_pose_translation_mean_mm": 20.213106139761503,
               "wrist_pose_rotation_mean_deg": 3.152722263922457
-            },
-            "customEvaluatedFrames": 61
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 5.5764904245734215,
-              "CD_cm2": 0.6702555893088704,
-              "CD_h_cm2": 2.5641846574007245,
-              "F5_percent": 62.0171300762538,
-              "F10_percent": 90.45240008968504
-            },
-            "evaluatedFrames": 12,
-            "customValues": {
-              "add_aligned_mean_cm": 0.6175080755272427,
-              "obj_rel_mean_cm": 0.7018652337105715,
-              "cd_h_mean_cm": 1.752805956074449,
-              "object_amodal_mean_iou": 0.9352647646053417,
-              "hand_amodal_mean_iou": 0.8149530408812351,
-              "wrist_pose_translation_mean_mm": 10.359515600517147,
-              "wrist_pose_rotation_mean_deg": 5.799236162764127
             },
             "customEvaluatedFrames": 61
           },
@@ -23765,23 +23429,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200903-subject-04__20200903_113012__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200903-subject-04__20200903_113012__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200903-subject-04__20200903_113012__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -24284,37 +23931,6 @@
               "hand_amodal_mean_iou": 0.8072706168348139,
               "wrist_pose_translation_mean_mm": 19.118307148326526,
               "wrist_pose_rotation_mean_deg": 5.378748120502992
-            },
-            "customEvaluatedFrames": 55
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 8.602329529821873,
-              "CD_cm2": 0.20691125012430261,
-              "CD_h_cm2": 2.7344697675569023,
-              "F5_percent": 87.65064176878714,
-              "F10_percent": 99.99999500000027
-            },
-            "evaluatedFrames": 11,
-            "customValues": {
-              "add_aligned_mean_cm": 0.7709056221776538,
-              "obj_rel_mean_cm": 0.6323655926586378,
-              "cd_h_mean_cm": 1.8267702839591287,
-              "object_amodal_mean_iou": 0.9452681069572767,
-              "hand_amodal_mean_iou": 0.7691959261894226,
-              "wrist_pose_translation_mean_mm": 19.04534026926214,
-              "wrist_pose_rotation_mean_deg": 8.153456904671408
             },
             "customEvaluatedFrames": 55
           },
@@ -24866,23 +24482,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200908-subject-05__20200908_144138__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200908-subject-05__20200908_144138__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200908-subject-05__20200908_144138__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -25402,37 +25001,6 @@
               "hand_amodal_mean_iou": 0.8404375276868306,
               "wrist_pose_translation_mean_mm": 14.444319679623558,
               "wrist_pose_rotation_mean_deg": 3.3611659454920937
-            },
-            "customEvaluatedFrames": 63
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 7.488994859158993,
-              "CD_cm2": 0.18091837634382402,
-              "CD_h_cm2": 4.6087350886193,
-              "F5_percent": 90.46891693999245,
-              "F10_percent": 99.99999500000027
-            },
-            "evaluatedFrames": 13,
-            "customValues": {
-              "add_aligned_mean_cm": 0.4312964363230599,
-              "obj_rel_mean_cm": 0.6169588464036794,
-              "cd_h_mean_cm": 2.5279422203699746,
-              "object_amodal_mean_iou": 0.9144323203298781,
-              "hand_amodal_mean_iou": 0.8026602722349621,
-              "wrist_pose_translation_mean_mm": 17.439019642178973,
-              "wrist_pose_rotation_mean_deg": 5.916544486605932
             },
             "customEvaluatedFrames": 63
           },
@@ -25969,23 +25537,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200908-subject-05__20200908_152416__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200908-subject-05__20200908_152416__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200908-subject-05__20200908_152416__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -26505,37 +26056,6 @@
               "hand_amodal_mean_iou": 0.7645448612385108,
               "wrist_pose_translation_mean_mm": 30.067469518692768,
               "wrist_pose_rotation_mean_deg": 3.593964382273252
-            },
-            "customEvaluatedFrames": 61
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 6.647263187915087,
-              "CD_cm2": 1.436265060834311,
-              "CD_h_cm2": 6.752123673095297,
-              "F5_percent": 55.640149120655714,
-              "F10_percent": 79.47645168529942
-            },
-            "evaluatedFrames": 12,
-            "customValues": {
-              "add_aligned_mean_cm": 0.6735508210129209,
-              "obj_rel_mean_cm": 0.6540252574076745,
-              "cd_h_mean_cm": 2.746498524165544,
-              "object_amodal_mean_iou": 0.8384878353940116,
-              "hand_amodal_mean_iou": 0.7896442276532533,
-              "wrist_pose_translation_mean_mm": 26.466938065700845,
-              "wrist_pose_rotation_mean_deg": 7.053803193764608
             },
             "customEvaluatedFrames": 61
           },
@@ -27072,23 +26592,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200918-subject-06__20200918_113441__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200918-subject-06__20200918_113441__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200918-subject-06__20200918_113441__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -27608,37 +27111,6 @@
               "hand_amodal_mean_iou": 0.8572086918921697,
               "wrist_pose_translation_mean_mm": 16.971423678927952,
               "wrist_pose_rotation_mean_deg": 2.4156782404770927
-            },
-            "customEvaluatedFrames": 63
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 5.196722690016031,
-              "CD_cm2": 4.8050166237082905,
-              "CD_h_cm2": 30.493078738372343,
-              "F5_percent": 17.233283987800498,
-              "F10_percent": 39.53952089166554
-            },
-            "evaluatedFrames": 12,
-            "customValues": {
-              "add_aligned_mean_cm": 1.0796891531428776,
-              "obj_rel_mean_cm": 0.5447632199255367,
-              "cd_h_mean_cm": 6.313133996630472,
-              "object_amodal_mean_iou": 0.9544224263848485,
-              "hand_amodal_mean_iou": 0.8635005023744371,
-              "wrist_pose_translation_mean_mm": 10.896230099693177,
-              "wrist_pose_rotation_mean_deg": 3.654462112320794
             },
             "customEvaluatedFrames": 63
           },
@@ -28175,23 +27647,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200918-subject-06__20200918_114747__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200918-subject-06__20200918_114747__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200918-subject-06__20200918_114747__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -28711,37 +28166,6 @@
               "hand_amodal_mean_iou": 0.8285832429518465,
               "wrist_pose_translation_mean_mm": 9.440349879812022,
               "wrist_pose_rotation_mean_deg": 5.329645425569816
-            },
-            "customEvaluatedFrames": 61
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 5.986432079225779,
-              "CD_cm2": 2.6413525784635876,
-              "CD_h_cm2": 61.90416178431919,
-              "F5_percent": 16.40974331146493,
-              "F10_percent": 51.46794411357478
-            },
-            "evaluatedFrames": 12,
-            "customValues": {
-              "add_aligned_mean_cm": 2.5335043238268957,
-              "obj_rel_mean_cm": 1.940209252530263,
-              "cd_h_mean_cm": 6.854839004454066,
-              "object_amodal_mean_iou": 0.8666052147746086,
-              "hand_amodal_mean_iou": 0.81008373127609,
-              "wrist_pose_translation_mean_mm": 13.715313716012924,
-              "wrist_pose_rotation_mean_deg": 6.015925493396696
             },
             "customEvaluatedFrames": 61
           },
@@ -29278,23 +28702,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200928-subject-07__20200928_144300__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200928-subject-07__20200928_144300__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200928-subject-07__20200928_144300__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -29814,37 +29221,6 @@
               "hand_amodal_mean_iou": 0.8112916428534711,
               "wrist_pose_translation_mean_mm": 18.9252489590254,
               "wrist_pose_rotation_mean_deg": 6.633441708127006
-            },
-            "customEvaluatedFrames": 61
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 8.390252478420734,
-              "CD_cm2": 0.19487494930810909,
-              "CD_h_cm2": 6.860433634297522,
-              "F5_percent": 91.38486010844623,
-              "F10_percent": 99.99999500000027
-            },
-            "evaluatedFrames": 12,
-            "customValues": {
-              "add_aligned_mean_cm": 1.8131101453626477,
-              "obj_rel_mean_cm": 1.9280317988619846,
-              "cd_h_mean_cm": 2.7423463737378353,
-              "object_amodal_mean_iou": 0.8768766643227758,
-              "hand_amodal_mean_iou": 0.7956987414203707,
-              "wrist_pose_translation_mean_mm": 24.10285286043511,
-              "wrist_pose_rotation_mean_deg": 6.811885679354433
             },
             "customEvaluatedFrames": 61
           },
@@ -30381,23 +29757,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200928-subject-07__20200928_153800__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200928-subject-07__20200928_153800__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20200928-subject-07__20200928_153800__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -30917,37 +30276,6 @@
               "hand_amodal_mean_iou": 0.8150584248245739,
               "wrist_pose_translation_mean_mm": 12.665282765372854,
               "wrist_pose_rotation_mean_deg": 4.089928699321434
-            },
-            "customEvaluatedFrames": 61
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 5.895968992263079,
-              "CD_cm2": 1.647051293970465,
-              "CD_h_cm2": 77.56061196850807,
-              "F5_percent": 38.488960478549096,
-              "F10_percent": 74.75452952185071
-            },
-            "evaluatedFrames": 12,
-            "customValues": {
-              "add_aligned_mean_cm": 1.6511835753917694,
-              "obj_rel_mean_cm": 2.8744044972675473,
-              "cd_h_mean_cm": 9.382385113200204,
-              "object_amodal_mean_iou": 0.8657468176550336,
-              "hand_amodal_mean_iou": 0.7984414716235927,
-              "wrist_pose_translation_mean_mm": 25.793307820304495,
-              "wrist_pose_rotation_mean_deg": 5.424197282947477
             },
             "customEvaluatedFrames": 61
           },
@@ -31484,23 +30812,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201002-subject-08__20201002_105558__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20201002-subject-08__20201002_105558__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20201002-subject-08__20201002_105558__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -32020,37 +31331,6 @@
               "hand_amodal_mean_iou": 0.8475799166550071,
               "wrist_pose_translation_mean_mm": 15.943470421483962,
               "wrist_pose_rotation_mean_deg": 4.541493906813153
-            },
-            "customEvaluatedFrames": 59
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 9.049160405993462,
-              "CD_cm2": 0.4583829043755547,
-              "CD_h_cm2": 17.06561162078445,
-              "F5_percent": 61.09010086388884,
-              "F10_percent": 99.85410275230865
-            },
-            "evaluatedFrames": 12,
-            "customValues": {
-              "add_aligned_mean_cm": 0.6005505891265096,
-              "obj_rel_mean_cm": 0.7321569781131685,
-              "cd_h_mean_cm": 3.584316158698777,
-              "object_amodal_mean_iou": 0.9040226372512611,
-              "hand_amodal_mean_iou": 0.8093509451817658,
-              "wrist_pose_translation_mean_mm": 19.017609458858683,
-              "wrist_pose_rotation_mean_deg": 5.532863515918538
             },
             "customEvaluatedFrames": 59
           },
@@ -32587,23 +31867,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201002-subject-08__20201002_110940__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20201002-subject-08__20201002_110940__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20201002-subject-08__20201002_110940__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -33089,37 +32352,6 @@
               "hand_amodal_mean_iou": 0.7512059383473154,
               "wrist_pose_translation_mean_mm": 23.84643323542708,
               "wrist_pose_rotation_mean_deg": 6.2836287910655395
-            },
-            "customEvaluatedFrames": 59
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 10.084454901516438,
-              "CD_cm2": 1.7833498678632016,
-              "CD_h_cm2": 14.018244701744747,
-              "F5_percent": 53.3947713717392,
-              "F10_percent": 82.9644499064698
-            },
-            "evaluatedFrames": 12,
-            "customValues": {
-              "add_aligned_mean_cm": 1.2476639822125435,
-              "obj_rel_mean_cm": 4.52026199962629,
-              "cd_h_mean_cm": 4.118174771131096,
-              "object_amodal_mean_iou": 0.841975507636865,
-              "hand_amodal_mean_iou": 0.6935285779379182,
-              "wrist_pose_translation_mean_mm": 27.995984336077157,
-              "wrist_pose_rotation_mean_deg": 7.519647426524405
             },
             "customEvaluatedFrames": 59
           },
@@ -33684,23 +32916,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201015-subject-09__20201015_142940__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20201015-subject-09__20201015_142940__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20201015-subject-09__20201015_142940__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -34203,37 +33418,6 @@
               "hand_amodal_mean_iou": 0.7840272429827098,
               "wrist_pose_translation_mean_mm": 20.204376401127995,
               "wrist_pose_rotation_mean_deg": 5.479921859663886
-            },
-            "customEvaluatedFrames": 74
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 6.365884095430374,
-              "CD_cm2": 0.7934919022191643,
-              "CD_h_cm2": 8.790540123582486,
-              "F5_percent": 49.63130380442014,
-              "F10_percent": 86.99571243698469
-            },
-            "evaluatedFrames": 15,
-            "customValues": {
-              "add_aligned_mean_cm": 1.161338317233163,
-              "obj_rel_mean_cm": 1.352620650618656,
-              "cd_h_mean_cm": 3.104391484647184,
-              "object_amodal_mean_iou": 0.8818775987302935,
-              "hand_amodal_mean_iou": 0.8392935185819059,
-              "wrist_pose_translation_mean_mm": 12.064930493767196,
-              "wrist_pose_rotation_mean_deg": 5.86768079287297
             },
             "customEvaluatedFrames": 74
           },
@@ -34785,23 +33969,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201015-subject-09__20201015_143700__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20201015-subject-09__20201015_143700__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20201015-subject-09__20201015_143700__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -35321,37 +34488,6 @@
               "hand_amodal_mean_iou": 0.8004329687840229,
               "wrist_pose_translation_mean_mm": 17.776615426347064,
               "wrist_pose_rotation_mean_deg": 5.647589754413914
-            },
-            "customEvaluatedFrames": 74
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 8.576354943215847,
-              "CD_cm2": 1.103997960468802,
-              "CD_h_cm2": 68.73200944379232,
-              "F5_percent": 53.54188459749576,
-              "F10_percent": 83.47208379169139
-            },
-            "evaluatedFrames": 15,
-            "customValues": {
-              "add_aligned_mean_cm": 2.4113467690106987,
-              "obj_rel_mean_cm": 6.782907117260237,
-              "cd_h_mean_cm": 7.923791758112006,
-              "object_amodal_mean_iou": 0.8065910669597419,
-              "hand_amodal_mean_iou": 0.7899592663790729,
-              "wrist_pose_translation_mean_mm": 12.763623044297502,
-              "wrist_pose_rotation_mean_deg": 6.63305072526674
             },
             "customEvaluatedFrames": 74
           },
@@ -35888,23 +35024,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201022-subject-10__20201022_111209__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20201022-subject-10__20201022_111209__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20201022-subject-10__20201022_111209__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -36424,37 +35543,6 @@
               "hand_amodal_mean_iou": 0.8019746956178697,
               "wrist_pose_translation_mean_mm": 16.97021872310315,
               "wrist_pose_rotation_mean_deg": 4.071686106213068
-            },
-            "customEvaluatedFrames": 59
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 5.693578161299229,
-              "CD_cm2": 0.6655399550950266,
-              "CD_h_cm2": 42.96508678416512,
-              "F5_percent": 49.37342996540479,
-              "F10_percent": 94.83649776970478
-            },
-            "evaluatedFrames": 12,
-            "customValues": {
-              "add_aligned_mean_cm": 1.721723275880019,
-              "obj_rel_mean_cm": 2.763414584300284,
-              "cd_h_mean_cm": 7.328145206984827,
-              "object_amodal_mean_iou": 0.9287804439663887,
-              "hand_amodal_mean_iou": 0.8385725970995628,
-              "wrist_pose_translation_mean_mm": 14.616903410119525,
-              "wrist_pose_rotation_mean_deg": 4.624223897012613
             },
             "customEvaluatedFrames": 59
           },
@@ -36991,23 +36079,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201022-subject-10__20201022_111745__836212060125/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20201022-subject-10__20201022_111745__836212060125/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-dexycb-test/20201022-subject-10__20201022_111745__836212060125/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -37527,37 +36598,6 @@
               "hand_amodal_mean_iou": 0.8623309157929331,
               "wrist_pose_translation_mean_mm": 18.417877845044405,
               "wrist_pose_rotation_mean_deg": 4.360169493364838
-            },
-            "customEvaluatedFrames": 53
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-dexycb-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 7.03062117099762,
-              "CD_cm2": 0.12085536348355537,
-              "CD_h_cm2": 46.255197831950035,
-              "F5_percent": 96.74515606327951,
-              "F10_percent": 99.99999500000027
-            },
-            "evaluatedFrames": 11,
-            "customValues": {
-              "add_aligned_mean_cm": 0.6553005907270644,
-              "obj_rel_mean_cm": 0.7610063084571714,
-              "cd_h_mean_cm": 7.768773884143469,
-              "object_amodal_mean_iou": 0.9305468805962138,
-              "hand_amodal_mean_iou": 0.8381336061459668,
-              "wrist_pose_translation_mean_mm": 26.04220940931788,
-              "wrist_pose_rotation_mean_deg": 4.607113676251106
             },
             "customEvaluatedFrames": 53
           },
@@ -38094,23 +37134,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF12/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/ABF12/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/ABF12/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -38583,37 +37606,6 @@
               "hand_amodal_mean_iou": 0.8050473627079738,
               "wrist_pose_translation_mean_mm": 12.689372177874104,
               "wrist_pose_rotation_mean_deg": 2.9073551124736166
-            },
-            "customEvaluatedFrames": 178
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 5.772238131612539,
-              "CD_cm2": 0.34965832080153114,
-              "CD_h_cm2": 15.560716349143446,
-              "F5_percent": 77.44526316955661,
-              "F10_percent": 99.325226847462
-            },
-            "evaluatedFrames": 178,
-            "customValues": {
-              "add_aligned_mean_cm": 1.7147254582201497,
-              "obj_rel_mean_cm": 6.036920706936195,
-              "cd_h_mean_cm": 3.482375997505831,
-              "object_amodal_mean_iou": 0.833529003048211,
-              "hand_amodal_mean_iou": 0.6961236870690678,
-              "wrist_pose_translation_mean_mm": 25.23223695862159,
-              "wrist_pose_rotation_mean_deg": 4.5911211602473525
             },
             "customEvaluatedFrames": 178
           },
@@ -39213,23 +38205,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF14/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/ABF14/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/ABF14/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -39719,37 +38694,6 @@
               "hand_amodal_mean_iou": 0.8366173294822822,
               "wrist_pose_translation_mean_mm": 12.517055019234004,
               "wrist_pose_rotation_mean_deg": 3.784641373190987
-            },
-            "customEvaluatedFrames": 178
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 6.297404877841473,
-              "CD_cm2": 0.27030103015248225,
-              "CD_h_cm2": 231.96318594390357,
-              "F5_percent": 89.42932445633325,
-              "F10_percent": 98.3885663738895
-            },
-            "evaluatedFrames": 178,
-            "customValues": {
-              "add_aligned_mean_cm": 5.0890680173139895,
-              "obj_rel_mean_cm": 8.489357780433645,
-              "cd_h_mean_cm": 10.68086323376452,
-              "object_amodal_mean_iou": 0.7803228044610345,
-              "hand_amodal_mean_iou": 0.763134007038695,
-              "wrist_pose_translation_mean_mm": 15.511382429787282,
-              "wrist_pose_rotation_mean_deg": 4.769314337145077
             },
             "customEvaluatedFrames": 178
           },
@@ -40336,23 +39280,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB12/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/BB12/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/BB12/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -40791,37 +39718,6 @@
               "hand_amodal_mean_iou": 0.8739627326528231,
               "wrist_pose_translation_mean_mm": 12.568691316992044,
               "wrist_pose_rotation_mean_deg": 3.488205731846392
-            },
-            "customEvaluatedFrames": 192
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 9.385685436427593,
-              "CD_cm2": 13.071786267638972,
-              "CD_h_cm2": 657.3242426303697,
-              "F5_percent": 17.929173847296546,
-              "F10_percent": 33.00115502131795
-            },
-            "evaluatedFrames": 192,
-            "customValues": {
-              "add_aligned_mean_cm": 10.102913515021404,
-              "obj_rel_mean_cm": 46.05256515593117,
-              "cd_h_mean_cm": 16.588355638086796,
-              "object_amodal_mean_iou": 0.6438775458373129,
-              "hand_amodal_mean_iou": 0.7796657740448912,
-              "wrist_pose_translation_mean_mm": 21.879712397853535,
-              "wrist_pose_rotation_mean_deg": 7.141503153989713
             },
             "customEvaluatedFrames": 192
           },
@@ -41445,23 +40341,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/BB13/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/BB13/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -41883,37 +40762,6 @@
               "hand_amodal_mean_iou": 0.904115814405183,
               "wrist_pose_translation_mean_mm": 22.833109959959984,
               "wrist_pose_rotation_mean_deg": 3.449876021283368
-            },
-            "customEvaluatedFrames": 192
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 6.5175616182386875,
-              "CD_cm2": 1.8421534651347555,
-              "CD_h_cm2": 35.12639710551435,
-              "F5_percent": 73.2045603078632,
-              "F10_percent": 82.93281057697001
-            },
-            "evaluatedFrames": 192,
-            "customValues": {
-              "add_aligned_mean_cm": 1.822095618583262,
-              "obj_rel_mean_cm": 5.461216605361064,
-              "cd_h_mean_cm": 6.3650970328599215,
-              "object_amodal_mean_iou": 0.6013621039843807,
-              "hand_amodal_mean_iou": 0.8555573148963352,
-              "wrist_pose_translation_mean_mm": 29.120708853006363,
-              "wrist_pose_rotation_mean_deg": 5.9814118550469475
             },
             "customEvaluatedFrames": 192
           },
@@ -42548,23 +41396,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF12/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/GPMF12/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/GPMF12/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -42983,37 +41814,6 @@
               "hand_amodal_mean_iou": 0.8020909850920864,
               "wrist_pose_translation_mean_mm": 14.42594340338779,
               "wrist_pose_rotation_mean_deg": 3.2117308382712415
-            },
-            "customEvaluatedFrames": 199
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 8.494686335325241,
-              "CD_cm2": 0.9479060399091335,
-              "CD_h_cm2": 130.52327174092744,
-              "F5_percent": 42.87961147906541,
-              "F10_percent": 88.46559740669181
-            },
-            "evaluatedFrames": 199,
-            "customValues": {
-              "add_aligned_mean_cm": 3.1947673912623418,
-              "obj_rel_mean_cm": 10.247462500526447,
-              "cd_h_mean_cm": 9.908707761884335,
-              "object_amodal_mean_iou": 0.7285467775622804,
-              "hand_amodal_mean_iou": 0.7090754727622373,
-              "wrist_pose_translation_mean_mm": 16.564103290663294,
-              "wrist_pose_rotation_mean_deg": 5.960605512312309
             },
             "customEvaluatedFrames": 199
           },
@@ -43640,23 +42440,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF14/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/GPMF14/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/GPMF14/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -44129,37 +42912,6 @@
               "hand_amodal_mean_iou": 0.8639595778144185,
               "wrist_pose_translation_mean_mm": 10.266968408421656,
               "wrist_pose_rotation_mean_deg": 3.730847270045448
-            },
-            "customEvaluatedFrames": 199
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 8.238643407821655,
-              "CD_cm2": 1.6097770881174167,
-              "CD_h_cm2": 134.30510865043453,
-              "F5_percent": 19.888263893368762,
-              "F10_percent": 68.89194294814746
-            },
-            "evaluatedFrames": 199,
-            "customValues": {
-              "add_aligned_mean_cm": 4.154194262758572,
-              "obj_rel_mean_cm": 8.27349301123747,
-              "cd_h_mean_cm": 9.208233037186627,
-              "object_amodal_mean_iou": 0.7383623015341447,
-              "hand_amodal_mean_iou": 0.7912743307238248,
-              "wrist_pose_translation_mean_mm": 14.609303007173779,
-              "wrist_pose_rotation_mean_deg": 5.747537518266458
             },
             "customEvaluatedFrames": 199
           },
@@ -44759,23 +43511,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF13/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/GSF13/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/GSF13/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -45248,37 +43983,6 @@
               "hand_amodal_mean_iou": 0.9155523599647895,
               "wrist_pose_translation_mean_mm": 21.97866404928812,
               "wrist_pose_rotation_mean_deg": 2.2492345365082347
-            },
-            "customEvaluatedFrames": 205
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 4.987210035324097,
-              "CD_cm2": 0.13656886232980042,
-              "CD_h_cm2": 44.35771316811318,
-              "F5_percent": 93.94804393010403,
-              "F10_percent": 99.61839186242997
-            },
-            "evaluatedFrames": 205,
-            "customValues": {
-              "add_aligned_mean_cm": 3.4030670788229966,
-              "obj_rel_mean_cm": 7.999373654013171,
-              "cd_h_mean_cm": 7.275838613510132,
-              "object_amodal_mean_iou": 0.5516285858503203,
-              "hand_amodal_mean_iou": 0.8900441498291202,
-              "wrist_pose_translation_mean_mm": 20.643986278626976,
-              "wrist_pose_rotation_mean_deg": 4.193831741228336
             },
             "customEvaluatedFrames": 205
           },
@@ -45878,23 +44582,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF14/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/GSF14/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/GSF14/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -46350,37 +45037,6 @@
               "hand_amodal_mean_iou": 0.8923334764271248,
               "wrist_pose_translation_mean_mm": 12.734765348201845,
               "wrist_pose_rotation_mean_deg": 3.250995655176116
-            },
-            "customEvaluatedFrames": 205
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 6.98572164401412,
-              "CD_cm2": 0.15686229578514466,
-              "CD_h_cm2": 11.862816584168948,
-              "F5_percent": 95.23535016126547,
-              "F10_percent": 98.63721268547067
-            },
-            "evaluatedFrames": 205,
-            "customValues": {
-              "add_aligned_mean_cm": 2.1509356450743793,
-              "obj_rel_mean_cm": 5.651653004335422,
-              "cd_h_mean_cm": 3.243501539928157,
-              "object_amodal_mean_iou": 0.5822982607818231,
-              "hand_amodal_mean_iou": 0.8336960623903973,
-              "wrist_pose_translation_mean_mm": 23.51758546131413,
-              "wrist_pose_rotation_mean_deg": 4.959174231203591
             },
             "customEvaluatedFrames": 205
           },
@@ -46991,23 +45647,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC1/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/MC1/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/MC1/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -47497,37 +46136,6 @@
               "hand_amodal_mean_iou": 0.861567497253418,
               "wrist_pose_translation_mean_mm": 5.744991687739768,
               "wrist_pose_rotation_mean_deg": 2.1845076583871026
-            },
-            "customEvaluatedFrames": 164
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 6.507353857159615,
-              "CD_cm2": 9.012697321116825,
-              "CD_h_cm2": 101.03864539886533,
-              "F5_percent": 19.874897314882976,
-              "F10_percent": 42.47040836367234
-            },
-            "evaluatedFrames": 164,
-            "customValues": {
-              "add_aligned_mean_cm": 5.129468620550342,
-              "obj_rel_mean_cm": 11.606063175786492,
-              "cd_h_mean_cm": 9.540150611865812,
-              "object_amodal_mean_iou": 0.7170901138608049,
-              "hand_amodal_mean_iou": 0.7952515152169437,
-              "wrist_pose_translation_mean_mm": 17.491220898744537,
-              "wrist_pose_rotation_mean_deg": 5.22416419372326
             },
             "customEvaluatedFrames": 164
           },
@@ -48114,23 +46722,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC4/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/MC4/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/MC4/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -48620,37 +47211,6 @@
               "hand_amodal_mean_iou": 0.8651745044522815,
               "wrist_pose_translation_mean_mm": 6.276411527395249,
               "wrist_pose_rotation_mean_deg": 2.2164765399363304
-            },
-            "customEvaluatedFrames": 180
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 11.152409948408604,
-              "CD_cm2": 0.16810033218081474,
-              "CD_h_cm2": 8.683213545785904,
-              "F5_percent": 95.34542699204795,
-              "F10_percent": 99.993962646078
-            },
-            "evaluatedFrames": 180,
-            "customValues": {
-              "add_aligned_mean_cm": 1.3705792892310353,
-              "obj_rel_mean_cm": 3.482627287923291,
-              "cd_h_mean_cm": 3.1387962109512753,
-              "object_amodal_mean_iou": 0.8342416495084762,
-              "hand_amodal_mean_iou": 0.7809375007947286,
-              "wrist_pose_translation_mean_mm": 21.611886709266237,
-              "wrist_pose_rotation_mean_deg": 7.929033422470093
             },
             "customEvaluatedFrames": 180
           },
@@ -49237,23 +47797,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MDF12/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/MDF12/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/MDF12/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -49743,37 +48286,6 @@
               "hand_amodal_mean_iou": 0.8870007338257611,
               "wrist_pose_translation_mean_mm": 9.025582119898143,
               "wrist_pose_rotation_mean_deg": 2.512202748187302
-            },
-            "customEvaluatedFrames": 197
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 6.876468192785978,
-              "CD_cm2": 9.790042484333654,
-              "CD_h_cm2": 151.54629099874288,
-              "F5_percent": 37.25653803173135,
-              "F10_percent": 59.001291180675544
-            },
-            "evaluatedFrames": 197,
-            "customValues": {
-              "add_aligned_mean_cm": 4.492890353735328,
-              "obj_rel_mean_cm": 11.85475894337406,
-              "cd_h_mean_cm": 13.828239240017034,
-              "object_amodal_mean_iou": 0.46978297300145105,
-              "hand_amodal_mean_iou": 0.8010006486461853,
-              "wrist_pose_translation_mean_mm": 19.67207506344403,
-              "wrist_pose_rotation_mean_deg": 4.333094114579525
             },
             "customEvaluatedFrames": 197
           },
@@ -50360,23 +48872,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MDF14/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/MDF14/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/MDF14/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -50866,37 +49361,6 @@
               "hand_amodal_mean_iou": 0.8688827692554687,
               "wrist_pose_translation_mean_mm": 8.536823063332417,
               "wrist_pose_rotation_mean_deg": 2.5278641938558084
-            },
-            "customEvaluatedFrames": 197
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 8.133050054311752,
-              "CD_cm2": 1.1001984122851745,
-              "CD_h_cm2": 14.656844645003574,
-              "F5_percent": 61.6642719773115,
-              "F10_percent": 86.16632329032431
-            },
-            "evaluatedFrames": 197,
-            "customValues": {
-              "add_aligned_mean_cm": 1.54542210380438,
-              "obj_rel_mean_cm": 6.593414936708856,
-              "cd_h_mean_cm": 3.3653270756532696,
-              "object_amodal_mean_iou": 0.6876522499292635,
-              "hand_amodal_mean_iou": 0.8111148700496267,
-              "wrist_pose_translation_mean_mm": 21.356885532437243,
-              "wrist_pose_rotation_mean_deg": 4.590805708756907
             },
             "customEvaluatedFrames": 197
           },
@@ -51483,23 +49947,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM2/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/SM2/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/SM2/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -51989,37 +50436,6 @@
               "hand_amodal_mean_iou": 0.9145933700932397,
               "wrist_pose_translation_mean_mm": 5.939699653784434,
               "wrist_pose_rotation_mean_deg": 2.1443869261278046
-            },
-            "customEvaluatedFrames": 180
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 6.258346606045961,
-              "CD_cm2": 0.1555918347534398,
-              "CD_h_cm2": 2.1246352382696947,
-              "F5_percent": 94.25377061870253,
-              "F10_percent": 99.99999500000027
-            },
-            "evaluatedFrames": 180,
-            "customValues": {
-              "add_aligned_mean_cm": 0.7982297321160634,
-              "obj_rel_mean_cm": 1.762098440577864,
-              "cd_h_mean_cm": 1.7171810302469466,
-              "object_amodal_mean_iou": 0.8609913246499168,
-              "hand_amodal_mean_iou": 0.8253916654321882,
-              "wrist_pose_translation_mean_mm": 13.529096361663607,
-              "wrist_pose_rotation_mean_deg": 5.024068257378207
             },
             "customEvaluatedFrames": 180
           },
@@ -52606,23 +51022,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM4/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/SM4/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/SM4/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -53112,37 +51511,6 @@
               "hand_amodal_mean_iou": 0.9117474031448364,
               "wrist_pose_translation_mean_mm": 5.5532945496695385,
               "wrist_pose_rotation_mean_deg": 1.9061157289573125
-            },
-            "customEvaluatedFrames": 175
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 5.90559421107173,
-              "CD_cm2": 0.3815300047459428,
-              "CD_h_cm2": 6.929538917236753,
-              "F5_percent": 70.23495201802481,
-              "F10_percent": 99.30598058033698
-            },
-            "evaluatedFrames": 175,
-            "customValues": {
-              "add_aligned_mean_cm": 1.3946530846187046,
-              "obj_rel_mean_cm": 4.230677292607297,
-              "cd_h_mean_cm": 2.826220473561968,
-              "object_amodal_mean_iou": 0.8147156282833644,
-              "hand_amodal_mean_iou": 0.8456053468159267,
-              "wrist_pose_translation_mean_mm": 16.18283051082066,
-              "wrist_pose_rotation_mean_deg": 5.281194632734572
             },
             "customEvaluatedFrames": 175
           },
@@ -53729,23 +52097,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu1/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/SMu1/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/SMu1/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -54235,37 +52586,6 @@
               "hand_amodal_mean_iou": 0.9083167499509351,
               "wrist_pose_translation_mean_mm": 4.143794700136326,
               "wrist_pose_rotation_mean_deg": 1.859597604556624
-            },
-            "customEvaluatedFrames": 203
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 4.085063934326172,
-              "CD_cm2": 0.9693147053820916,
-              "CD_h_cm2": 3.024483682326896,
-              "F5_percent": 56.21561292411531,
-              "F10_percent": 84.53643177694335
-            },
-            "evaluatedFrames": 203,
-            "customValues": {
-              "add_aligned_mean_cm": 0.9257777855901296,
-              "obj_rel_mean_cm": 1.8808967559644492,
-              "cd_h_mean_cm": 1.984852228258631,
-              "object_amodal_mean_iou": 0.7921316749943889,
-              "hand_amodal_mean_iou": 0.8315563049222449,
-              "wrist_pose_translation_mean_mm": 11.738511967541548,
-              "wrist_pose_rotation_mean_deg": 3.120943600908289
             },
             "customEvaluatedFrames": 203
           },
@@ -54852,23 +53172,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu40/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/SMu40/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/SMu40/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -55358,37 +53661,6 @@
               "hand_amodal_mean_iou": 0.9219623077206496,
               "wrist_pose_translation_mean_mm": 8.139660432862073,
               "wrist_pose_rotation_mean_deg": 1.8963748343107176
-            },
-            "customEvaluatedFrames": 205
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 5.020845215767622,
-              "CD_cm2": 1.50138514355011,
-              "CD_h_cm2": 179.39260711696994,
-              "F5_percent": 53.90982706238109,
-              "F10_percent": 81.21549882910007
-            },
-            "evaluatedFrames": 205,
-            "customValues": {
-              "add_aligned_mean_cm": 3.6674563358469707,
-              "obj_rel_mean_cm": 6.681974552717864,
-              "cd_h_mean_cm": 6.817100693539875,
-              "object_amodal_mean_iou": 0.7179698789991984,
-              "hand_amodal_mean_iou": 0.8254132797078388,
-              "wrist_pose_translation_mean_mm": 14.726149289200945,
-              "wrist_pose_rotation_mean_deg": 3.566358695524495
             },
             "customEvaluatedFrames": 205
           },
@@ -55975,23 +54247,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ShSu10/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/ShSu10/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/ShSu10/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -56481,37 +54736,6 @@
               "hand_amodal_mean_iou": 0.8585477505148071,
               "wrist_pose_translation_mean_mm": 6.793921974516406,
               "wrist_pose_rotation_mean_deg": 3.4283560628897134
-            },
-            "customEvaluatedFrames": 194
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 7.408095058053732,
-              "CD_cm2": 0.07208172971065493,
-              "CD_h_cm2": 3.3008377677061422,
-              "F5_percent": 99.84312617272629,
-              "F10_percent": 99.99999500000027
-            },
-            "evaluatedFrames": 194,
-            "customValues": {
-              "add_aligned_mean_cm": 0.9025841300020513,
-              "obj_rel_mean_cm": 2.858377525920695,
-              "cd_h_mean_cm": 2.00921731388446,
-              "object_amodal_mean_iou": 0.8935690562135166,
-              "hand_amodal_mean_iou": 0.8030521442595216,
-              "wrist_pose_translation_mean_mm": 13.223764685011401,
-              "wrist_pose_rotation_mean_deg": 4.688001609954638
             },
             "customEvaluatedFrames": 194
           },
@@ -57098,23 +55322,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ShSu12/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/ShSu12/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-ho3d-test/ShSu12/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -57604,37 +55811,6 @@
               "hand_amodal_mean_iou": 0.8570670497786138,
               "wrist_pose_translation_mean_mm": 6.969822572064154,
               "wrist_pose_rotation_mean_deg": 2.77295636209016
-            },
-            "customEvaluatedFrames": 194
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-ho3d-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 5.911255721002817,
-              "CD_cm2": 4.802378312790974,
-              "CD_h_cm2": 17.836758026888678,
-              "F5_percent": 45.87890557901412,
-              "F10_percent": 68.64127457475371
-            },
-            "evaluatedFrames": 194,
-            "customValues": {
-              "add_aligned_mean_cm": 1.714473713611819,
-              "obj_rel_mean_cm": 5.7076122545555155,
-              "cd_h_mean_cm": 4.5205243543251274,
-              "object_amodal_mean_iou": 0.7295934686955717,
-              "hand_amodal_mean_iou": 0.8220895212335685,
-              "wrist_pose_translation_mean_mm": 16.68107659915059,
-              "wrist_pose_rotation_mean_deg": 3.8445518787220583
             },
             "customEvaluatedFrames": 194
           },
@@ -58221,23 +56397,6 @@
           }
         },
         {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/A01006_0003_0001__2021-10-12-17-00-30__north_west/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/A01006_0003_0001__2021-10-12-17-00-30__north_west/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/A01006_0003_0001__2021-10-12-17-00-30__north_west/reconstruction.json"
-            }
-          }
-        },
-        {
           "id": "astra-fm38",
           "label": "Astra 38 Recon Open \u00b7 q0014",
           "color": "#ff905b",
@@ -58503,37 +56662,6 @@
             "customEvaluatedFrames": 70
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 17.311466857790947,
-              "CD_cm2": 1.6565686876915127,
-              "CD_h_cm2": 87.43451624898101,
-              "F5_percent": 40.14834094672143,
-              "F10_percent": 70.25137872850044
-            },
-            "evaluatedFrames": 14,
-            "customValues": {
-              "add_aligned_mean_cm": 3.6274566735540117,
-              "obj_rel_mean_cm": 6.9856682255175775,
-              "cd_h_mean_cm": 9.749836424418858,
-              "object_amodal_mean_iou": 0.8096492358616421,
-              "hand_amodal_mean_iou": 0.6418241598776409,
-              "wrist_pose_translation_mean_mm": 41.009507288251605,
-              "wrist_pose_rotation_mean_deg": 9.122785997390746
-            },
-            "customEvaluatedFrames": 70
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -58765,23 +56893,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/A01008_0001_0002__2021-10-12-17-10-54__south_west/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/A01008_0001_0002__2021-10-12-17-10-54__south_west/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/A01008_0001_0002__2021-10-12-17-10-54__south_west/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/A01008_0001_0002__2021-10-12-17-10-54__south_west/reconstruction.json"
             }
           }
         },
@@ -59051,37 +57162,6 @@
             "customEvaluatedFrames": 73
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 22.16559834778309,
-              "CD_cm2": 6.647386445354096,
-              "CD_h_cm2": 1365.8702453129454,
-              "F5_percent": 18.72482856537733,
-              "F10_percent": 36.03431751727031
-            },
-            "evaluatedFrames": 15,
-            "customValues": {
-              "add_aligned_mean_cm": 9.199627419040628,
-              "obj_rel_mean_cm": 6.196407505729844,
-              "cd_h_mean_cm": 36.75344391391702,
-              "object_amodal_mean_iou": 0.7833766994410998,
-              "hand_amodal_mean_iou": 0.7637947814105308,
-              "wrist_pose_translation_mean_mm": 60.24077721164651,
-              "wrist_pose_rotation_mean_deg": 15.377168864420016
-            },
-            "customEvaluatedFrames": 73
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -59313,23 +57393,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/A01023_0002_0002__2021-10-12-17-13-36__south_west/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/A01023_0002_0002__2021-10-12-17-13-36__south_west/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/A01023_0002_0002__2021-10-12-17-13-36__south_west/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/A01023_0002_0002__2021-10-12-17-13-36__south_west/reconstruction.json"
             }
           }
         },
@@ -59599,37 +57662,6 @@
             "customEvaluatedFrames": 64
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 17.315050587058067,
-              "CD_cm2": 1.0525952032335368,
-              "CD_h_cm2": 8.975786446856667,
-              "F5_percent": 58.18919773849264,
-              "F10_percent": 87.16568626221253
-            },
-            "evaluatedFrames": 12,
-            "customValues": {
-              "add_aligned_mean_cm": 1.2304278034716845,
-              "obj_rel_mean_cm": 1.1456613090879741,
-              "cd_h_mean_cm": 4.073531959205866,
-              "object_amodal_mean_iou": 0.8910018978640437,
-              "hand_amodal_mean_iou": 0.7467883126810193,
-              "wrist_pose_translation_mean_mm": 43.35878109931946,
-              "wrist_pose_rotation_mean_deg": 10.208156704902649
-            },
-            "customEvaluatedFrames": 64
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -59861,23 +57893,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/A02012_0001_0004__2021-10-02-11-14-03__north_east/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/A02012_0001_0004__2021-10-02-11-14-03__north_east/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/A02012_0001_0004__2021-10-02-11-14-03__north_east/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/A02012_0001_0004__2021-10-02-11-14-03__north_east/reconstruction.json"
             }
           }
         },
@@ -60147,37 +58162,6 @@
             "customEvaluatedFrames": 85
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 26.380475610494614,
-              "CD_cm2": 0.6457381778108605,
-              "CD_h_cm2": 10.516192429476508,
-              "F5_percent": 44.02785935503344,
-              "F10_percent": 99.36994230551502
-            },
-            "evaluatedFrames": 17,
-            "customValues": {
-              "add_aligned_mean_cm": 2.5311875736012177,
-              "obj_rel_mean_cm": 1.921094552315827,
-              "cd_h_mean_cm": 4.648414799746345,
-              "object_amodal_mean_iou": 0.8665273413938634,
-              "hand_amodal_mean_iou": 0.745358877322253,
-              "wrist_pose_translation_mean_mm": 61.16202038035673,
-              "wrist_pose_rotation_mean_deg": 21.073111248016357
-            },
-            "customEvaluatedFrames": 85
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -60409,23 +58393,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/A02028_0002_0005__2021-10-02-13-47-42__north_west/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/A02028_0002_0005__2021-10-02-13-47-42__north_west/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/A02028_0002_0005__2021-10-02-13-47-42__north_west/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/A02028_0002_0005__2021-10-02-13-47-42__north_west/reconstruction.json"
             }
           }
         },
@@ -60695,37 +58662,6 @@
             "customEvaluatedFrames": 71
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 16.385529190301895,
-              "CD_cm2": 0.7177387971133271,
-              "CD_h_cm2": 41.034391411270995,
-              "F5_percent": 33.27026057832212,
-              "F10_percent": 99.8523835083412
-            },
-            "evaluatedFrames": 14,
-            "customValues": {
-              "add_aligned_mean_cm": 2.906981300300276,
-              "obj_rel_mean_cm": 0.9422386354569036,
-              "cd_h_mean_cm": 5.962596157906761,
-              "object_amodal_mean_iou": 0.9133643793388152,
-              "hand_amodal_mean_iou": 0.6988802401112838,
-              "wrist_pose_translation_mean_mm": 86.6331654938174,
-              "wrist_pose_rotation_mean_deg": 8.020456824504153
-            },
-            "customEvaluatedFrames": 71
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -60957,23 +58893,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/A16013_0002_0005__2021-10-03-16-23-27__north_west/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/A16013_0002_0005__2021-10-03-16-23-27__north_west/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/A16013_0002_0005__2021-10-03-16-23-27__north_west/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/A16013_0002_0005__2021-10-03-16-23-27__north_west/reconstruction.json"
             }
           }
         },
@@ -61243,37 +59162,6 @@
             "customEvaluatedFrames": 64
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 15.788402408361435,
-              "CD_cm2": 0.8065889155899701,
-              "CD_h_cm2": 30.891123990956906,
-              "F5_percent": 41.795465401037376,
-              "F10_percent": 93.54520597982733
-            },
-            "evaluatedFrames": 13,
-            "customValues": {
-              "add_aligned_mean_cm": 0.8339047050103545,
-              "obj_rel_mean_cm": 0.8761777401226042,
-              "cd_h_mean_cm": 7.261301398277283,
-              "object_amodal_mean_iou": 0.941051603294909,
-              "hand_amodal_mean_iou": 0.6373938266187906,
-              "wrist_pose_translation_mean_mm": 47.98278468847275,
-              "wrist_pose_rotation_mean_deg": 9.479956414550543
-            },
-            "customEvaluatedFrames": 64
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -61505,23 +59393,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/C10001_0002_0003__2021-09-28-18-20-41__south_west/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/C10001_0002_0003__2021-09-28-18-20-41__south_west/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/C10001_0002_0003__2021-09-28-18-20-41__south_west/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/C10001_0002_0003__2021-09-28-18-20-41__south_west/reconstruction.json"
             }
           }
         },
@@ -61791,37 +59662,6 @@
             "customEvaluatedFrames": 66
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 18.552158027887344,
-              "CD_cm2": 4.335718784926415,
-              "CD_h_cm2": 15.969669681605316,
-              "F5_percent": 27.62777087355019,
-              "F10_percent": 53.40114271107931
-            },
-            "evaluatedFrames": 14,
-            "customValues": {
-              "add_aligned_mean_cm": 1.7217205582243023,
-              "obj_rel_mean_cm": 1.9291198654521184,
-              "cd_h_mean_cm": 5.217267466313912,
-              "object_amodal_mean_iou": 0.8782758762439092,
-              "hand_amodal_mean_iou": 0.7561195068287127,
-              "wrist_pose_translation_mean_mm": 53.838575131965406,
-              "wrist_pose_rotation_mean_deg": 12.210987943591494
-            },
-            "customEvaluatedFrames": 66
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -62053,23 +59893,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/C12001_0003_0005__2021-10-03-16-31-50__south_west/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/C12001_0003_0005__2021-10-03-16-31-50__south_west/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/C12001_0003_0005__2021-10-03-16-31-50__south_west/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/C12001_0003_0005__2021-10-03-16-31-50__south_west/reconstruction.json"
             }
           }
         },
@@ -62339,37 +60162,6 @@
             "customEvaluatedFrames": 67
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 15.351181849837303,
-              "CD_cm2": 6.862683300684231,
-              "CD_h_cm2": 15.362215781595516,
-              "F5_percent": 30.73030929558026,
-              "F10_percent": 58.31681022184285
-            },
-            "evaluatedFrames": 13,
-            "customValues": {
-              "add_aligned_mean_cm": 1.9808876852491009,
-              "obj_rel_mean_cm": 3.7361532180661787,
-              "cd_h_mean_cm": 5.422525131880348,
-              "object_amodal_mean_iou": 0.8894458155133831,
-              "hand_amodal_mean_iou": 0.7518341745903243,
-              "wrist_pose_translation_mean_mm": 82.61059126213415,
-              "wrist_pose_rotation_mean_deg": 17.68541935308656
-            },
-            "customEvaluatedFrames": 67
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -62601,23 +60393,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/C13001_0001_0006__2021-10-03-16-27-54__south_east/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/C13001_0001_0006__2021-10-03-16-27-54__south_east/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/C13001_0001_0006__2021-10-03-16-27-54__south_east/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/C13001_0001_0006__2021-10-03-16-27-54__south_east/reconstruction.json"
             }
           }
         },
@@ -62887,37 +60662,6 @@
             "customEvaluatedFrames": 85
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 19.552048295736313,
-              "CD_cm2": 1.1101607182954105,
-              "CD_h_cm2": 11.90796598023918,
-              "F5_percent": 40.533036201608155,
-              "F10_percent": 81.59000088543132
-            },
-            "evaluatedFrames": 17,
-            "customValues": {
-              "add_aligned_mean_cm": 1.468423684905557,
-              "obj_rel_mean_cm": 5.383711520984347,
-              "cd_h_mean_cm": 4.633757422952091,
-              "object_amodal_mean_iou": 0.82790066985523,
-              "hand_amodal_mean_iou": 0.7913821942665997,
-              "wrist_pose_translation_mean_mm": 36.97920886769014,
-              "wrist_pose_rotation_mean_deg": 8.306406269353978
-            },
-            "customEvaluatedFrames": 85
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -63149,23 +60893,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/C14001_0002_0007__2021-10-03-14-28-39__south_east/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/C14001_0002_0007__2021-10-03-14-28-39__south_east/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/C14001_0002_0007__2021-10-03-14-28-39__south_east/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/C14001_0002_0007__2021-10-03-14-28-39__south_east/reconstruction.json"
             }
           }
         },
@@ -63435,37 +61162,6 @@
             "customEvaluatedFrames": 90
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 22.852271795272827,
-              "CD_cm2": 2.707118207502807,
-              "CD_h_cm2": 73.30995371350825,
-              "F5_percent": 17.105428824989303,
-              "F10_percent": 39.580582467197466
-            },
-            "evaluatedFrames": 18,
-            "customValues": {
-              "add_aligned_mean_cm": 4.096669642130534,
-              "obj_rel_mean_cm": 1.8828971172693405,
-              "cd_h_mean_cm": 7.966313722398546,
-              "object_amodal_mean_iou": 0.7455136123630736,
-              "hand_amodal_mean_iou": 0.7158692379792532,
-              "wrist_pose_translation_mean_mm": 51.861591254340276,
-              "wrist_pose_rotation_mean_deg": 13.479751216040718
-            },
-            "customEvaluatedFrames": 90
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -63697,23 +61393,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/C22001_0001_0010__2021-10-04-15-17-39__north_east/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/C22001_0001_0010__2021-10-04-15-17-39__north_east/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/C22001_0001_0010__2021-10-04-15-17-39__north_east/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/C22001_0001_0010__2021-10-04-15-17-39__north_east/reconstruction.json"
             }
           }
         },
@@ -63983,37 +61662,6 @@
             "customEvaluatedFrames": 87
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 12.407594360411167,
-              "CD_cm2": 0.6828223499682666,
-              "CD_h_cm2": 2429.128770871777,
-              "F5_percent": 70.03147206040784,
-              "F10_percent": 90.91450648083796
-            },
-            "evaluatedFrames": 17,
-            "customValues": {
-              "add_aligned_mean_cm": 12.307416277370233,
-              "obj_rel_mean_cm": 21.95567493522973,
-              "cd_h_mean_cm": 37.426115882807764,
-              "object_amodal_mean_iou": 0.5703889176078226,
-              "hand_amodal_mean_iou": 0.7095796558363684,
-              "wrist_pose_translation_mean_mm": 39.315242000009825,
-              "wrist_pose_rotation_mean_deg": 10.980897519780301
-            },
-            "customEvaluatedFrames": 87
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -64245,23 +61893,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/C35001_0001_0002__2021-10-09-13-16-38__north_west/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/C35001_0001_0002__2021-10-09-13-16-38__north_west/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/C35001_0001_0002__2021-10-09-13-16-38__north_west/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/C35001_0001_0002__2021-10-09-13-16-38__north_west/reconstruction.json"
             }
           }
         },
@@ -64531,37 +62162,6 @@
             "customEvaluatedFrames": 72
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 8.214161731302738,
-              "CD_cm2": 0.6353109623911835,
-              "CD_h_cm2": 21.359101382232332,
-              "F5_percent": 84.71887877141461,
-              "F10_percent": 94.21637104306151
-            },
-            "evaluatedFrames": 14,
-            "customValues": {
-              "add_aligned_mean_cm": 0.6928328693740897,
-              "obj_rel_mean_cm": 1.3314457776805413,
-              "cd_h_mean_cm": 4.9259539047877,
-              "object_amodal_mean_iou": 0.7931669909093115,
-              "hand_amodal_mean_iou": 0.7398637218607796,
-              "wrist_pose_translation_mean_mm": 27.100878689024185,
-              "wrist_pose_rotation_mean_deg": 4.756837242179447
-            },
-            "customEvaluatedFrames": 72
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -64793,23 +62393,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/O02001_0003_0005__2021-10-02-14-12-34__south_east/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/O02001_0003_0005__2021-10-02-14-12-34__south_east/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/O02001_0003_0005__2021-10-02-14-12-34__south_east/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/O02001_0003_0005__2021-10-02-14-12-34__south_east/reconstruction.json"
             }
           }
         },
@@ -65079,37 +62662,6 @@
             "customEvaluatedFrames": 69
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 19.176654517650604,
-              "CD_cm2": 0.4072054445199386,
-              "CD_h_cm2": 486.34923741487864,
-              "F5_percent": 71.09655112547307,
-              "F10_percent": 99.02147508762461
-            },
-            "evaluatedFrames": 14,
-            "customValues": {
-              "add_aligned_mean_cm": 2.3733790646428647,
-              "obj_rel_mean_cm": 3.881440651803346,
-              "cd_h_mean_cm": 15.719938181448674,
-              "object_amodal_mean_iou": 0.8457017929657645,
-              "hand_amodal_mean_iou": 0.7217208812202233,
-              "wrist_pose_translation_mean_mm": 63.236797526262805,
-              "wrist_pose_rotation_mean_deg": 13.21759685571643
-            },
-            "customEvaluatedFrames": 69
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -65341,23 +62893,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/O03003_0003_0008__2021-10-03-14-22-50__south_east/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/O03003_0003_0008__2021-10-03-14-22-50__south_east/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/O03003_0003_0008__2021-10-03-14-22-50__south_east/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/O03003_0003_0008__2021-10-03-14-22-50__south_east/reconstruction.json"
             }
           }
         },
@@ -65627,37 +63162,6 @@
             "customEvaluatedFrames": 81
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 13.171063736081123,
-              "CD_cm2": 0.5037915555316816,
-              "CD_h_cm2": 15.815903953117713,
-              "F5_percent": 55.467226411328255,
-              "F10_percent": 99.56922635872839
-            },
-            "evaluatedFrames": 16,
-            "customValues": {
-              "add_aligned_mean_cm": 1.6343641752078208,
-              "obj_rel_mean_cm": 2.887934467401095,
-              "cd_h_mean_cm": 4.81168039051103,
-              "object_amodal_mean_iou": 0.7407061218479534,
-              "hand_amodal_mean_iou": 0.7056832898546148,
-              "wrist_pose_translation_mean_mm": 43.94762311158357,
-              "wrist_pose_rotation_mean_deg": 9.657457581272832
-            },
-            "customEvaluatedFrames": 81
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -65889,23 +63393,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/O24001_0001_0009__2021-10-04-15-51-45__south_west/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/O24001_0001_0009__2021-10-04-15-51-45__south_west/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/O24001_0001_0009__2021-10-04-15-51-45__south_west/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/O24001_0001_0009__2021-10-04-15-51-45__south_west/reconstruction.json"
             }
           }
         },
@@ -66175,37 +63662,6 @@
             "customEvaluatedFrames": 71
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 25.43754316866398,
-              "CD_cm2": 0.2385641878946628,
-              "CD_h_cm2": 72.98452370967352,
-              "F5_percent": 88.60965940621843,
-              "F10_percent": 99.00955866024505
-            },
-            "evaluatedFrames": 14,
-            "customValues": {
-              "add_aligned_mean_cm": 0.7748901197608088,
-              "obj_rel_mean_cm": 0.752782947733067,
-              "cd_h_mean_cm": 7.012499569167553,
-              "object_amodal_mean_iou": 0.8330638333105705,
-              "hand_amodal_mean_iou": 0.82425487293324,
-              "wrist_pose_translation_mean_mm": 51.440277986123526,
-              "wrist_pose_rotation_mean_deg": 14.104338511614733
-            },
-            "customEvaluatedFrames": 71
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -66437,23 +63893,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/S10006_0002_0001__2021-09-27-19-03-49__south_east/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/S10006_0002_0001__2021-09-27-19-03-49__south_east/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/S10006_0002_0001__2021-09-27-19-03-49__south_east/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/S10006_0002_0001__2021-09-27-19-03-49__south_east/reconstruction.json"
             }
           }
         },
@@ -66723,37 +64162,6 @@
             "customEvaluatedFrames": 67
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 10.435441508889198,
-              "CD_cm2": 8.33068516825453,
-              "CD_h_cm2": 20.781185398005025,
-              "F5_percent": 7.250760396310092,
-              "F10_percent": 18.02628566844121
-            },
-            "evaluatedFrames": 13,
-            "customValues": {
-              "add_aligned_mean_cm": 2.5120842563572214,
-              "obj_rel_mean_cm": 2.6403662808729815,
-              "cd_h_mean_cm": 4.553790644033631,
-              "object_amodal_mean_iou": 0.8473999562548168,
-              "hand_amodal_mean_iou": 0.7275268115214447,
-              "wrist_pose_translation_mean_mm": 8.262847879039708,
-              "wrist_pose_rotation_mean_deg": 7.116887720663156
-            },
-            "customEvaluatedFrames": 67
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -66985,23 +64393,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/S10009_0003_0002__2021-09-27-21-05-04__north_east/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/S10009_0003_0002__2021-09-27-21-05-04__north_east/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/S10009_0003_0002__2021-09-27-21-05-04__north_east/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/S10009_0003_0002__2021-09-27-21-05-04__north_east/reconstruction.json"
             }
           }
         },
@@ -67271,37 +64662,6 @@
             "customEvaluatedFrames": 91
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 13.444501906633377,
-              "CD_cm2": 10.02782282779401,
-              "CD_h_cm2": 375.4280793310496,
-              "F5_percent": 9.306166892095746,
-              "F10_percent": 30.81659144111606
-            },
-            "evaluatedFrames": 18,
-            "customValues": {
-              "add_aligned_mean_cm": 6.530340987247425,
-              "obj_rel_mean_cm": 10.880457384222083,
-              "cd_h_mean_cm": 16.322792425260438,
-              "object_amodal_mean_iou": 0.34857239091134334,
-              "hand_amodal_mean_iou": 0.7648168638512328,
-              "wrist_pose_translation_mean_mm": 48.79703634911841,
-              "wrist_pose_rotation_mean_deg": 12.279248542838044
-            },
-            "customEvaluatedFrames": 91
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -67533,23 +64893,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/S10017_0003_0002__2021-09-27-21-42-52__north_east/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/S10017_0003_0002__2021-09-27-21-42-52__north_east/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/S10017_0003_0002__2021-09-27-21-42-52__north_east/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/S10017_0003_0002__2021-09-27-21-42-52__north_east/reconstruction.json"
             }
           }
         },
@@ -67819,37 +65162,6 @@
             "customEvaluatedFrames": 92
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 11.13494485616684,
-              "CD_cm2": 6.411040641276587,
-              "CD_h_cm2": 136.79447284075127,
-              "F5_percent": 11.050008608674762,
-              "F10_percent": 36.488599477733146
-            },
-            "evaluatedFrames": 19,
-            "customValues": {
-              "add_aligned_mean_cm": 4.565739566865175,
-              "obj_rel_mean_cm": 7.337472321704839,
-              "cd_h_mean_cm": 9.996522592461627,
-              "object_amodal_mean_iou": 0.8618318529232688,
-              "hand_amodal_mean_iou": 0.7734244206677312,
-              "wrist_pose_translation_mean_mm": 36.23277398814326,
-              "wrist_pose_rotation_mean_deg": 7.199876129627228
-            },
-            "customEvaluatedFrames": 92
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -68081,23 +65393,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/Y03006_0003_0008__2021-10-03-14-19-09__north_west/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/Y03006_0003_0008__2021-10-03-14-19-09__north_west/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/Y03006_0003_0008__2021-10-03-14-19-09__north_west/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/Y03006_0003_0008__2021-10-03-14-19-09__north_west/reconstruction.json"
             }
           }
         },
@@ -68367,37 +65662,6 @@
             "customEvaluatedFrames": 71
           },
           {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 23.63746613264084,
-              "CD_cm2": 0.48288037797048505,
-              "CD_h_cm2": 14.932765275905044,
-              "F5_percent": 68.89803291469569,
-              "F10_percent": 97.35434063282263
-            },
-            "evaluatedFrames": 15,
-            "customValues": {
-              "add_aligned_mean_cm": 1.4383924460746873,
-              "obj_rel_mean_cm": 2.381718311898749,
-              "cd_h_mean_cm": 5.437012685856349,
-              "object_amodal_mean_iou": 0.8872712506374842,
-              "hand_amodal_mean_iou": 0.6623085894635026,
-              "wrist_pose_translation_mean_mm": 30.845156243149663,
-              "wrist_pose_rotation_mean_deg": 15.699007141758019
-            },
-            "customEvaluatedFrames": 71
-          },
-          {
             "baselineId": "astra-fm38",
             "label": "Astra 38 Recon Open \u00b7 q0014",
             "color": "#ff905b",
@@ -68629,23 +65893,6 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261217-astra-fm38-val115-v1/astra-fm38-val-v2-115-14h-r1-q0061-oakink-test/Y03021_0001_0000__2021-10-03-15-17-19__north_east/reconstruction.json"
-            }
-          }
-        },
-        {
-          "id": "astra-fm20",
-          "label": "Astra 20 Recon Open \u00b7 q0048",
-          "color": "#2ce4da",
-          "views": {
-            "overlay2d": {
-              "rgb": {
-                "type": "video",
-                "url": "experiments/20261116-oakink-sample20/Y03021_0001_0000__2021-10-03-15-17-19__north_east/input-rgb.mp4"
-              },
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/Y03021_0001_0000__2021-10-03-15-17-19__north_east/reconstruction.json"
-            },
-            "scene3d": {
-              "reconstruction": "experiments/20261217-astra-fm115-v1/astra-fm20-115-7h-r1-q0048-oakink-test/Y03021_0001_0000__2021-10-03-15-17-19__north_east/reconstruction.json"
             }
           }
         },
@@ -68911,37 +66158,6 @@
               "hand_amodal_mean_iou": 0.7535333077649813,
               "wrist_pose_translation_mean_mm": 40.67090364404627,
               "wrist_pose_rotation_mean_deg": 13.860941970670545
-            },
-            "customEvaluatedFrames": 74
-          },
-          {
-            "baselineId": "astra-fm20",
-            "label": "Astra 20 Recon Open \u00b7 q0048",
-            "color": "#2ce4da",
-            "source": {
-              "evaluation": "astra-fm20-115-7h-r1-q0048-oakink-test",
-              "trainingScore": 115.4322948213686,
-              "customProtocol": "custom-test/v3",
-              "officialProtocol": "hoi-4dhof/v2",
-              "codeSha256": "12606c5ac677417ea2dc1f5b7a95ba07dd493c865db5e8ddc3bad42115786c55"
-            },
-            "customMissingReasons": {},
-            "values": {
-              "MPJPE_mm": 17.914364114403725,
-              "CD_cm2": 0.3247330903991037,
-              "CD_h_cm2": 4.598856866905608,
-              "F5_percent": 79.77358023463252,
-              "F10_percent": 99.83980164801629
-            },
-            "evaluatedFrames": 15,
-            "customValues": {
-              "add_aligned_mean_cm": 1.331548395189079,
-              "obj_rel_mean_cm": 4.367628787376293,
-              "cd_h_mean_cm": 4.250947278899115,
-              "object_amodal_mean_iou": 0.8294338736985181,
-              "hand_amodal_mean_iou": 0.7592431298784308,
-              "wrist_pose_translation_mean_mm": 40.901352521535514,
-              "wrist_pose_rotation_mean_deg": 11.948046078553071
             },
             "customEvaluatedFrames": 74
           },

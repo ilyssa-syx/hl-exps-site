@@ -133,12 +133,13 @@ test("published galleries exclude Terra, parallel refinement and five-example al
   }
 });
 
-test("FM20 and FM38 preserve native Custom v3 values and official frame counts across all reports", () => {
+test("FM20 is hidden and FM38 preserves native Custom v3 values and official frame counts across all reports", () => {
   const manifest = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
   const spec = JSON.parse(fs.readFileSync(new URL("configs/astra-fm.json", root)));
   const pages = manifest.examples.filter((e) => e.reportMetrics);
   assert.equal(pages.length, 58);
-  assert.deepEqual(spec.runs.map((r) => r.id), ["astra-fm20", "astra-fm38"]);
+  assert.doesNotMatch(JSON.stringify(manifest), /astra-fm20|q0048/);
+  const fm38 = spec.runs.find((r) => r.id === "astra-fm38");
   for (const [prefix, dataset, count, frames, custom, official] of [
     ["dexycb-report--", "dexycb", 20, 1456, 1262, 255],
     ["ho3d-report-stride5--", "ho3d", 18, 3590, 3437, 3437],
@@ -147,15 +148,16 @@ test("FM20 and FM38 preserve native Custom v3 values and official frame counts a
     const matching = pages.filter((e) => e.id.startsWith(prefix));
     assert.equal(matching.length, count);
     assert.equal(matching.reduce((sum, e) => sum + e.frameCount, 0), frames);
-    for (const [index, run] of spec.runs.entries()) {
+    {
+      const run = fm38;
       let customCount = 0, officialCount = 0;
       const source = run[dataset];
       assert.equal(Object.keys(source.sequences).length, count);
-      assert.match(source.evaluation, index === 0 ? /fm20-.*-q0048-/ : /fm38-.*-q0014-/);
+      assert.match(source.evaluation, /fm38-.*-q0014-/);
       for (const page of matching) {
         const seq = page.id.slice(prefix.length);
         const layer = page.baselines.find((item) => item.id === run.id);
-        const row = page.reportMetrics.rows[index + 2];
+        const row = page.reportMetrics.rows[2];
         assert.equal(layer.id, run.id);
         assert.equal(row.baselineId, run.id);
         assert.equal(row.source.codeSha256, run.codeSha256);
@@ -196,7 +198,7 @@ test("the 20 OakInk reports stay separate from the 11 GT-texture examples", () =
     assert.equal(report.frameCount, page.frameCount);
     assert.deepEqual(report.baselines[0].views.overlay2d.rgb, page.baselines[0].views.overlay2d.rgb);
   }
-  assert.ok(reports.every((e) => e.baselines.length === 9 && e.reportMetrics.rows.length === 9));
+  assert.ok(reports.every((e) => e.baselines.length === 8 && e.reportMetrics.rows.length === 8));
 });
 
 test("Val @115 reports retain V1 timeout and all 115 valid reconstructions", () => {
@@ -267,7 +269,7 @@ test("Astra 20 Open Reconstruction keeps q0031 geometry and Custom scores even o
   const pages = examples.filter((e) => e.reportMetrics);
   assert.equal(pages.length, 58);
   for (const page of pages) {
-    const row = page.reportMetrics.rows[4];
+    const row = page.reportMetrics.rows[3];
     assert.equal(row.baselineId, "astra-recon20-open90");
     assert.equal(row.label, "Astra 20 Open Reconstruction");
     assert.match(row.source.evaluation, /^astra-recon20-old-90-7h-r1-q0031-/);
@@ -296,7 +298,7 @@ test("simplified prompt q0014 publishes 53 reconstructions and preserves five fa
   for (const page of pages) {
     const [prefix, seq] = page.id.split("--");
     const dataset = prefix.split("-")[0];
-    const row = page.reportMetrics.rows[5];
+    const row = page.reportMetrics.rows[4];
     assert.equal(row.baselineId, "astra-recon20-simplified");
     assert.equal(row.label, "Astra 20 Open Reconstruction Simplified Prompt");
     assert.equal(row.source.evaluation, "astra-recon20-new-90-7h-r1-q0014-" + dataset + "-test");
@@ -321,9 +323,9 @@ test("simplified prompt q0014 publishes 53 reconstructions and preserves five fa
 });
 
 for (const [id, label, runSuffix, query, index] of [
-  ["astra-recon38-mesh", "astra 38 recon open mesh prompt", "90", "q0031", 6],
-  ["astra-recon38-mesh-cd", "astra 38 recon open mesh prompt + object CD 108/140", "cd-108", "q0024", 7],
-  ["astra-recon38-mesh-val-cd", "astra 38 recon open mesh prompt + val + object CD 108/140", "val-cd-108", "q0023", 8],
+  ["astra-recon38-mesh", "astra 38 recon open mesh prompt", "90", "q0031", 5],
+  ["astra-recon38-mesh-cd", "astra 38 recon open mesh prompt + object CD 108/140", "cd-108", "q0024", 6],
+  ["astra-recon38-mesh-val-cd", "astra 38 recon open mesh prompt + val + object CD 108/140", "val-cd-108", "q0023", 7],
 ]) {
   test(`mesh prompt ${query} covers all 58 report pages`, () => {
     const { examples } = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));

@@ -311,6 +311,7 @@ def export_collection(collection: dict) -> int:
     astra["runs"] = [run for run in astra["runs"] if not run["id"].startswith("astra90-5-")]
     val115 = json.loads((ROOT / "configs/astra-fm-val115.json").read_text())
     fm = json.loads((ROOT / "configs/astra-fm.json").read_text())
+    fm["runs"] = [run for run in fm["runs"] if run["id"] != "astra-fm20"]
     open90 = json.loads((ROOT / "configs/astra-recon20-open90.json").read_text())
     simplified = json.loads((ROOT / "configs/astra-recon20-simplified.json").read_text())
     mesh = json.loads((ROOT / "configs/astra-recon38-mesh.json").read_text())
