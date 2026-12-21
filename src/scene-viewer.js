@@ -2,8 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 export class SceneViewer {
-  constructor(canvas, layers, { followObject = false } = {}) {
-    this.followObject = followObject;
+  constructor(canvas, layers) {
     this.canvas = canvas;
     this.layers = new Map(layers.map((layer) => [layer.id, { ...layer, data: null, loading: null, group: null }]));
     this.visible = new Set();
@@ -62,10 +61,7 @@ export class SceneViewer {
     if (data.objectColors) {
       return new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, side: THREE.DoubleSide });
     }
-    if (!data.objectTextureUrl || !data.objectUv) {
-      if (this.followObject) return this.material("#ffbc70", 0.95);
-      return this.material(layer.color, 0.48);
-    }
+    if (!data.objectTextureUrl || !data.objectUv) return this.material(layer.color, 0.48);
     const texture = new THREE.TextureLoader().load(data.objectTextureUrl, () => this.render());
     texture.colorSpace = THREE.SRGBColorSpace;
     layer.objectTexture = texture;
@@ -123,16 +119,7 @@ export class SceneViewer {
     const pose = objectPoses.subarray(frame * 16, frame * 16 + 16);
     const cameraFromObject = new THREE.Matrix4().set(...pose);
     const webglFromCamera = new THREE.Matrix4().set(1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1);
-    // On single-object clips preserve the user's orbit and pan as the object moves.
-    const previous = this.followObject && layer.hasPose
-      ? new THREE.Vector3().setFromMatrixPosition(layer.object.matrix) : null;
     layer.object.matrix.copy(webglFromCamera.multiply(cameraFromObject));
-    layer.hasPose = layer.object.visible;
-    if (previous && layer.hasPose && layer.group.visible) {
-      const delta = new THREE.Vector3().setFromMatrixPosition(layer.object.matrix).sub(previous);
-      this.camera.position.add(delta);
-      this.controls.target.add(delta);
-    }
   }
 
   setVisible(ids) {
@@ -171,7 +158,7 @@ export class SceneViewer {
     if (this.pendingFit) { this.render(); return; }
     const center = bounds.getCenter(new THREE.Vector3());
     const sphere = bounds.getBoundingSphere(new THREE.Sphere());
-    const radius = Math.max(sphere.radius, this.followObject ? 0.17 : 0.05);
+    const radius = Math.max(sphere.radius, 0.05);
     const direction = this.camera.position.clone().sub(this.controls.target);
     if (direction.lengthSq() < 1e-8) direction.copy(this.defaultViewDirection);
     direction.normalize();

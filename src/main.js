@@ -216,7 +216,7 @@ let animationFrame = null;
 function ensureSceneViewer() {
   if (sceneViewer) return Promise.resolve(sceneViewer);
   sceneLoading ??= import("./scene-viewer.js").then(({ SceneViewer }) => {
-    sceneViewer = new SceneViewer(document.querySelector("#scene-canvas"), layers, { followObject: direct });
+    sceneViewer = new SceneViewer(document.querySelector("#scene-canvas"), layers);
     sceneViewer.setVisible(selected);
     sceneViewer.setProgress(currentFrame / Math.max(1, example.frameCount - 1));
     return sceneViewer;
