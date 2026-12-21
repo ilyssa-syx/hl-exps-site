@@ -29,6 +29,10 @@ COLLECTIONS = (
     {
         "config_groups": (
             {
+                "config_dir": ROOT / "configs/examples/RealSense",
+                "expected_baselines": (["astra-direct"],),
+            },
+            {
                 "config_dir": ROOT / "configs/examples",
                 "expected_baselines": ([
                     "input",
@@ -121,11 +125,12 @@ COLLECTIONS = (
         "manifest_path": "data/manifest.json",
         "catalog_path": "",
         "catalog": {
-            "eyebrow": "DexYCB + OakInk + HO3D v3 · finalized HOI experiments",
+            "eyebrow": "RealSense + DexYCB + OakInk + HO3D v3",
             "title": "Experiment samples",
-            "description": "Compare Astra V1 and V2 on 58 test and 38 training sequences, or browse earlier experiments.",
+            "description": "Explore self-recorded interactions, compare Astra V1 and V2 on 58 test and 38 training sequences, or browse earlier experiments.",
             "sampleRoot": "samples",
             "sections": [
+                {"dataset": "RealSense", "split": "0529", "title": "RealSense · Self-recorded interactions", "anchor": "realsense"},
                 {"dataset": "DexYCB", "split": "train", "title": "dexycb-train · visible error cases"},
                 {"dataset": "DexYCB", "split": "validation", "title": "dexycb-validation · visible error cases"},
                 {"dataset": "DexYCB", "split": "test", "title": "dexycb-test"},

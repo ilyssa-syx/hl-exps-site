@@ -1,11 +1,17 @@
 {
   "schemaVersion": 2,
   "catalog": {
-    "eyebrow": "DexYCB + OakInk + HO3D v3 \u00b7 finalized HOI experiments",
+    "eyebrow": "RealSense + DexYCB + OakInk + HO3D v3",
     "title": "Experiment samples",
-    "description": "Compare Astra V1 and V2 on 58 test and 38 training sequences, or browse earlier experiments.",
+    "description": "Explore self-recorded interactions, compare Astra V1 and V2 on 58 test and 38 training sequences, or browse earlier experiments.",
     "sampleRoot": "samples",
     "sections": [
+      {
+        "dataset": "RealSense",
+        "split": "0529",
+        "title": "RealSense \u00b7 Self-recorded interactions",
+        "anchor": "realsense"
+      },
       {
         "dataset": "DexYCB",
         "split": "train",
@@ -65,6 +71,70 @@
     "relatedCatalogs": []
   },
   "examples": [
+    {
+      "schemaVersion": 2,
+      "id": "realsense-0529-mouse",
+      "label": "Mouse",
+      "dataset": "RealSense",
+      "split": "0529",
+      "fps": 60,
+      "frameCount": 1200,
+      "objectName": "Mouse",
+      "description": "20 seconds of single-camera RGB video. The right hand is tracked in 1,125 frames. Frames 16\u201390 show only the mouse reconstruction.",
+      "hideMetrics": true,
+      "directReconstruction": true,
+      "baselines": [
+        {
+          "id": "astra-direct",
+          "label": "Astra 6.3",
+          "color": "#36cabe",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261221-astra-realsense-v1/mouse/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261221-astra-realsense-v1/mouse/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261221-astra-realsense-v1/mouse/reconstruction.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "id": "realsense-0529-pen",
+      "label": "Pen",
+      "dataset": "RealSense",
+      "split": "0529",
+      "fps": 60,
+      "frameCount": 1200,
+      "objectName": "Pen",
+      "description": "20 seconds of single-camera RGB video. The right hand is tracked from frame 54 through 1199. The 3D view includes the pen\u2019s surface markings.",
+      "hideMetrics": true,
+      "directReconstruction": true,
+      "baselines": [
+        {
+          "id": "astra-direct",
+          "label": "Astra 6.3",
+          "color": "#36cabe",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261221-astra-realsense-v1/pen/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261221-astra-realsense-v1/pen/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261221-astra-realsense-v1/pen/reconstruction.json"
+            }
+          }
+        }
+      ]
+    },
     {
       "schemaVersion": 2,
       "id": "20200820-subject-03__20200820_135810__841412060263",

@@ -222,6 +222,12 @@ def write_geometry(result_dir, output, timeline_frame_indices, intrinsics,
             "valid": object_valid.tolist(),
         },
     }
+    if object_mesh.visual.kind == "vertex" and object_texture is None:
+        # OBJ vertex colors are sRGB. Three.js expects linear RGB attributes.
+        rgb = np.asarray(object_mesh.visual.vertex_colors[:, :3], dtype=np.float32) / 255
+        linear = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+        (output / "object-colors.bin").write_bytes(linear.astype("<f4").tobytes())
+        metadata["object"]["colors"] = "object-colors.bin"
     if face_dtype == "<u4":
         metadata["object"]["indexType"] = "uint32"
     if object_texture is not None:

@@ -15,12 +15,13 @@ export async function loadReconstruction(manifestUrl) {
     if (version) url.searchParams.set("v", version);
     return url;
   };
-  const [handVertices, handFaces, objectVertices, objectFaces, objectPoses, objectUv] = await Promise.all([
+  const [handVertices, handFaces, objectVertices, objectFaces, objectPoses, objectColors, objectUv] = await Promise.all([
     typedArray(assetUrl(metadata.hand.vertices), Float32Array),
     typedArray(assetUrl(metadata.hand.faces), Uint16Array),
     typedArray(assetUrl(metadata.object.vertices), Float32Array),
     typedArray(assetUrl(metadata.object.faces), metadata.object.indexType === "uint32" ? Uint32Array : Uint16Array),
     typedArray(assetUrl(metadata.object.poses), Float32Array),
+    metadata.object.colors ? typedArray(assetUrl(metadata.object.colors), Float32Array) : null,
     metadata.object.texture?.uv
       ? typedArray(assetUrl(metadata.object.texture.uv), Float32Array)
       : Promise.resolve(null),
@@ -30,6 +31,6 @@ export async function loadReconstruction(manifestUrl) {
     : null;
   return {
     metadata, handVertices, handFaces, objectVertices, objectFaces, objectPoses,
-    objectUv, objectTextureUrl,
+    objectUv, objectTextureUrl, objectColors,
   };
 }

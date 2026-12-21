@@ -7,6 +7,14 @@ if (!response.ok) throw new Error(`Could not load manifest: ${response.status}`)
 const manifest = await response.json();
 const catalog = manifest.catalog || {};
 const card = (sample, index) => {
+  if (sample.directReconstruction) {
+    return `<a class="sample-card" href="${base}${catalog.sampleRoot}/${encodeURIComponent(sample.id)}/">
+      <div class="card-number">${String(index + 1).padStart(2, "0")}</div>
+      <div class="eyebrow">${sample.dataset} / ${sample.split} / ${sample.baselines[0].label}</div>
+      <h2>${sample.label}</h2>
+      <div class="sample-meta"><span>${sample.frameCount} frames</span><span>${sample.fps} fps</span><span>2D · 3D</span></div>
+    </a>`;
+  }
   const labelParts = sample.label.split(" / ");
   const [subject, sequence, camera] = labelParts.length >= 3
     ? labelParts

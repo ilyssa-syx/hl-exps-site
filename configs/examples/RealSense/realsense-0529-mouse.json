@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "realsense-0529-mouse",
+  "label": "Mouse",
+  "dataset": "RealSense",
+  "split": "0529",
+  "fps": 60,
+  "frameCount": 1200,
+  "objectName": "Mouse",
+  "description": "20 seconds of single-camera RGB video. The right hand is tracked in 1,125 frames. Frames 16–90 show only the mouse reconstruction.",
+  "hideMetrics": true,
+  "directReconstruction": true,
+  "baselines": [
+    {
+      "id": "astra-direct",
+      "label": "Astra 6.3",
+      "color": "#36cabe",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/20261221-astra-realsense-v1/mouse/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/20261221-astra-realsense-v1/mouse/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/20261221-astra-realsense-v1/mouse/reconstruction.json"
+        }
+      }
+    }
+  ]
+}

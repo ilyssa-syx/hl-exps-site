@@ -48,7 +48,8 @@ const palette = ["#55a7ff", "#ff6f91", "#62e0c5", "#f6c85f"];
 const colors = Object.fromEntries(example.baselines.map((item, index) => [
   item.id, item.color || palette[index % palette.length],
 ]));
-const selected = new Set();
+const direct = example.directReconstruction === true;
+const selected = new Set(direct ? [example.baselines[0].id] : []);
 const reconstructionCache = new Map();
 const reconstructionFor = (item) => {
   if (!reconstructionCache.has(item.id)) {
@@ -144,16 +145,16 @@ const app = document.querySelector("#app");
 app.classList.toggle("report-page", Boolean(example.reportMetrics) && !example.hideMetrics);
 app.innerHTML = `
   <aside class="sidebar">
-    <a class="brand" href="${base}${catalogPath}"><span class="brand-mark">HL</span><span><strong>Experiments</strong><small>${example.split.startsWith("train") ? "training comparison" : "test comparison"}</small></span></a>
-    <div class="sidebar-label">Visible baselines</div>
+    <a class="brand" href="${base}${catalogPath}"><span class="brand-mark">HL</span><span><strong>Experiments</strong><small>${direct ? "self-recorded" : example.split.startsWith("train") ? "training comparison" : "test comparison"}</small></span></a>
+    <div class="sidebar-label">${direct ? "Reconstruction" : "Visible baselines"}</div>
     <nav class="baseline-controls">${baselineControls}</nav>
-    <p class="sidebar-hint">No baselines selected by default. Select a baseline to load and show it; select again to hide it.</p>
+    <p class="sidebar-hint">${direct ? "Toggle Astra to show or hide the reconstruction." : "No baselines selected by default. Select a baseline to load and show it; select again to hide it."}</p>
     <a class="repo-link" href="https://github.com/ilyssa-syx/hl-exps-site">GitHub repository ↗</a>
   </aside>
   <main>
     <div class="sample-nav"><a href="${isSegment || isReplay ? sequenceHref : `${base}${catalogPath}`}">← ${isReplay ? "sequence comparison" : isSegment ? "sequence metrics" : "all samples"}</a><span><a href="${isSegment ? segmentNeighborHref(-1) : sampleHref(neighbor(-1))}">← previous</a><a href="${isSegment ? segmentNeighborHref(1) : sampleHref(neighbor(1))}">next →</a></span></div>
     <header class="topbar">
-      <div><div class="eyebrow">${example.dataset} / ${example.split} / baseline comparison</div><h1>${example.label}</h1><p>${example.description}</p></div>
+      <div><div class="eyebrow">${example.dataset} / ${example.split} / ${direct ? "hand–object interaction" : "baseline comparison"}</div><h1>${example.label}</h1><p>${example.description}</p></div>
       <div class="meta"><span><small>object</small>${example.objectName}</span><span><small>frames</small>${example.frameCount}</span><span><small>fps</small>${example.fps}</span></div>
     </header>
     ${isReplay ? replayPanel(replay, replayIndex) : ""}
@@ -164,13 +165,13 @@ app.innerHTML = `
         ${spiderCards ? `<button class="tab" data-tab="spider" role="tab">SPIDER</button>` : ""}
       </div>
       <div class="panel active" data-panel="overlay">
-        <div class="stage single overlay-stage"><video id="input-rgb" src="${rgbUrl}" preload="auto" muted playsinline></video><canvas id="overlay-canvas"></canvas><span class="stage-tag">INPUT RGB + SELECTED BASELINES</span></div>
+        <div class="stage single overlay-stage"><video id="input-rgb" src="${rgbUrl}" preload="auto" muted playsinline></video><canvas id="overlay-canvas"></canvas><span class="stage-tag">${direct ? "INPUT RGB" : "INPUT RGB + SELECTED BASELINES"}</span></div>
         <div class="layer-row baseline-legend">${layerChips}</div>
       </div>
       <div class="panel" data-panel="scene" hidden>
         <div class="stage single scene-stage">
           <canvas id="scene-canvas" tabindex="0" aria-label="Interactive 3D reconstruction. Drag to rotate, scroll to zoom, and right-drag to pan."></canvas>
-          <span class="stage-tag">SELECTED BASELINES · CAMERA-SPACE GEOMETRY</span>
+          <span class="stage-tag">${direct ? "" : "SELECTED BASELINES · "}CAMERA-SPACE GEOMETRY</span>
           <div class="scene-controls" aria-label="3D navigation help">
             <span><b>drag</b> rotate</span><span><b>scroll</b> zoom</span><span><b>right-drag</b> pan</span>
             <button id="reset-view" type="button">Reset view</button>
@@ -202,6 +203,7 @@ try {
   document.querySelector(".overlay-stage .stage-tag").textContent = "INPUT RGB · WEBGL OVERLAY UNAVAILABLE";
   preview2d = { setVisible() {}, setProgress() {}, dispose() {} };
 }
+if (direct) preview2d.setVisible(selected);
 let sceneViewer = null;
 let sceneLoading = null;
 let activeTab = "overlay";
@@ -214,7 +216,7 @@ let animationFrame = null;
 function ensureSceneViewer() {
   if (sceneViewer) return Promise.resolve(sceneViewer);
   sceneLoading ??= import("./scene-viewer.js").then(({ SceneViewer }) => {
-    sceneViewer = new SceneViewer(document.querySelector("#scene-canvas"), layers);
+    sceneViewer = new SceneViewer(document.querySelector("#scene-canvas"), layers, { followObject: direct });
     sceneViewer.setVisible(selected);
     sceneViewer.setProgress(currentFrame / Math.max(1, example.frameCount - 1));
     return sceneViewer;
