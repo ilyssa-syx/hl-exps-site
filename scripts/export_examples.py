@@ -147,6 +147,7 @@ COLLECTIONS = (
                 {"label": "HOCap Train · Review 20", "url": "experiments/hocap-train20/"},
                 {"label": "SHOWMe Train · Review 20", "url": "experiments/showme-train20/"},
                 {"label": "DexHOI Train · Review 12", "url": "experiments/dexhoi-train12/"},
+                {"label": "RealSense · Astra · Review 3", "url": "experiments/realsense-train3/"},
             ],
         },
     },
