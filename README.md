@@ -344,3 +344,21 @@ with its matching R2 prefix before deploying updated page configs.
 `baselines[].views.overlay2d.rgb` is required for real samples. It points to either a
 published input RGB video or, in a future schema revision, an RGB image
 sequence. Camera-space overlay geometry is rendered above that RGB layer.
+
+## 4D-HOF on HO3D
+
+The 18 HO3D stride-5 reports show the second refinement pass of the released
+4D-HOF network. The 3,590 displayed frames include frames without eligible
+annotations. The original evaluator scores 3,183 frames. Its CA and IV use
+5 mm surface voxels. Custom scores, contact IoU and penetration depth are
+unavailable for this row.
+
+To regenerate, use the 4D-HOF Python environment with embreex installed.
+Supply the verified evaluation directory (including its frozen codebase)
+and the official asset directory containing mano and ho3dv3_init. Use a
+fresh release prefix and publish only that prefix before deploying the site.
+
+```bash
+python scripts/export_4dhof.py "$run" "$assets" --release "$release"
+npm run build
+```

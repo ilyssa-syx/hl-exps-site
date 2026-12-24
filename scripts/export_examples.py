@@ -307,6 +307,32 @@ def add_reconstructions(payload, releases, oakink):
         rows[:] = rows[-n:] + rows[:-n]
 
 
+def add_4dhof(payload, spec):
+    scene = payload["id"].split("--", 1)[1]
+    data = spec["sequences"][scene]
+    if data["frameCount"] != payload["frameCount"]:
+        raise ValueError(f"4D-HOF timeline mismatch for {scene}")
+    rgb = payload["baselines"][0]["views"]["overlay2d"]["rgb"]
+    url = f"experiments/{spec['release']}/{scene}/reconstruction.json"
+    label, color = "4D-HOF", "#e35d21"
+    payload["baselines"].append({
+        "id": "4dhof", "label": label, "color": color,
+        "coverageNote": f"4D-HOF · second pass · {data['frameCount']} stride-5 frames",
+        "views": {"overlay2d": {"rgb": rgb, "reconstruction": url},
+                  "scene3d": {"reconstruction": url}},
+    })
+    report = payload["reportMetrics"]
+    report["rows"].append({
+        "baselineId": "4dhof", "label": label, "color": color,
+        "values": data["values"], "evaluatedFrames": data["evaluatedFrames"],
+        "customValues": {},
+        "source": {"dataset": "ho3d", "method": "4dhof", "evaluation": spec["evaluation"],
+                   "officialProtocol": spec["evaluator"], "predictionSha256": data["predictionSha256"]},
+    })
+    report["note"] += (" The 4D-HOF row uses the released network and evaluator on valid correspondence"
+                       " frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.")
+
+
 def export_collection(collection: dict) -> int:
     examples, seen = [], set()
     astra = json.loads((ROOT / "configs/astra-first90.json").read_text())
@@ -320,6 +346,7 @@ def export_collection(collection: dict) -> int:
     mesh_cd = json.loads((ROOT / "configs/astra-recon38-mesh-cd.json").read_text())
     mesh_val_cd = json.loads((ROOT / "configs/astra-recon38-mesh-val-cd.json").read_text())
     pen_contact = json.loads((ROOT / "configs/astra38-pen-contact.json").read_text())
+    hof = json.loads((ROOT / "configs/4dhof-ho3d.json").read_text())
     releases = (val115, fm, open90, simplified, mesh, mesh_cd, mesh_val_cd, pen_contact)
     for group in collection["config_groups"]:
         paths = sorted(group["config_dir"].glob("*.json"))
@@ -388,6 +415,8 @@ def export_collection(collection: dict) -> int:
             if "reportMetrics" in payload:
                 add_report_layers(payload, astra, "first90Score")
                 add_reconstructions(payload, releases, oakink=False)
+                if payload["id"].startswith("ho3d-report-stride5--"):
+                    add_4dhof(payload, hof)
             elif group.get("oakink_report"):
                 add_reconstructions(payload, releases, oakink=True)
             seen.add(payload["id"])

@@ -388,3 +388,30 @@ test("Pen + Contact checkpoints have matched layers and signed metrics on all 58
     assert.deepEqual(totals, { dexycb: 255, ho3d: 3183, oakink: 302 });
   }
 });
+
+test("4D-HOF uses the second pass on all 18 stride-5 pages only", () => {
+  const { examples } = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
+  const spec = JSON.parse(fs.readFileSync(new URL("configs/4dhof-ho3d.json", root)));
+  let pages = 0, shown = 0, scored = 0;
+  for (const page of examples) {
+    const layers = page.baselines.filter(b => b.id === "4dhof");
+    const rows = page.reportMetrics?.rows.filter(r => r.baselineId === "4dhof") ?? [];
+    const expected = Number(page.id.startsWith("ho3d-report-stride5--"));
+    assert.equal(layers.length, expected);
+    assert.equal(rows.length, expected);
+    if (!expected) continue;
+    const scene = page.id.split("--")[1];
+    const { overlay2d, scene3d } = layers[0].views;
+    assert.equal(scene3d.reconstruction, `experiments/${spec.release}/${scene}/reconstruction.json`);
+    assert.equal(overlay2d.reconstruction, scene3d.reconstruction);
+    assert.deepEqual(overlay2d.rgb, page.baselines.find(b => b.id === "adadex").views.overlay2d.rgb);
+    assert.equal(rows[0].source.predictionSha256, spec.sequences[scene].predictionSha256);
+    assert.deepEqual(rows[0].customValues, {});
+    assert.match(reportMetricsTable(page.reportMetrics), /4D-HOF/);
+    assert.ok(Object.values(rows[0].values).every(Number.isFinite));
+    shown += page.frameCount;
+    scored += rows[0].evaluatedFrames;
+    pages++;
+  }
+  assert.deepEqual([pages, shown, scored], [18, 3590, 3183]);
+});
