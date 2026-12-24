@@ -142,7 +142,7 @@ COLLECTIONS = (
                 {"dataset": "DexYCB Train", "split": "train", "title": "DexYCB Train · Astra 38 V1 & V2 @115", "anchor": "dexycb-train"},
                 {"dataset": "HO3D Train", "split": "train stride-5", "title": "HO3D Train · Astra 38 V1 & V2 @115 and q0014", "anchor": "ho3d-train"},
             ],
-            "relatedCatalogs": [],
+            "relatedCatalogs": [{"label": "OakInk Train · Review 20", "url": "experiments/oakink-train20/"}],
         },
     },
 )

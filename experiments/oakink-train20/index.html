@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OakInk SP0 · Training review</title>
+  <link rel="stylesheet" href="../../src/style.css">
+  <style>
+    .review {width:min(1230px,94%);margin:auto;padding:38px 0}
+    .review a, .review output {color:var(--mint)}
+    .review h1 {font-size:clamp(26px,5vw,48px);margin:22px 0 8px}
+    .review p,.review small {color:#aab8c8;line-height:1.6}
+    .review nav {position:sticky;top:0;z-index:2;background:#090d14f5;display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 0}
+    .review select,.review button {background:var(--panel);border:1px solid #384659;border-radius:8px;color:inherit;padding:9px;cursor:pointer}
+    .review button:hover {border-color:var(--mint)}
+    #grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:20px}
+    .review article {border:1px solid var(--line);border-radius:15px;background:var(--panel);overflow:hidden}
+    .review article section {padding:16px}
+    .review video {width:100%;aspect-ratio:4/3;display:block;background:#05080c}
+    .review h2 {font-size:21px;margin:7px 0;text-transform:capitalize}
+    .review input {width:100%;accent-color:var(--mint);margin:14px 0}
+    .review footer {display:flex;gap:6px;align-items:center}
+    .review footer a {margin-left:auto;font-size:13px}
+    .review small {font:11px monospace;overflow-wrap:anywhere;display:block;margin-top:12px}
+  </style>
+</head>
+<body>
+  <main class="review">
+    <a href="../../">← Experiment samples</a>
+    <h1>OakInk SP0 · Training review</h1>
+    <p>20 categories · 11 participants · 1,426 frames · 5 clips per view<br>
+    Playback at 15 fps skips held-out frames. Use the slider to check original frame IDs.
+    The mint overlay shows the full object silhouette in the first frame.</p>
+    <nav>
+      <select aria-label="Action" id="action"><option value="">All actions</option><option value="use">Use (7)</option><option value="hold">Hold (7)</option><option value="liftup">Lift up (6)</option></select>
+      <select aria-label="Camera" id="camera"><option value="">All views</option><option value="north_east">North east</option><option value="north_west">North west</option><option value="south_east">South east</option><option value="south_west">South west</option></select>
+      <output id="count" aria-live="polite">Loading…</output>
+    </nav>
+    <div id="grid"></div>
+    <p>Source · <a href="https://oakink.net/">OakInk</a> · Yang et al., CVPR 2022</p>
+  </main>
+  <script type="module" src="./review.js"></script>
+</body>
+</html>
