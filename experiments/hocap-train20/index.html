@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HOCap · Training review</title>
+  <link rel="stylesheet" href="../../src/style.css">
+  <style>
+    .review {width:min(1230px,94%);margin:auto;padding:38px 0}
+    .review a, .review output {color:var(--mint)}
+    .review h1 {font-size:clamp(26px,5vw,48px);margin:22px 0 8px}
+    .review p,.review small {color:#aab8c8;line-height:1.6}
+    .review nav {position:sticky;top:0;z-index:2;background:#090d14f5;display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 0}
+    .review select,.review button {background:var(--panel);border:1px solid #384659;border-radius:8px;color:inherit;padding:9px;cursor:pointer}
+    .review button:hover {border-color:var(--mint)}
+    #grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:20px}
+    .review article {border:1px solid var(--line);border-radius:15px;background:var(--panel);overflow:hidden}
+    .review article section {padding:16px}
+    .review video {width:100%;aspect-ratio:4/3;display:block;background:#05080c}
+    .review h2 {font-size:21px;margin:7px 0;text-transform:capitalize}
+    .review input {width:100%;accent-color:var(--mint);margin:14px 0}
+    .review footer {display:flex;gap:6px;align-items:center}
+    .review footer button:last-child {margin-left:auto}
+    .review button[aria-pressed=true] {color:var(--mint);border-color:var(--mint)}
+    .review b {color:var(--orange);font-size:12px}
+    .review article {scroll-margin-top:135px}
+    .review article:target {border-color:var(--mint)}
+    .review small {font:11px monospace;overflow-wrap:anywhere;display:block;margin-top:12px}
+  </style>
+</head>
+<body>
+  <main class="review">
+    <a href="../../">← Experiment samples</a>
+    <h1>HOCap · Training review</h1>
+    <p>20 objects · 20 recordings · 8 cameras · 4,584 frames<br>
+    The mint outline marks the target, including occluded parts. Toggle it to inspect the original view.
+    Playback uses 30 fps with held-out frames skipped. Source IDs follow the original recording.</p>
+    <nav>
+      <select aria-label="Action" id="action">
+        <option value="">All actions</option>
+        <option value="pick-and-place">Pick and place (10)</option>
+        <option value="affordance usage">Affordance usage (10)</option>
+      </select>
+      <select aria-label="Camera" id="camera"><option value="">All cameras</option></select>
+      <select aria-label="Framing" id="edge"><option value="">All clips</option><option value="edge">Target touches edge (4)</option></select>
+      <output id="count" aria-live="polite">Loading…</output>
+    </nav>
+    <div id="grid"></div>
+    <p>Source · <a href="https://irvlutd.github.io/HOCap/">HO-Cap</a> · IRV Lab, UT Dallas</p>
+  </main>
+  <script type="module" src="./review.js"></script>
+</body>
+</html>
