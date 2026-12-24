@@ -1,6 +1,7 @@
 import rows from "./review.json";
 
-const base = import.meta.env.VITE_ASSET_BASE_URL + "experiments/20261224-hocap-train20-v1/";
+const base = import.meta.env.VITE_ASSET_BASE_URL + "experiments/20261224-hocap-train20-";
+const updated = new Set(["G10_4", "G05_2", "G06_2"]);
 const grid = document.querySelector("#grid");
 const action = document.querySelector("#action");
 const camera = document.querySelector("#camera");
@@ -12,7 +13,7 @@ for (const id of [...new Set(rows.map(row => row.camera))].sort()) {
 
 function card(row, i) {
   const node = document.createElement("article");
-  const url = base + row.obj;
+  const url = base + (updated.has(row.obj) ? "v2/" : "v1/") + row.obj;
   const size = row.frames.length;
   node.id = row.obj;
   node.innerHTML = `
