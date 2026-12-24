@@ -1,6 +1,7 @@
 import rows from "./review.json";
 
-const base = import.meta.env.VITE_ASSET_BASE_URL + "experiments/20261224-showme-train20-v1/";
+const base = import.meta.env.VITE_ASSET_BASE_URL + "experiments/20261224-showme-train20-";
+const v2 = new Set(["20220705173214", "20220812180133", "20220811154947"]);
 const grid = document.querySelector("#grid");
 const object = document.querySelector("#object");
 const edge = document.querySelector("#edge");
@@ -9,7 +10,7 @@ rows.forEach(row => object.add(new Option(row.name.replaceAll("_", " "), row.obj
 
 function card(row, i) {
   const node = document.createElement("article");
-  const url = base + row.obj;
+  const url = base + (v2.has(row.obj) ? "v2/" : "v1/") + row.obj;
   const size = row.frames.length;
   node.id = row.obj;
   node.innerHTML = `
