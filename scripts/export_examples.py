@@ -293,6 +293,8 @@ def add_reconstructions(payload, releases, oakink):
         payload["metricNote"] = note
     report = payload["reportMetrics"]
     report["note"] += " V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points."
+    report["note"] += (" Pen + Contact uses signed distance below 4 mm for Contact IoU, with official"
+                       " HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list.")
     # Prepend each group in reverse so the displayed order matches the config order.
     for release in reversed(releases):
         start = len(payload["baselines"])
@@ -317,7 +319,8 @@ def export_collection(collection: dict) -> int:
     mesh = json.loads((ROOT / "configs/astra-recon38-mesh.json").read_text())
     mesh_cd = json.loads((ROOT / "configs/astra-recon38-mesh-cd.json").read_text())
     mesh_val_cd = json.loads((ROOT / "configs/astra-recon38-mesh-val-cd.json").read_text())
-    releases = (val115, fm, open90, simplified, mesh, mesh_cd, mesh_val_cd)
+    pen_contact = json.loads((ROOT / "configs/astra38-pen-contact.json").read_text())
+    releases = (val115, fm, open90, simplified, mesh, mesh_cd, mesh_val_cd, pen_contact)
     for group in collection["config_groups"]:
         paths = sorted(group["config_dir"].glob("*.json"))
         if not paths:

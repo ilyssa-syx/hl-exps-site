@@ -43,6 +43,14 @@ development. The scorer still evaluates all 38 training sequences. All 58 test
 sequences have geometry and both sets of scores. Use `--mesh-val-cd` with a
 fresh release name to regenerate `configs/astra-recon38-mesh-val-cd.json`.
 
+Rows nine and ten compare Astra 38 Pen + Contact q0005 (170.52/220) and
+q0007 (173.31/220) on all 58 test pages. q0007 is the first checkpoint
+to cross 173 in the continuation. Both rows include 4D-HOF v3 CA, Contact IoU,
+IV and PD. Earlier reports leave these columns blank. The two runs use the
+official HO3D vertex flags and signed distance below 4 mm for the other GT
+sets and all predictions. The official HO3D frame list selects 3,183 valid
+frames. To regenerate, use `--pen-contact` with a new release name.
+
 The reconstruction rows show Custom v3 means on eligible frames, including
 HO3D wrist rotation. Earlier rows retain their scored CD-H and hand IoU
 statistics. The custom frame count covers CD-H. The five paper metrics use

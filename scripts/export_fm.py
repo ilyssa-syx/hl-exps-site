@@ -23,6 +23,11 @@ DATASETS = {
     "ho3d": ("ho3d_report_stride5_first_frame_gt_modal", 18, 3590),
     "oakink": ("oakink1_sp0_sample20_first_frame_gt_amodal_v1", 20, 1510),
 }
+PEN_CONTACT = (
+    (38, "astra-recon38-scale-cdh-wa-pen-contact-170-7h-r1", 5, "#ff766c"),
+    (38, "astra-recon38-scale-cdh-wa-pen-contact-170-cont-r1", 7, "#5de5ff"),
+)
+PEN_ROOTS = {5: "pen-contact-b", 7: "pen-contact-b-cont"}
 MESH_VAL_CD = ((38, "astra-recon38-amodal-mesh-val-cd-108-7h-r1", 23, "#fbbf24"),)
 MESH_CD = ((38, "astra-recon38-amodal-mesh-cd-108-7h-r1", 24, "#f472b6"),)
 MESH = ((38, "astra-recon38-amodal-mesh-90-7h-r1", 31, "#2dd4bf"),)
@@ -92,7 +97,7 @@ def geometry(dataset, inputs, result, mano, output, evaluated):
     return len(source)
 
 
-def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
+def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets, *, contact=False):
     name, count, frames = datasets[dataset]
     data = archive / "data" / name
     pred = read(root / "predictions/run_manifest.json")
@@ -117,7 +122,7 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
             or pred["input_fingerprint"]["dataset_manifest_sha256"] != digest(data / "manifest.json")
             or not (pred["split"] == custom["split"] == paper["split"] == "test")
             or not (custom["dataset"] == paper["dataset"] == dataset)
-            or custom["protocol"] != "custom-test/v3" or paper["schema"] != "hoi-4dhof/v2"
+            or custom["protocol"] != "custom-test/v3" or paper["schema"] != ("hoi-4dhof/v3" if contact else "hoi-4dhof/v2")
             or custom["frame_count"] != frames or paper["protocol"]["stride"] != 5
             or custom["successful_sequences"] != successes
             or paper["successful_sequences"] != successes - len(paper_only)
@@ -142,6 +147,17 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
                 raise ValueError(f"OakInk inputs differ for {seq}")
     result = import_run(root, assets, candidate, custom_columns=CUSTOM_V3_COLUMNS)
     rows = result["sequences"]
+    if contact:
+        if "signed distance < 4 mm" not in paper["definition"]["Contact_IoU"]:
+            raise ValueError(f"Unexpected contact protocol for {root.name}")
+        for record in paper["sequences"]:
+            metrics = record["metrics"]
+            values = rows[record["sequence_id"]]["values"]
+            for field in ("CA", "Contact_IoU", "IV_cm3", "PD_mm"):
+                value = float(metrics[field])
+                if not np.isfinite(value) or value < 0 or (field in ("CA", "Contact_IoU") and value > 1):
+                    raise ValueError(f"Invalid {field} in {root.name}")
+                values[field] = value
     for seq in paper_only:
         if "values" in rows[seq]:
             raise ValueError(f"Unexpected official scores for {seq}")
@@ -169,7 +185,9 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets):
 def export(archive, assets, profile):
     datasets = VAL_DATASETS if profile == "val115" else DATASETS
     runs, oakink = [], {}
+    contact = profile == "pen_contact"
     candidates = {
+        "pen_contact": PEN_CONTACT,
         "mesh_val_cd": MESH_VAL_CD, "mesh_cd": MESH_CD, "mesh": MESH,
         "open90": OPEN90, "simplified": SIMPLIFIED, "val115": VAL115, "fm": CANDIDATES,
     }[profile]
@@ -177,12 +195,21 @@ def export(archive, assets, profile):
         training = archive / "runs" / f"run-{slug}"
         state = read(training / "state.json")
         candidate = read(training / f"queries/{query:04d}/response.json")
-        if (candidate["status"] != "complete" or not (state["best_query"] == candidate["query"] == query)
-                or state["best_score"] != candidate["score"]):
+        if contact:
+            # The first crossing of 173 is q0007, although a later query scored higher.
+            record, = [r for r in state["queries"] if r["query"] == query]
+            if (candidate["query"] != query or candidate["status"] != "complete"
+                    or any(record[k] != candidate[k] for k in ("status", "code_sha256", "score"))):
+                raise ValueError(f"Checkpoint mismatch for {slug}")
+        elif (candidate["status"] != "complete" or not (state["best_query"] == candidate["query"] == query)
+              or state["best_score"] != candidate["score"]):
             raise ValueError(f"Unexpected best query for {slug}")
         run = {"id": f"astra-fm{size}", "label": f"Astra {size} Recon Open · q{query:04d}",
                "color": color, "score": candidate["score"], "codeSha256": candidate["code_sha256"]}
-        if profile == "mesh":
+        if contact:
+            run.update(id=f"astra38-pen-contact-q{query:04d}",
+                       label=f"Astra 38 Pen + Contact · q{query:04d} · {candidate['score']:.2f}/220")
+        elif profile == "mesh":
             run.update(id="astra-recon38-mesh", label="astra 38 recon open mesh prompt")
         elif profile == "mesh_cd":
             run.update(id="astra-recon38-mesh-cd", label="astra 38 recon open mesh prompt + object CD 108/140")
@@ -196,9 +223,10 @@ def export(archive, assets, profile):
         elif profile == "val115":
             version = size.split("-")[-1].upper()
             run["label"] = f"Astra 38 {version} @115 · q{query:04d}"
+        prefix = PEN_ROOTS[query] if contact else slug
         for dataset in datasets:
-            root = archive / "eval_runs" / f"{slug}-q{query:04d}-{dataset}-test"
-            run[dataset] = export_dataset(archive, root, assets, dataset, candidate, oakink, datasets)
+            root = archive / "eval_runs" / f"{prefix}-q{query:04d}-{dataset}-test"
+            run[dataset] = export_dataset(archive, root, assets, dataset, candidate, oakink, datasets, contact=contact)
             if runs and runs[0][dataset]["rgbSha256"] != run[dataset]["rgbSha256"]:
                 raise ValueError(f"RGB inputs differ on {dataset}")
         runs.append(run)
@@ -210,6 +238,8 @@ def main():
     parser.add_argument("archive", type=Path, help="Root containing runs/, eval_runs/ and data/")
     group = parser.add_mutually_exclusive_group()
     parser.set_defaults(profile="fm")
+    group.add_argument("--pen-contact", dest="profile", action="store_const", const="pen_contact",
+                       help="Export the signed contact checkpoints q0005 and q0007")
     group.add_argument("--mesh-val-cd", dest="profile", action="store_const", const="mesh_val_cd",
                        help="Export Astra 38 q0023 with Open Mesh, validation and Object CD on all three reports")
     group.add_argument("--mesh-cd", dest="profile", action="store_const", const="mesh_cd",
@@ -236,6 +266,7 @@ def main():
     for example in (oakink.values() if args.profile == "fm" else []):
         (OAKINK / (example["id"] + ".json")).write_text(json.dumps(example, indent=2) + "\n")
     target = {
+        "pen_contact": "astra38-pen-contact.json",
         "mesh_val_cd": "astra-recon38-mesh-val-cd.json",
         "mesh_cd": "astra-recon38-mesh-cd.json",
         "mesh": "astra-recon38-mesh.json",

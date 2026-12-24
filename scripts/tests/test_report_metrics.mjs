@@ -198,7 +198,7 @@ test("the 20 OakInk reports stay separate from the 11 GT-texture examples", () =
     assert.equal(report.frameCount, page.frameCount);
     assert.deepEqual(report.baselines[0].views.overlay2d.rgb, page.baselines[0].views.overlay2d.rgb);
   }
-  assert.ok(reports.every((e) => e.baselines.length === 8 && e.reportMetrics.rows.length === 8));
+  assert.ok(reports.every((e) => e.baselines.length === 10 && e.reportMetrics.rows.length === 10));
 });
 
 test("Val @115 reports retain V1 timeout and all 115 valid reconstructions", () => {
@@ -359,3 +359,32 @@ for (const [id, label, runSuffix, query, index] of [
     assert.deepEqual(counts, { dexycb: 20, ho3d: 18, oakink: 20 });
   });
 }
+
+test("Pen + Contact checkpoints have matched layers and signed metrics on all 58 reports", () => {
+  const { examples } = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
+  const pages = examples.filter((e) => e.reportMetrics);
+  assert.equal(pages.length, 58);
+  for (const q of ["q0005", "q0007"]) {
+    const totals = { dexycb: 0, ho3d: 0, oakink: 0 };
+    for (const page of pages) {
+      const id = "astra38-pen-contact-" + q;
+      const layer = page.baselines.find(b => b.id === id);
+      const row = page.reportMetrics.rows.find(r => r.baselineId === id);
+      const url = layer.views.scene3d.reconstruction;
+      assert.equal(url, layer.views.overlay2d.reconstruction);
+      assert.ok(url.endsWith("/" + row.source.evaluation + "/" + page.id.split("--")[1] + "/reconstruction.json"));
+      assert.ok(row.source.evaluation.includes("-" + q + "-"));
+      assert.equal(row.source.officialProtocol, "hoi-4dhof/v3");
+      totals[page.id.split("-")[0]] += row.evaluatedFrames;
+      const html = reportMetricsTable({ ...page.reportMetrics, rows: [row] });
+      assert.match(html, /Contact IoU/);
+      for (const field of ["CA", "Contact_IoU", "PD_mm", "IV_cm3"]) {
+        const v = row.values[field];
+        assert.ok(Number.isFinite(v));
+        const formatted = ["CA", "Contact_IoU"].includes(field) ? (100 * v).toFixed(2) : v.toFixed(3);
+        assert.ok(html.includes(">" + formatted + "</td>"));
+      }
+    }
+    assert.deepEqual(totals, { dexycb: 255, ho3d: 3183, oakink: 302 });
+  }
+});
