@@ -1,23 +1,24 @@
 import rows from "./review.json";
 
-const base = import.meta.env.VITE_ASSET_BASE_URL + "experiments/20261224-showme-train20-";
-const v2 = new Set(["20220705173214", "20220812180133", "20220811154947"]);
+const base = import.meta.env.VITE_ASSET_BASE_URL + "experiments/20261224-showme-stride3-v1/";
 const grid = document.querySelector("#grid");
 const object = document.querySelector("#object");
 const edge = document.querySelector("#edge");
 const fps = 8;
-rows.forEach(row => object.add(new Option(row.name.replaceAll("_", " "), row.obj)));
+rows.forEach((row, i) => object.add(new Option(
+  String(i + 1).padStart(2, "0") + " · " + row.name.replaceAll("_", " "), row.obj
+)));
 
 function card(row, i) {
   const node = document.createElement("article");
-  const url = base + (v2.has(row.obj) ? "v2/" : "v1/") + row.obj;
+  const url = base + row.obj;
   const size = row.frames.length;
   node.id = row.obj;
   node.innerHTML = `
     <section>
       <div class="eyebrow">${String(i + 1).padStart(2, "0")} · ${row.obj} · ${size} frames</div>
       <h2>${row.name.replaceAll("_", " ")}</h2>
-      <div><a href="#${row.obj}">Permalink</a>
+      <div><a href="#${row.obj}">Source ${row.frames[0]}–${row.frames.at(-1)} · step 3</a>
       ${row.edge_frames ? ` · <b>At edge in ${row.edge_frames} frames</b>` : ""}</div>
     </section>
     <video controls playsinline muted preload="none" poster="${url}-target.jpg" src="${url}-target.mp4"></video>

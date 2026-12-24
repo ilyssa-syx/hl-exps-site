@@ -32,12 +32,14 @@
   <main class="review">
     <a href="../../">← Experiment samples</a>
     <h1>SHOWMe · Training review</h1>
-    <p>Local training shortlist · 20 objects · 80 frames each · 1,600 frames<br>
-    Samples are unevenly spaced and play at 8 frames per second. Source shows the original frame number.
-    The mint outline includes hidden parts. Low occlusion jumps to an in-frame view with the least estimated hand overlap.</p>
+    <p>20 random recordings out of 96 · 154–283 frames each · 3,982 frames<br>
+    Every third source frame is kept. Each clip starts at a random position and contains 150–300 samples, limited by the recording length. Seed 20261224.<br>
+    Previews play at 8 fps. Source shows the original frame number.
+    The mint outline includes hidden parts. Low occlusion jumps to an in-frame view with the least estimated hand overlap.<br>
+    Clip 17 uses the matching spatula mesh from clip 03 with its own original poses. Check the alignment of clips 04 and 09 near the edges of the objects.</p>
     <nav>
-      <select aria-label="Object" id="object"><option value="">All objects</option></select>
-      <select aria-label="Framing" id="edge"><option value="">All clips</option><option value="edge">Target touches edge (5)</option></select>
+      <select aria-label="Object" id="object"><option value="">All recordings</option></select>
+      <select aria-label="Framing" id="edge"><option value="">All clips</option><option value="edge">Target touches edge</option></select>
       <output id="count" aria-live="polite">Loading…</output>
     </nav>
     <div id="grid"></div>
