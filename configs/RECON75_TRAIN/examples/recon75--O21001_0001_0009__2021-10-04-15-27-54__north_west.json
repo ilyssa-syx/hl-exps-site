@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "id": "recon75--O21001_0001_0009__2021-10-04-15-27-54__north_west",
+  "label": "O21001_0001_0009__2021-10-04-15-27-54__north_west",
+  "dataset": "OakInk",
+  "split": "train",
+  "fps": 30,
+  "frameCount": 68,
+  "objectName": "OakInk",
+  "description": "Compare the frozen q0185 training prediction with the dataset annotations.",
+  "defaultBaseline": "q0185",
+  "baselines": [
+    {
+      "id": "q0185",
+      "label": "Astra 75 \u00b7 q0185",
+      "color": "#ff945c",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/recon75-q0185/O21001_0001_0009__2021-10-04-15-27-54__north_west/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/recon75-q0185/O21001_0001_0009__2021-10-04-15-27-54__north_west/q0185/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/recon75-q0185/O21001_0001_0009__2021-10-04-15-27-54__north_west/q0185/reconstruction.json"
+        }
+      },
+      "metrics": {
+        "addAligned": {
+          "mean": 1.1160738604033695
+        },
+        "objectAmodalIou": {
+          "mean": 0.6902775475207497,
+          "scoredMean": 0.6902775475207497
+        },
+        "handAmodalIou": {
+          "mean": 0.7897736482760486,
+          "scoredMean": 0.7897736482760486
+        },
+        "cdH": {
+          "mean": 3.614236612530316,
+          "scoredMean": 3.614236612530316
+        },
+        "objRel": {
+          "mean": 2.2289126434488526
+        },
+        "wristTranslation": {
+          "mean": 11.1687871112543,
+          "scoredMean": 11.1687871112543
+        },
+        "wristRotation": {
+          "mean": 10.3289992388557,
+          "scoredMean": 10.3289992388557
+        }
+      },
+      "nativeMetrics": {
+        "label": "q0185 training diagnostics",
+        "frameCount": 68,
+        "columns": [
+          {
+            "label": "Score",
+            "unit": "/ 250",
+            "value": 152.9414067370345
+          },
+          {
+            "label": "WA-MPJPE",
+            "unit": "mm",
+            "value": 13.673140118602944
+          },
+          {
+            "label": "Object CD",
+            "unit": "cm\u00b2",
+            "value": 0.3001540917524462
+          },
+          {
+            "label": "Scale consistency",
+            "unit": "log",
+            "value": 0.030970441265018467
+          },
+          {
+            "label": "Relative size",
+            "unit": "log",
+            "value": 0.0453041265045524
+          },
+          {
+            "label": "IV",
+            "unit": "cm\u00b3",
+            "value": 1.3731617647058822
+          },
+          {
+            "label": "PD",
+            "unit": "mm",
+            "value": 0.01094187270192539
+          },
+          {
+            "label": "CA",
+            "unit": "",
+            "value": 0.9117647058823529
+          },
+          {
+            "label": "Contact IoU",
+            "unit": "",
+            "value": 0.2786179517386865
+          },
+          {
+            "label": "Object T acc.",
+            "unit": "mm/s\u00b2",
+            "value": 1463.960516821521
+          },
+          {
+            "label": "Object R acc.",
+            "unit": "\u00b0/s\u00b2",
+            "value": 2070.9272799568744
+          },
+          {
+            "label": "Wrist T acc.",
+            "unit": "mm/s\u00b2",
+            "value": 4320.954312103275
+          },
+          {
+            "label": "Wrist R acc.",
+            "unit": "\u00b0/s\u00b2",
+            "value": 792.765537574107
+          },
+          {
+            "label": "Joint acc.",
+            "unit": "mm/s\u00b2",
+            "value": 1102.0601092108518
+          }
+        ],
+        "note": "The score uses all 20 components. Acceleration columns show errors."
+      }
+    },
+    {
+      "id": "reference",
+      "label": "Ground truth",
+      "color": "#2ce4da",
+      "views": {
+        "overlay2d": {
+          "rgb": {
+            "type": "video",
+            "url": "experiments/recon75-q0185/O21001_0001_0009__2021-10-04-15-27-54__north_west/input-rgb.mp4"
+          },
+          "reconstruction": "experiments/recon75-q0185/O21001_0001_0009__2021-10-04-15-27-54__north_west/reference/reconstruction.json"
+        },
+        "scene3d": {
+          "reconstruction": "experiments/recon75-q0185/O21001_0001_0009__2021-10-04-15-27-54__north_west/reference/reconstruction.json"
+        }
+      },
+      "metricStatus": "not-evaluated",
+      "metricNote": "Reference geometry"
+    }
+  ],
+  "metricLabel": "Training \u00b7 q0185",
+  "metricNote": "Reference hand available on 68 of 68 frames. CD-H uses 68 frames.",
+  "codeSha256": "bc0ea4e02d7ed5803837c217325ba3f4b3b1528593f3be3043aed4bb8b76ae66"
+}

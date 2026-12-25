@@ -8,7 +8,12 @@ import { selectedStageIndex, replayExample, replaySidebarLink, replayPanel } fro
 const base = import.meta.env.BASE_URL;
 const assetBase = import.meta.env.VITE_ASSET_BASE_URL || base;
 const versionedAsset = (path) => `${base}${path}?v=${encodeURIComponent(__BUILD_ID__)}`;
-const experimentAsset = (path) => `${assetBase}${path}?v=${encodeURIComponent(__BUILD_ID__)}`;
+const experimentAsset = (path) => {
+  if (__LOCAL_RECON75__ && path.startsWith("experiments/recon75-q0185/")) {
+    return versionedAsset(`assets/${path}`);
+  }
+  return `${assetBase}${path}?v=${encodeURIComponent(__BUILD_ID__)}`;
+};
 const manifestPath = document.body.dataset.manifest || "data/manifest.json";
 const catalogPath = document.body.dataset.catalog || "";
 const response = await fetch(versionedAsset(manifestPath), { cache: "no-store" });
@@ -49,7 +54,8 @@ const colors = Object.fromEntries(example.baselines.map((item, index) => [
   item.id, item.color || palette[index % palette.length],
 ]));
 const direct = example.directReconstruction === true;
-const selected = new Set(direct ? [example.baselines[0].id] : []);
+const initialLayer = direct ? example.baselines[0].id : example.defaultBaseline;
+const selected = new Set(initialLayer ? [initialLayer] : []);
 const reconstructionCache = new Map();
 const reconstructionFor = (item) => {
   if (!reconstructionCache.has(item.id)) {
@@ -107,11 +113,12 @@ const metricColumns = comparisonMetrics([
   { label: "Wrist trans.", unit: "mm", direction: "min", value: (m) => m.wristTranslation.mean },
   { label: "Wrist rot.", unit: "deg", direction: "min", value: (m) => m.wristRotation.mean },
 ], example.baselines);
+const scoreUnit = example.baselines[0].nativeMetrics?.columns.find((c) => c.label === "Score")?.unit ?? "/ 135";
 const trainingScore = (item) => item.nativeMetrics?.columns.find(
-  (column) => column.label === "Score" && column.unit === "/ 135"
+  (column) => column.label === "Score" && column.unit === scoreUnit
 )?.value;
 const scores = example.baselines.map(trainingScore).filter(Number.isFinite);
-const scoreHeader = scores.length ? "<th>Score<small>↑ · / 135</small></th>" : "";
+const scoreHeader = scores.length ? `<th>Score<small>↑ · ${scoreUnit}</small></th>` : "";
 const scoreCell = (item) => {
   if (!scores.length) return "";
   const score = trainingScore(item);
@@ -148,7 +155,7 @@ app.innerHTML = `
     <a class="brand" href="${base}${catalogPath}"><span class="brand-mark">HL</span><span><strong>Experiments</strong><small>${direct ? "self-recorded" : example.split.startsWith("train") ? "training comparison" : "test comparison"}</small></span></a>
     <div class="sidebar-label">${direct ? "Reconstruction" : "Visible baselines"}</div>
     <nav class="baseline-controls">${baselineControls}</nav>
-    <p class="sidebar-hint">${direct ? "Toggle Astra to show or hide the reconstruction." : "No baselines selected by default. Select a baseline to load and show it; select again to hide it."}</p>
+    <p class="sidebar-hint">${direct ? "Toggle Astra to show or hide the reconstruction." : initialLayer ? "Toggle the prediction and reference to compare them separately or together." : "No baselines selected by default. Select a baseline to load and show it; select again to hide it."}</p>
     <a class="repo-link" href="https://github.com/ilyssa-syx/hl-exps-site">GitHub repository ↗</a>
   </aside>
   <main>
@@ -203,7 +210,7 @@ try {
   document.querySelector(".overlay-stage .stage-tag").textContent = "INPUT RGB · WEBGL OVERLAY UNAVAILABLE";
   preview2d = { setVisible() {}, setProgress() {}, dispose() {} };
 }
-if (direct) preview2d.setVisible(selected);
+if (selected.size) preview2d.setVisible(selected);
 let sceneViewer = null;
 let sceneLoading = null;
 let activeTab = "overlay";

@@ -29,6 +29,7 @@ const sampleInputs = htmlInputsBelow(samplesRoot, "sample");
 export default defineConfig({
   base: "/hl-exps-site/",
   define: {
+    __LOCAL_RECON75__: fs.existsSync(path.join(root, "public/assets/experiments/recon75-q0185")),
     __BUILD_ID__: JSON.stringify(process.env.GITHUB_SHA ?? "dev"),
   },
   build: {

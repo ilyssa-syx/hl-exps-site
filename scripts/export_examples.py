@@ -143,12 +143,35 @@ COLLECTIONS = (
                 {"dataset": "HO3D Train", "split": "train stride-5", "title": "HO3D Train · Astra 38 V1 & V2 @115 and q0014", "anchor": "ho3d-train"},
             ],
             "relatedCatalogs": [
+                {"label": "Astra 75 · q0185 · Train", "url": "experiments/recon75-q0185/"},
                 {"label": "OakInk Train · Review 20", "url": "experiments/oakink-train20/"},
                 {"label": "HOCap Train · Review 20", "url": "experiments/hocap-train20/"},
                 {"label": "SHOWMe Train · Review 20", "url": "experiments/showme-train20/"},
                 {"label": "DexHOI Train · Review 12", "url": "experiments/dexhoi-train12/"},
                 {"label": "RealSense · Astra · Review 3", "url": "experiments/realsense-train3/"},
             ],
+        },
+    },
+    {
+        "config_groups": ({
+            "config_dir": ROOT / "configs/RECON75_TRAIN/examples",
+            "expected_baselines": (["q0185", "reference"],),
+        },),
+        "output": PUBLIC_DATA / "recon75-q0185.json",
+        "samples_dir": ROOT / "experiments/recon75-q0185/samples",
+        "manifest_path": "data/recon75-q0185.json",
+        "catalog_path": "experiments/recon75-q0185/",
+        "catalog": {
+            "eyebrow": "Astra 75 · FAH · Training",
+            "title": "q0185 · 168.38 / 250",
+            "description": "75 sequences · 13,087 frames. Compare each reconstruction with its reference. "
+                           "The three Astra clips use pseudo-GT.",
+            "sampleRoot": "experiments/recon75-q0185/samples",
+            "sections": [
+                {"dataset": name, "title": name, "anchor": name.lower()}
+                for name in ("OakInk", "HOCap", "SHOWMe", "DexHOI", "Astra")
+            ],
+            "relatedCatalogs": [{"label": "All experiments", "url": ""}],
         },
     },
 )

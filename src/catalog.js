@@ -7,6 +7,16 @@ if (!response.ok) throw new Error(`Could not load manifest: ${response.status}`)
 const manifest = await response.json();
 const catalog = manifest.catalog || {};
 const card = (sample, index) => {
+  if (sample.defaultBaseline === "q0185") {
+    const metrics = sample.baselines[0].nativeMetrics.columns;
+    const score = metrics.find((item) => item.label === "Score").value;
+    return `<a class="sample-card" href="${base}${catalog.sampleRoot}/${encodeURIComponent(sample.id)}/">
+      <div class="card-number">${String(index + 1).padStart(2, "0")}</div>
+      <div class="eyebrow">${sample.dataset} / q0185</div>
+      <h2 style="overflow-wrap:anywhere">${sample.label}</h2>
+      <div class="sample-meta"><span>${score.toFixed(2)} / 250</span><span>${sample.frameCount} frames</span><span>${sample.fps} fps</span></div>
+    </a>`;
+  }
   if (sample.directReconstruction) {
     return `<a class="sample-card" href="${base}${catalog.sampleRoot}/${encodeURIComponent(sample.id)}/">
       <div class="card-number">${String(index + 1).padStart(2, "0")}</div>
