@@ -374,6 +374,7 @@ def export_collection(collection: dict) -> int:
     mesh = json.loads((ROOT / "configs/astra-recon38-mesh.json").read_text())
     mesh_cd = json.loads((ROOT / "configs/astra-recon38-mesh-cd.json").read_text())
     mesh_val_cd = json.loads((ROOT / "configs/astra-recon38-mesh-val-cd.json").read_text())
+    recon75 = json.loads((ROOT / "configs/astra75-q0185-test.json").read_text())
     pen_contact = json.loads((ROOT / "configs/astra38-pen-contact.json").read_text())
     hof = json.loads((ROOT / "configs/4dhof-ho3d.json").read_text())
     releases = (val115, fm, open90, simplified, mesh, mesh_cd, mesh_val_cd, pen_contact)
@@ -443,7 +444,12 @@ def export_collection(collection: dict) -> int:
             filter_gallery(payload)
             if "reportMetrics" in payload:
                 add_report_layers(payload, astra, "first90Score")
-                add_reconstructions(payload, releases, oakink=False)
+                add_reconstructions(payload, (*releases, recon75), oakink=False)
+                report = payload["reportMetrics"]
+                report["extraCustomColumns"] = recon75["extraColumns"]
+                report["note"] += (" Astra 75 FAH q0185 uses amodal first-frame masks."
+                                   " Custom WA-MPJPE and Contact IoU are available for q0185."
+                                   " A failed 4D-HOF registration leaves the Custom results intact.")
                 if payload["id"].startswith("ho3d-report-stride5--"):
                     add_4dhof(payload, hof)
             elif group.get("oakink_report"):

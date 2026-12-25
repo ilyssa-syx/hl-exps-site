@@ -13,8 +13,10 @@ export function reportMetricsTable(report) {
   const headings = (columns) => columns.map((column) => `<th>${escapeHtml(column.label)}<small>${column.direction === "max" ? "↑" : "↓"} · ${escapeHtml(column.unit)}</small></th>`).join("");
   const paperColumns = report.rows.some((row) => row.source?.officialProtocol === "hoi-4dhof/v3")
     ? [...report.columns, ...contactColumns] : report.columns;
-  const customColumns = report.customColumns || [];
-  const v3Columns = report.customColumnsV3 || customColumns;
+  const extra = (report.extraCustomColumns || []).filter(column =>
+    report.rows.some(row => Number.isFinite(row.customValues?.[column.key])));
+  const customColumns = [...(report.customColumns || []), ...extra];
+  const v3Columns = report.customColumnsV3 ? [...report.customColumnsV3, ...extra] : customColumns;
   const isV3 = (row) => row.source?.customProtocol === "custom-test/v3";
   const customFor = (row) => isV3(row) ? v3Columns : customColumns;
   const cells = (columns, values, reasons = {}) => columns.map((column) => {
@@ -28,7 +30,7 @@ export function reportMetricsTable(report) {
     <th><i></i>${escapeHtml(row.label)}${isV3(row) ? '<small class="metric-protocol">Custom v3 · 4D-HOF eval</small>' : ""}${row.missingReason ? `<small>Paper metrics: ${escapeHtml(row.missingReason)}</small>` : ""}</th>
     ${customColumns.length ? `<td>${Number.isInteger(row.customEvaluatedFrames) ? row.customEvaluatedFrames : "—"}</td>${cells(customFor(row), row.customValues, row.customMissingReasons)}` : ""}
     <td>${Number.isInteger(row.evaluatedFrames) ? row.evaluatedFrames : "—"}</td>
-    ${cells(paperColumns, row.values, Object.fromEntries(report.columns.map((column) => [column.key, row.missingReason])))}</tr>`).join("");
+    ${cells(paperColumns, row.values, Object.fromEntries(paperColumns.map((column) => [column.key, row.missingReason])))}</tr>`).join("");
   return `<div class="metric-scroll"><table class="metric-table report-metric-table">
     <thead>${customColumns.length ? `<tr><th rowspan="2">Method</th><th colspan="${customColumns.length + 1}" scope="colgroup">Custom metrics</th><th colspan="${paperColumns.length + 1}" scope="colgroup">Paper metrics</th></tr>
       <tr><th>Evaluated frames</th>${headings(v3Columns)}<th>Evaluated frames</th>${headings(paperColumns)}</tr>`

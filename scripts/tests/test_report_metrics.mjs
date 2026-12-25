@@ -415,3 +415,28 @@ test("4D-HOF uses the second pass on all 18 stride-5 pages only", () => {
   }
   assert.deepEqual([pages, shown, scored], [18, 3590, 3183]);
 });
+
+test("Astra 75 q0185 keeps all 38 reconstructions and isolates five registration failures", () => {
+  const { examples } = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
+  const id = "astra75-fah-q0185";
+  const totals = { dexycb: [0, 0], ho3d: [0, 0] };
+  for (const page of examples) {
+    const row = page.reportMetrics?.rows.find(r => r.baselineId === id);
+    const layer = page.baselines.find(b => b.id === id);
+    assert.equal(Boolean(row), Boolean(layer));
+    if (!row) continue;
+    const stats = totals[page.id.split("-")[0]];
+    stats[0]++;
+    assert.equal(layer.views.overlay2d.reconstruction, layer.views.scene3d.reconstruction);
+    assert.ok(Number.isFinite(row.customValues.wa_mpjpe_mean_mm));
+    assert.ok(Number.isFinite(row.customValues.contact_iou_mean_iou));
+    const html = reportMetricsTable({ ...page.reportMetrics, rows: [row] });
+    assert.match(html, /WA-MPJPE/);
+    if (row.missingReason) {
+      stats[1]++;
+      assert.match(html, /Invalid registration scale/);
+      assert.ok(Object.values(row.values).every(v => v === null));
+    } else assert.ok(Object.values(row.values).every(Number.isFinite));
+  }
+  assert.deepEqual(totals, { dexycb: [20, 4], ho3d: [18, 1] });
+});

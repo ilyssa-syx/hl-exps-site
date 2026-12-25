@@ -97,7 +97,7 @@ def geometry(dataset, inputs, result, mano, output, evaluated):
     return len(source)
 
 
-def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets, *, contact=False):
+def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets, *, contact=False, registration_failures=()):
     name, count, frames = datasets[dataset]
     data = archive / "data" / name
     pred = read(root / "predictions/run_manifest.json")
@@ -110,6 +110,7 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets, 
     missing = set(expected_status)
     # SMu1 has complete geometry and Custom scores, but 4D-HOF failed numerically.
     paper_only = {"SMu1"} if root.name == "astra-recon20-old-90-7h-r1-q0031-ho3d-test" else set()
+    paper_only.update(registration_failures)
     successes = count - len(missing)
     if (len(sequences) != count or len(pred["sequence_ids"]) != count
             or sequences != set(custom["sequence_ids"]) or sequences != set(paper["sequence_ids"])
@@ -151,6 +152,10 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets, 
         if "signed distance < 4 mm" not in paper["definition"]["Contact_IoU"]:
             raise ValueError(f"Unexpected contact protocol for {root.name}")
         for record in paper["sequences"]:
+            if record["sequence_id"] in registration_failures:
+                if record["success"] or record["reason"] != "ValueError: Invalid registration scale":
+                    raise ValueError("Unexpected registration failure")
+                continue
             metrics = record["metrics"]
             values = rows[record["sequence_id"]]["values"]
             for field in ("CA", "Contact_IoU", "IV_cm3", "PD_mm"):
@@ -161,7 +166,8 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets, 
     for seq in paper_only:
         if "values" in rows[seq]:
             raise ValueError(f"Unexpected official scores for {seq}")
-        rows[seq]["paperFailure"] = "4D-HOF encountered non-finite values."
+        rows[seq]["paperFailure"] = ("Invalid registration scale." if seq in registration_failures
+                                     else "4D-HOF encountered non-finite values.")
     for seq in missing:
         if rows[seq]["available"] or "values" in rows[seq] or "customValues" in rows[seq]:
             raise ValueError(f"Unexpected data for missing sequence {seq}")
