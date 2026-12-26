@@ -440,3 +440,27 @@ test("Astra 75 q0185 keeps all 38 reconstructions and isolates five registration
   }
   assert.deepEqual(totals, { dexycb: [20, 4], ho3d: [18, 1] });
 });
+
+test("Revised B q0085 exposes both metric sets and both views on 38 test pages", () => {
+  const { examples } = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
+  const id = "astra75-revised-b-q0085";
+  const counts = { dexycb: 0, ho3d: 0 };
+  for (const page of examples) {
+    const rows = page.reportMetrics?.rows.filter(r => r.baselineId === id) ?? [];
+    const layers = page.baselines.filter(b => b.id === id);
+    const expected = /^(dexycb-report|ho3d-report-stride5)--/.test(page.id);
+    assert.equal(rows.length, Number(expected));
+    assert.equal(layers.length, Number(expected));
+    if (!expected) continue;
+    const [dataset] = page.id.split("-");
+    counts[dataset]++;
+    const { overlay2d, scene3d } = layers[0].views;
+    assert.equal(overlay2d.reconstruction, scene3d.reconstruction);
+    assert.ok(scene3d.reconstruction.endsWith("/" + rows[0].source.evaluation + "/" + page.id.split("--")[1] + "/reconstruction.json"));
+    for (const values of [rows[0].values, rows[0].customValues]) {
+      assert.equal(Object.keys(values).length, 9);
+      assert.ok(Object.values(values).every(Number.isFinite));
+    }
+  }
+  assert.deepEqual(counts, { dexycb: 20, ho3d: 18 });
+});

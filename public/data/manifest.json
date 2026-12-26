@@ -16226,6 +16226,23 @@
           }
         },
         {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200709-subject-01__20200709_141754__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200709-subject-01__20200709_141754__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200709-subject-01__20200709_141754__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
           "id": "adadex",
           "label": "AdaDex",
           "color": "#ec4899",
@@ -16940,6 +16957,43 @@
             "customEvaluatedFrames": 63
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 11.75785344094038,
+              "CD_cm2": 0.242237733145187,
+              "CD_h_cm2": 2.7347417131649485,
+              "F5_percent": 87.41540758791257,
+              "F10_percent": 99.96983787889559,
+              "CA": 0.9230769230769231,
+              "Contact_IoU": 0.3950625303806924,
+              "IV_cm3": 11.673076629638672,
+              "PD_mm": 0.5778548717498779
+            },
+            "evaluatedFrames": 13,
+            "customValues": {
+              "add_aligned_mean_cm": 2.9107348322868347,
+              "obj_rel_mean_cm": 3.243890628690871,
+              "cd_h_mean_cm": 6.06938722398546,
+              "object_amodal_mean_iou": 0.9356550152103106,
+              "hand_amodal_mean_iou": 0.7744347256800485,
+              "wrist_pose_translation_mean_mm": 78.75632579742916,
+              "wrist_pose_rotation_mean_deg": 7.86069383318462,
+              "wa_mpjpe_mean_mm": 11.655610678687932,
+              "contact_iou_mean_iou": 0.4147542551430468
+            },
+            "customEvaluatedFrames": 63
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -17172,7 +17226,7 @@
             "customEvaluatedFrames": 63
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -17435,6 +17489,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20200709-subject-01__20200709_142853__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200709-subject-01__20200709_142853__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200709-subject-01__20200709_142853__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200709-subject-01__20200709_142853__836212060125/reconstruction.json"
             }
           }
         },
@@ -18160,6 +18231,43 @@
             "customEvaluatedFrames": 67
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 18.482500687241554,
+              "CD_cm2": 0.10967447134409103,
+              "CD_h_cm2": 23.646103175697615,
+              "F5_percent": 97.43088493431277,
+              "F10_percent": 99.99999500000027,
+              "CA": 1.0,
+              "Contact_IoU": 0.5289471154185692,
+              "IV_cm3": 1.5803571939468384,
+              "PD_mm": 0.068244569003582
+            },
+            "evaluatedFrames": 14,
+            "customValues": {
+              "add_aligned_mean_cm": 4.333067565350919,
+              "obj_rel_mean_cm": 2.908650423004611,
+              "cd_h_mean_cm": 5.560714095386107,
+              "object_amodal_mean_iou": 0.9067141655329112,
+              "hand_amodal_mean_iou": 0.778819073380819,
+              "wrist_pose_translation_mean_mm": 109.06804554498018,
+              "wrist_pose_rotation_mean_deg": 12.588209707345536,
+              "wa_mpjpe_mean_mm": 16.962919836274764,
+              "contact_iou_mean_iou": 0.5238783460833092
+            },
+            "customEvaluatedFrames": 67
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -18392,7 +18500,7 @@
             "customEvaluatedFrames": 67
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -18680,6 +18788,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20200813-subject-02__20200813_153453__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200813-subject-02__20200813_153453__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200813-subject-02__20200813_153453__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200813-subject-02__20200813_153453__836212060125/reconstruction.json"
             }
           }
         },
@@ -19398,6 +19523,43 @@
             "customEvaluatedFrames": 72
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 13.556592166423798,
+              "CD_cm2": 0.5836963203055607,
+              "CD_h_cm2": 10.712269662014302,
+              "F5_percent": 59.741683853710256,
+              "F10_percent": 95.69546971389002,
+              "CA": 1.0,
+              "Contact_IoU": 0.445572729243614,
+              "IV_cm3": 3.3333332538604736,
+              "PD_mm": 0.26717692613601685
+            },
+            "evaluatedFrames": 15,
+            "customValues": {
+              "add_aligned_mean_cm": 3.7100782377852335,
+              "obj_rel_mean_cm": 4.184514168072754,
+              "cd_h_mean_cm": 6.425438258383009,
+              "object_amodal_mean_iou": 0.847882037361463,
+              "hand_amodal_mean_iou": 0.8368797053893408,
+              "wrist_pose_translation_mean_mm": 53.207106590270996,
+              "wrist_pose_rotation_mean_deg": 5.285439487960604,
+              "wa_mpjpe_mean_mm": 13.240757065948355,
+              "contact_iou_mean_iou": 0.4499669546196104
+            },
+            "customEvaluatedFrames": 72
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -19630,7 +19792,7 @@
             "customEvaluatedFrames": 72
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -19910,6 +20072,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20200813-subject-02__20200813_154204__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200813-subject-02__20200813_154204__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200813-subject-02__20200813_154204__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200813-subject-02__20200813_154204__836212060125/reconstruction.json"
             }
           }
         },
@@ -20628,6 +20807,43 @@
             "customEvaluatedFrames": 72
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 17.973316833376884,
+              "CD_cm2": 0.2603422955801688,
+              "CD_h_cm2": 14.634407690890983,
+              "F5_percent": 87.08973397320031,
+              "F10_percent": 99.02929530504996,
+              "CA": 0.9333333333333333,
+              "Contact_IoU": 0.4699605538889786,
+              "IV_cm3": 9.425000190734863,
+              "PD_mm": 0.48108819127082825
+            },
+            "evaluatedFrames": 15,
+            "customValues": {
+              "add_aligned_mean_cm": 3.2097691181633206,
+              "obj_rel_mean_cm": 6.567082366263363,
+              "cd_h_mean_cm": 4.559924635622236,
+              "object_amodal_mean_iou": 0.8007056348853641,
+              "hand_amodal_mean_iou": 0.8327609052260717,
+              "wrist_pose_translation_mean_mm": 60.57967445585463,
+              "wrist_pose_rotation_mean_deg": 10.901551114188301,
+              "wa_mpjpe_mean_mm": 17.392381312512846,
+              "contact_iou_mean_iou": 0.4800510086600416
+            },
+            "customEvaluatedFrames": 72
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -20860,7 +21076,7 @@
             "customEvaluatedFrames": 72
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -21140,6 +21356,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20200820-subject-03__20200820_141856__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200820-subject-03__20200820_141856__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200820-subject-03__20200820_141856__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200820-subject-03__20200820_141856__836212060125/reconstruction.json"
             }
           }
         },
@@ -21858,6 +22091,43 @@
             "customEvaluatedFrames": 63
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 12.890629470348358,
+              "CD_cm2": 0.13496200589776813,
+              "CD_h_cm2": 2.009234741113364,
+              "F5_percent": 98.71279637003866,
+              "F10_percent": 99.99999500000027,
+              "CA": 1.0,
+              "Contact_IoU": 0.4628190261886211,
+              "IV_cm3": 1.0192307233810425,
+              "PD_mm": 0.0
+            },
+            "evaluatedFrames": 13,
+            "customValues": {
+              "add_aligned_mean_cm": 4.459430959489611,
+              "obj_rel_mean_cm": 10.362043322444382,
+              "cd_h_mean_cm": 5.060065878762139,
+              "object_amodal_mean_iou": 0.8416346394353442,
+              "hand_amodal_mean_iou": 0.8222785913755023,
+              "wrist_pose_translation_mean_mm": 83.70745147220673,
+              "wrist_pose_rotation_mean_deg": 4.571539159805056,
+              "wa_mpjpe_mean_mm": 12.346614568231686,
+              "contact_iou_mean_iou": 0.45463142929462297
+            },
+            "customEvaluatedFrames": 63
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -22090,7 +22360,7 @@
             "customEvaluatedFrames": 63
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -22353,6 +22623,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20200820-subject-03__20200820_143330__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200820-subject-03__20200820_143330__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200820-subject-03__20200820_143330__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200820-subject-03__20200820_143330__836212060125/reconstruction.json"
             }
           }
         },
@@ -23074,6 +23361,43 @@
             "missingReason": "Invalid registration scale."
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 9.153603576123714,
+              "CD_cm2": 0.30653119994460665,
+              "CD_h_cm2": 2.5310742911007735,
+              "F5_percent": 83.03164475794222,
+              "F10_percent": 98.71910433447975,
+              "CA": 1.0,
+              "Contact_IoU": 0.3582845917427345,
+              "IV_cm3": 4.885416507720947,
+              "PD_mm": 1.0034390687942505
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 3.597724531147931,
+              "obj_rel_mean_cm": 3.6803368991368437,
+              "cd_h_mean_cm": 5.005925620188479,
+              "object_amodal_mean_iou": 0.8615195823682321,
+              "hand_amodal_mean_iou": 0.8521916524308627,
+              "wrist_pose_translation_mean_mm": 46.77022652547868,
+              "wrist_pose_rotation_mean_deg": 10.64728615323051,
+              "wa_mpjpe_mean_mm": 9.39140094694544,
+              "contact_iou_mean_iou": 0.3673308386889471
+            },
+            "customEvaluatedFrames": 61
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -23306,7 +23630,7 @@
             "customEvaluatedFrames": 61
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -23594,6 +23918,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20200903-subject-04__20200903_103554__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200903-subject-04__20200903_103554__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200903-subject-04__20200903_103554__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200903-subject-04__20200903_103554__836212060125/reconstruction.json"
             }
           }
         },
@@ -24312,6 +24653,43 @@
             "customEvaluatedFrames": 61
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 7.426523603498936,
+              "CD_cm2": 0.19654031254297927,
+              "CD_h_cm2": 1.6107645231139462,
+              "F5_percent": 95.7336256332979,
+              "F10_percent": 99.99999500000027,
+              "CA": 1.0,
+              "Contact_IoU": 0.46866035290084596,
+              "IV_cm3": 1.2291666269302368,
+              "PD_mm": 0.04828887805342674
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 4.472004500595299,
+              "obj_rel_mean_cm": 2.511963504098662,
+              "cd_h_mean_cm": 8.62218837269017,
+              "object_amodal_mean_iou": 0.9289998001343495,
+              "hand_amodal_mean_iou": 0.8508864650960828,
+              "wrist_pose_translation_mean_mm": 63.73764482091685,
+              "wrist_pose_rotation_mean_deg": 6.728923344221271,
+              "wa_mpjpe_mean_mm": 7.278392694826521,
+              "contact_iou_mean_iou": 0.454830768674343
+            },
+            "customEvaluatedFrames": 61
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -24544,7 +24922,7 @@
             "customEvaluatedFrames": 61
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -24807,6 +25185,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20200903-subject-04__20200903_113012__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200903-subject-04__20200903_113012__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200903-subject-04__20200903_113012__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200903-subject-04__20200903_113012__836212060125/reconstruction.json"
             }
           }
         },
@@ -25532,6 +25927,43 @@
             "customEvaluatedFrames": 55
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 12.331468984484673,
+              "CD_cm2": 0.5824983008579724,
+              "CD_h_cm2": 6.719910081457388,
+              "F5_percent": 61.73919447465119,
+              "F10_percent": 94.63372781842303,
+              "CA": 0.9090909090909091,
+              "Contact_IoU": 0.41830019653499484,
+              "IV_cm3": 2.1136362552642822,
+              "PD_mm": 0.0
+            },
+            "evaluatedFrames": 11,
+            "customValues": {
+              "add_aligned_mean_cm": 4.67486325568623,
+              "obj_rel_mean_cm": 2.3054817240213006,
+              "cd_h_mean_cm": 6.3780303694985125,
+              "object_amodal_mean_iou": 0.9256877071327634,
+              "hand_amodal_mean_iou": 0.7923104903914712,
+              "wrist_pose_translation_mean_mm": 78.34605671275746,
+              "wrist_pose_rotation_mean_deg": 9.014496512846513,
+              "wa_mpjpe_mean_mm": 12.767453278607622,
+              "contact_iou_mean_iou": 0.46042382794388803
+            },
+            "customEvaluatedFrames": 55
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -25764,7 +26196,7 @@
             "customEvaluatedFrames": 55
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -26052,6 +26484,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20200908-subject-05__20200908_144138__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200908-subject-05__20200908_144138__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200908-subject-05__20200908_144138__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200908-subject-05__20200908_144138__836212060125/reconstruction.json"
             }
           }
         },
@@ -26770,6 +27219,43 @@
             "customEvaluatedFrames": 63
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 10.46915166079998,
+              "CD_cm2": 0.1322572482802565,
+              "CD_h_cm2": 4.489980259799666,
+              "F5_percent": 95.61328714813504,
+              "F10_percent": 99.99999500000027,
+              "CA": 0.9230769230769231,
+              "Contact_IoU": 0.5626458772612845,
+              "IV_cm3": 1.509615421295166,
+              "PD_mm": 0.0
+            },
+            "evaluatedFrames": 13,
+            "customValues": {
+              "add_aligned_mean_cm": 2.574294689628813,
+              "obj_rel_mean_cm": 2.099899459158031,
+              "cd_h_mean_cm": 4.65884844840519,
+              "object_amodal_mean_iou": 0.9072692253523402,
+              "hand_amodal_mean_iou": 0.7719199203235644,
+              "wrist_pose_translation_mean_mm": 55.78619200085837,
+              "wrist_pose_rotation_mean_deg": 5.718308465821402,
+              "wa_mpjpe_mean_mm": 10.115305796637285,
+              "contact_iou_mean_iou": 0.5585202874813305
+            },
+            "customEvaluatedFrames": 63
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -27002,7 +27488,7 @@
             "customEvaluatedFrames": 63
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -27282,6 +27768,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20200908-subject-05__20200908_152416__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200908-subject-05__20200908_152416__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200908-subject-05__20200908_152416__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200908-subject-05__20200908_152416__836212060125/reconstruction.json"
             }
           }
         },
@@ -28000,6 +28503,43 @@
             "customEvaluatedFrames": 61
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 9.395276196300983,
+              "CD_cm2": 0.18875305852014784,
+              "CD_h_cm2": 8.641406535039772,
+              "F5_percent": 91.41499261845605,
+              "F10_percent": 99.54663937700106,
+              "CA": 0.9166666666666666,
+              "Contact_IoU": 0.3212908008137674,
+              "IV_cm3": 4.260416507720947,
+              "PD_mm": 0.8747970461845398
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 4.588913026783201,
+              "obj_rel_mean_cm": 0.8705247320680761,
+              "cd_h_mean_cm": 4.543363266303891,
+              "object_amodal_mean_iou": 0.8017277146379153,
+              "hand_amodal_mean_iou": 0.7098791286593578,
+              "wrist_pose_translation_mean_mm": 57.84532143639736,
+              "wrist_pose_rotation_mean_deg": 8.435683250427246,
+              "wa_mpjpe_mean_mm": 9.456379027454116,
+              "contact_iou_mean_iou": 0.3388632623558104
+            },
+            "customEvaluatedFrames": 61
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -28232,7 +28772,7 @@
             "customEvaluatedFrames": 61
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -28512,6 +29052,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20200918-subject-06__20200918_113441__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200918-subject-06__20200918_113441__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200918-subject-06__20200918_113441__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200918-subject-06__20200918_113441__836212060125/reconstruction.json"
             }
           }
         },
@@ -29226,6 +29783,43 @@
             "missingReason": "Invalid registration scale."
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 11.422263458371162,
+              "CD_cm2": 0.7436006485366897,
+              "CD_h_cm2": 3.8337506852310486,
+              "F5_percent": 43.6978089777314,
+              "F10_percent": 90.17178826829982,
+              "CA": 1.0,
+              "Contact_IoU": 0.4917483728821212,
+              "IV_cm3": 1.03125,
+              "PD_mm": 0.17807602882385254
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 3.194266386934229,
+              "obj_rel_mean_cm": 4.190581824451889,
+              "cd_h_mean_cm": 7.417253759172228,
+              "object_amodal_mean_iou": 0.9314515558448998,
+              "hand_amodal_mean_iou": 0.8450127480522035,
+              "wrist_pose_translation_mean_mm": 78.82112430390858,
+              "wrist_pose_rotation_mean_deg": 9.76929741814023,
+              "wa_mpjpe_mean_mm": 11.67222512056678,
+              "contact_iou_mean_iou": 0.47261045238586297
+            },
+            "customEvaluatedFrames": 63
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -29458,7 +30052,7 @@
             "customEvaluatedFrames": 63
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -29738,6 +30332,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20200918-subject-06__20200918_114747__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200918-subject-06__20200918_114747__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200918-subject-06__20200918_114747__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200918-subject-06__20200918_114747__836212060125/reconstruction.json"
             }
           }
         },
@@ -30452,6 +31063,43 @@
             "missingReason": "Invalid registration scale."
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 12.375544756650925,
+              "CD_cm2": 0.44296260278287536,
+              "CD_h_cm2": 1.851427724688989,
+              "F5_percent": 59.73239431225738,
+              "F10_percent": 99.89605128304247,
+              "CA": 0.9166666666666666,
+              "Contact_IoU": 0.4100300000766527,
+              "IV_cm3": 1.4479166269302368,
+              "PD_mm": 0.10768560320138931
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 4.2855946438180075,
+              "obj_rel_mean_cm": 3.3081291600747007,
+              "cd_h_mean_cm": 5.8263616327379575,
+              "object_amodal_mean_iou": 0.8786728514565362,
+              "hand_amodal_mean_iou": 0.7447649476683287,
+              "wrist_pose_translation_mean_mm": 66.31355016739641,
+              "wrist_pose_rotation_mean_deg": 8.723297236395664,
+              "wa_mpjpe_mean_mm": 13.245934859837156,
+              "contact_iou_mean_iou": 0.4107780741341814
+            },
+            "customEvaluatedFrames": 61
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -30684,7 +31332,7 @@
             "customEvaluatedFrames": 61
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -30964,6 +31612,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20200928-subject-07__20200928_144300__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200928-subject-07__20200928_144300__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200928-subject-07__20200928_144300__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200928-subject-07__20200928_144300__836212060125/reconstruction.json"
             }
           }
         },
@@ -31682,6 +32347,43 @@
             "customEvaluatedFrames": 61
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 12.879583984613419,
+              "CD_cm2": 0.4271859246566978,
+              "CD_h_cm2": 6.310367172315971,
+              "F5_percent": 64.95388531329034,
+              "F10_percent": 99.69145993209598,
+              "CA": 0.9166666666666666,
+              "Contact_IoU": 0.3829299204488398,
+              "IV_cm3": 2.1666667461395264,
+              "PD_mm": 0.037352997809648514
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 1.7853308577795286,
+              "obj_rel_mean_cm": 1.1229629670716312,
+              "cd_h_mean_cm": 4.451337732252528,
+              "object_amodal_mean_iou": 0.9277663053692998,
+              "hand_amodal_mean_iou": 0.7582421908613111,
+              "wrist_pose_translation_mean_mm": 43.73914113591929,
+              "wrist_pose_rotation_mean_deg": 10.852596587822086,
+              "wa_mpjpe_mean_mm": 12.695805992817709,
+              "contact_iou_mean_iou": 0.3975870339461768
+            },
+            "customEvaluatedFrames": 61
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -31914,7 +32616,7 @@
             "customEvaluatedFrames": 61
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -32194,6 +32896,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20200928-subject-07__20200928_153800__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20200928-subject-07__20200928_153800__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200928-subject-07__20200928_153800__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20200928-subject-07__20200928_153800__836212060125/reconstruction.json"
             }
           }
         },
@@ -32908,6 +33627,43 @@
             "missingReason": "Invalid registration scale."
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 9.529785253107548,
+              "CD_cm2": 1.3179247870480901,
+              "CD_h_cm2": 2.467404011265924,
+              "F5_percent": 77.9757110864676,
+              "F10_percent": 94.08259879053549,
+              "CA": 0.9166666666666666,
+              "Contact_IoU": 0.42773117261019067,
+              "IV_cm3": 12.041666984558105,
+              "PD_mm": 0.7121710181236267
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 2.16262568698989,
+              "obj_rel_mean_cm": 3.111635879311763,
+              "cd_h_mean_cm": 4.884458080666964,
+              "object_amodal_mean_iou": 0.9169251670440038,
+              "hand_amodal_mean_iou": 0.7540064190254837,
+              "wrist_pose_translation_mean_mm": 46.779289745893635,
+              "wrist_pose_rotation_mean_deg": 7.551063494604142,
+              "wa_mpjpe_mean_mm": 9.91235286783744,
+              "contact_iou_mean_iou": 0.4364691515159259
+            },
+            "customEvaluatedFrames": 61
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -33140,7 +33896,7 @@
             "customEvaluatedFrames": 61
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -33420,6 +34176,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20201002-subject-08__20201002_105558__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201002-subject-08__20201002_105558__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20201002-subject-08__20201002_105558__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20201002-subject-08__20201002_105558__836212060125/reconstruction.json"
             }
           }
         },
@@ -34138,6 +34911,43 @@
             "customEvaluatedFrames": 59
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 10.894222185015678,
+              "CD_cm2": 0.13608409059836488,
+              "CD_h_cm2": 1.1164424207460173,
+              "F5_percent": 97.02999244643338,
+              "F10_percent": 99.99999500000027,
+              "CA": 1.0,
+              "Contact_IoU": 0.4194261538461763,
+              "IV_cm3": 1.5,
+              "PD_mm": 0.0039613740518689156
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 3.1098465758400993,
+              "obj_rel_mean_cm": 3.204116900744912,
+              "cd_h_mean_cm": 5.719281871440047,
+              "object_amodal_mean_iou": 0.9156544442112381,
+              "hand_amodal_mean_iou": 0.8158938632173053,
+              "wrist_pose_translation_mean_mm": 50.00627275240623,
+              "wrist_pose_rotation_mean_deg": 6.856280613753755,
+              "wa_mpjpe_mean_mm": 10.435921343995064,
+              "contact_iou_mean_iou": 0.43859895452974396
+            },
+            "customEvaluatedFrames": 59
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -34370,7 +35180,7 @@
             "customEvaluatedFrames": 59
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -34650,6 +35460,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20201002-subject-08__20201002_110940__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201002-subject-08__20201002_110940__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20201002-subject-08__20201002_110940__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20201002-subject-08__20201002_110940__836212060125/reconstruction.json"
             }
           }
         },
@@ -35334,6 +36161,43 @@
             "customEvaluatedFrames": 59
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 15.102400444447994,
+              "CD_cm2": 3.0904368898394208,
+              "CD_h_cm2": 12.299243514416213,
+              "F5_percent": 56.70781520140877,
+              "F10_percent": 80.02585187670299,
+              "CA": 1.0,
+              "Contact_IoU": 0.1705133484255165,
+              "IV_cm3": 4.729166507720947,
+              "PD_mm": 0.6891360878944397
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 3.3559934529993267,
+              "obj_rel_mean_cm": 4.135471296509807,
+              "cd_h_mean_cm": 5.006212666883307,
+              "object_amodal_mean_iou": 0.839436584048801,
+              "hand_amodal_mean_iou": 0.5880980486586943,
+              "wrist_pose_translation_mean_mm": 45.36689603126655,
+              "wrist_pose_rotation_mean_deg": 13.076161966485492,
+              "wa_mpjpe_mean_mm": 15.286613138766898,
+              "contact_iou_mean_iou": 0.1506614354541925
+            },
+            "customEvaluatedFrames": 59
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -35580,7 +36444,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -35857,6 +36721,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20201015-subject-09__20201015_142940__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201015-subject-09__20201015_142940__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20201015-subject-09__20201015_142940__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20201015-subject-09__20201015_142940__836212060125/reconstruction.json"
             }
           }
         },
@@ -36582,6 +37463,43 @@
             "customEvaluatedFrames": 74
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 8.535141125321388,
+              "CD_cm2": 1.0099586494343906,
+              "CD_h_cm2": 7.450969162711945,
+              "F5_percent": 49.59288159514759,
+              "F10_percent": 84.27848518451745,
+              "CA": 0.9333333333333333,
+              "Contact_IoU": 0.29593420252784874,
+              "IV_cm3": 0.699999988079071,
+              "PD_mm": 0.10525885969400406
+            },
+            "evaluatedFrames": 15,
+            "customValues": {
+              "add_aligned_mean_cm": 6.144202722085489,
+              "obj_rel_mean_cm": 2.5882206668898666,
+              "cd_h_mean_cm": 9.535868238758397,
+              "object_amodal_mean_iou": 0.8619634678234925,
+              "hand_amodal_mean_iou": 0.7673838839337632,
+              "wrist_pose_translation_mean_mm": 59.553513552691484,
+              "wrist_pose_rotation_mean_deg": 7.97834874004931,
+              "wa_mpjpe_mean_mm": 8.380730038002957,
+              "contact_iou_mean_iou": 0.30943705535245364
+            },
+            "customEvaluatedFrames": 74
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -36814,7 +37732,7 @@
             "customEvaluatedFrames": 74
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -37102,6 +38020,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20201015-subject-09__20201015_143700__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201015-subject-09__20201015_143700__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20201015-subject-09__20201015_143700__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20201015-subject-09__20201015_143700__836212060125/reconstruction.json"
             }
           }
         },
@@ -37820,6 +38755,43 @@
             "customEvaluatedFrames": 74
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 15.268858522176743,
+              "CD_cm2": 0.41878078951853315,
+              "CD_h_cm2": 47.5390798049939,
+              "F5_percent": 74.69021828931083,
+              "F10_percent": 98.50191803227645,
+              "CA": 1.0,
+              "Contact_IoU": 0.31383134246819594,
+              "IV_cm3": 0.4333333373069763,
+              "PD_mm": 0.034636083990335464
+            },
+            "evaluatedFrames": 15,
+            "customValues": {
+              "add_aligned_mean_cm": 5.76618818334631,
+              "obj_rel_mean_cm": 7.501487558682079,
+              "cd_h_mean_cm": 7.094773540625701,
+              "object_amodal_mean_iou": 0.7170837457115585,
+              "hand_amodal_mean_iou": 0.6617289800196886,
+              "wrist_pose_translation_mean_mm": 81.99488059894459,
+              "wrist_pose_rotation_mean_deg": 10.062080892356667,
+              "wa_mpjpe_mean_mm": 14.702319279830888,
+              "contact_iou_mean_iou": 0.3331930125638099
+            },
+            "customEvaluatedFrames": 74
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -38052,7 +39024,7 @@
             "customEvaluatedFrames": 74
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -38332,6 +39304,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20201022-subject-10__20201022_111209__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201022-subject-10__20201022_111209__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20201022-subject-10__20201022_111209__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20201022-subject-10__20201022_111209__836212060125/reconstruction.json"
             }
           }
         },
@@ -39050,6 +40039,43 @@
             "customEvaluatedFrames": 59
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 9.33399610221386,
+              "CD_cm2": 0.18213897514502353,
+              "CD_h_cm2": 3.2390980395477436,
+              "F5_percent": 93.72016782782727,
+              "F10_percent": 99.99999500000027,
+              "CA": 1.0,
+              "Contact_IoU": 0.47851966023795584,
+              "IV_cm3": 1.4895833730697632,
+              "PD_mm": 0.043310631066560745
+            },
+            "evaluatedFrames": 12,
+            "customValues": {
+              "add_aligned_mean_cm": 3.6219790511661105,
+              "obj_rel_mean_cm": 3.1104041098184148,
+              "cd_h_mean_cm": 6.480298313043885,
+              "object_amodal_mean_iou": 0.915744288927979,
+              "hand_amodal_mean_iou": 0.7633999980102151,
+              "wrist_pose_translation_mean_mm": 61.01564497866873,
+              "wrist_pose_rotation_mean_deg": 7.027654746831474,
+              "wa_mpjpe_mean_mm": 9.645235544904958,
+              "contact_iou_mean_iou": 0.43463772135679507
+            },
+            "customEvaluatedFrames": 59
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -39282,7 +40308,7 @@
             "customEvaluatedFrames": 59
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -39562,6 +40588,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-dexycb-test/20201022-subject-10__20201022_111745__836212060125/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-dexycb-report20/20201022-subject-10__20201022_111745__836212060125/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20201022-subject-10__20201022_111745__836212060125/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test/20201022-subject-10__20201022_111745__836212060125/reconstruction.json"
             }
           }
         },
@@ -40280,6 +41323,43 @@
             "customEvaluatedFrames": 53
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-dexycb-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 10.974425822496414,
+              "CD_cm2": 0.10362372379839434,
+              "CD_h_cm2": 5.730332990256806,
+              "F5_percent": 98.98886246281852,
+              "F10_percent": 99.99999500000027,
+              "CA": 1.0,
+              "Contact_IoU": 0.4226070653072016,
+              "IV_cm3": 1.9431818723678589,
+              "PD_mm": 0.05183029547333717
+            },
+            "evaluatedFrames": 11,
+            "customValues": {
+              "add_aligned_mean_cm": 3.8825552264849343,
+              "obj_rel_mean_cm": 3.126365487030904,
+              "cd_h_mean_cm": 4.738951035265653,
+              "object_amodal_mean_iou": 0.9370049387216568,
+              "hand_amodal_mean_iou": 0.8236913051245347,
+              "wrist_pose_translation_mean_mm": 66.93669963332842,
+              "wrist_pose_rotation_mean_deg": 8.310802851083144,
+              "wa_mpjpe_mean_mm": 10.592973521134924,
+              "contact_iou_mean_iou": 0.419416755913819
+            },
+            "customEvaluatedFrames": 53
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -40512,7 +41592,7 @@
             "customEvaluatedFrames": 53
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -40792,6 +41872,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/ABF12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/ABF12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/ABF12/reconstruction.json"
             }
           }
         },
@@ -41481,6 +42578,43 @@
             "customEvaluatedFrames": 178
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 16.3026861846447,
+              "CD_cm2": 0.32164897015701516,
+              "CD_h_cm2": 10.954946236199394,
+              "F5_percent": 80.07954816364406,
+              "F10_percent": 99.15046901823138,
+              "CA": 0.9550561797752809,
+              "Contact_IoU": 0.31713614691403585,
+              "IV_cm3": 1.4375,
+              "PD_mm": 0.003540230682119727
+            },
+            "evaluatedFrames": 178,
+            "customValues": {
+              "add_aligned_mean_cm": 2.7423570785629616,
+              "obj_rel_mean_cm": 4.23730021529952,
+              "cd_h_mean_cm": 5.01616358489133,
+              "object_amodal_mean_iou": 0.8365429894308026,
+              "hand_amodal_mean_iou": 0.7681211984894248,
+              "wrist_pose_translation_mean_mm": 62.882757352979,
+              "wrist_pose_rotation_mean_deg": 9.966306869903308,
+              "wa_mpjpe_mean_mm": 16.30268611512189,
+              "contact_iou_mean_iou": 0.31713614691403585
+            },
+            "customEvaluatedFrames": 178
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -41791,7 +42925,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -42079,6 +43213,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/ABF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/ABF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/ABF14/reconstruction.json"
             }
           }
         },
@@ -42785,6 +43936,43 @@
             "customEvaluatedFrames": 178
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 14.233414083719254,
+              "CD_cm2": 0.48969321167792457,
+              "CD_h_cm2": 9.80504617222464,
+              "F5_percent": 65.84386708903672,
+              "F10_percent": 98.17653767123909,
+              "CA": 0.9550561797752809,
+              "Contact_IoU": 0.34052861593658285,
+              "IV_cm3": 1.5877809524536133,
+              "PD_mm": 0.011412778869271278
+            },
+            "evaluatedFrames": 178,
+            "customValues": {
+              "add_aligned_mean_cm": 1.2319637233956475,
+              "obj_rel_mean_cm": 3.2982519184802213,
+              "cd_h_mean_cm": 2.9027046788944286,
+              "object_amodal_mean_iou": 0.8005386996972427,
+              "hand_amodal_mean_iou": 0.7693522981043612,
+              "wrist_pose_translation_mean_mm": 20.16988986261775,
+              "wrist_pose_rotation_mean_deg": 8.38188922941015,
+              "wa_mpjpe_mean_mm": 14.233416089755192,
+              "contact_iou_mean_iou": 0.34052861593658285
+            },
+            "customEvaluatedFrames": 178
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -43090,7 +44278,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -43353,6 +44541,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/BB12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/BB12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/BB12/reconstruction.json"
             }
           }
         },
@@ -44032,6 +45237,43 @@
             "customEvaluatedFrames": 192
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 10.731231421232224,
+              "CD_cm2": 6.472036518282274,
+              "CD_h_cm2": 32.677458994265976,
+              "F5_percent": 43.043851115144776,
+              "F10_percent": 62.010416964139814,
+              "CA": 0.9782608695652174,
+              "Contact_IoU": 0.30061240466800443,
+              "IV_cm3": 0.8106883764266968,
+              "PD_mm": 0.3105871081352234
+            },
+            "evaluatedFrames": 138,
+            "customValues": {
+              "add_aligned_mean_cm": 4.355413311471541,
+              "obj_rel_mean_cm": 46.3994096885801,
+              "cd_h_mean_cm": 10.422438466300568,
+              "object_amodal_mean_iou": 0.6138409656123258,
+              "hand_amodal_mean_iou": 0.7987210007365017,
+              "wrist_pose_translation_mean_mm": 35.47154240310192,
+              "wrist_pose_rotation_mean_deg": 7.02072770272692,
+              "wa_mpjpe_mean_mm": 11.685047393664718,
+              "contact_iou_mean_iou": 0.24651076970576913
+            },
+            "customEvaluatedFrames": 192
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -44347,7 +45589,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -44630,6 +45872,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/BB13/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/BB13/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/BB13/reconstruction.json"
             }
           }
         },
@@ -45292,6 +46551,43 @@
             "customEvaluatedFrames": 192
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 10.779625736176968,
+              "CD_cm2": 1.8035190243037933,
+              "CD_h_cm2": 20.192146476385798,
+              "F5_percent": 73.6122098987581,
+              "F10_percent": 82.93804771627123,
+              "CA": 0.96875,
+              "Contact_IoU": 0.29589597657549804,
+              "IV_cm3": 0.8704426884651184,
+              "PD_mm": 0.3273349702358246
+            },
+            "evaluatedFrames": 192,
+            "customValues": {
+              "add_aligned_mean_cm": 1.8519423237691324,
+              "obj_rel_mean_cm": 7.023930321579204,
+              "cd_h_mean_cm": 3.74674054607749,
+              "object_amodal_mean_iou": 0.6599390554086616,
+              "hand_amodal_mean_iou": 0.7867214374806887,
+              "wrist_pose_translation_mean_mm": 24.050794559220474,
+              "wrist_pose_rotation_mean_deg": 7.620930643131335,
+              "wa_mpjpe_mean_mm": 10.779625001393022,
+              "contact_iou_mean_iou": 0.29589597657549804
+            },
+            "customEvaluatedFrames": 192
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -45612,7 +46908,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -45918,6 +47214,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/GPMF12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/GPMF12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/GPMF12/reconstruction.json"
             }
           }
         },
@@ -46553,6 +47866,43 @@
             "customEvaluatedFrames": 199
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 13.51914368569851,
+              "CD_cm2": 0.7327345838696153,
+              "CD_h_cm2": 20.514098472583044,
+              "F5_percent": 49.50030630516446,
+              "F10_percent": 93.48309268564141,
+              "CA": 0.9707602339181286,
+              "Contact_IoU": 0.2918491433162588,
+              "IV_cm3": 1.7353801727294922,
+              "PD_mm": 0.22656984627246857
+            },
+            "evaluatedFrames": 171,
+            "customValues": {
+              "add_aligned_mean_cm": 2.4917722658895367,
+              "obj_rel_mean_cm": 13.302458819340576,
+              "cd_h_mean_cm": 4.902336536340378,
+              "object_amodal_mean_iou": 0.7411606924318189,
+              "hand_amodal_mean_iou": 0.7581632337228736,
+              "wrist_pose_translation_mean_mm": 54.71408585208145,
+              "wrist_pose_rotation_mean_deg": 8.345849631419734,
+              "wa_mpjpe_mean_mm": 13.460981422247684,
+              "contact_iou_mean_iou": 0.30041188195150204
+            },
+            "customEvaluatedFrames": 199
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -46878,7 +48228,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -47178,6 +48528,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/GPMF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/GPMF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/GPMF14/reconstruction.json"
             }
           }
         },
@@ -47867,6 +49234,43 @@
             "customEvaluatedFrames": 199
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 12.001588009297848,
+              "CD_cm2": 0.22143338010969213,
+              "CD_h_cm2": 5.141841298728758,
+              "F5_percent": 89.44211862627938,
+              "F10_percent": 99.68734189772778,
+              "CA": 0.9707602339181286,
+              "Contact_IoU": 0.2718644470320125,
+              "IV_cm3": 1.3274853229522705,
+              "PD_mm": 0.17546488344669342
+            },
+            "evaluatedFrames": 171,
+            "customValues": {
+              "add_aligned_mean_cm": 1.1567943218964427,
+              "obj_rel_mean_cm": 6.044534502343999,
+              "cd_h_mean_cm": 2.247753425459167,
+              "object_amodal_mean_iou": 0.737412340227683,
+              "hand_amodal_mean_iou": 0.7867650773806788,
+              "wrist_pose_translation_mean_mm": 16.728911974022736,
+              "wrist_pose_rotation_mean_deg": 7.428547146332324,
+              "wa_mpjpe_mean_mm": 11.74595792057783,
+              "contact_iou_mean_iou": 0.2928952023424146
+            },
+            "customEvaluatedFrames": 199
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -48177,7 +49581,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -48465,6 +49869,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/GSF13/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF13/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/GSF13/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/GSF13/reconstruction.json"
             }
           }
         },
@@ -49154,6 +50575,43 @@
             "customEvaluatedFrames": 205
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 9.93521511554718,
+              "CD_cm2": 0.22238444392656817,
+              "CD_h_cm2": 26.38107159061616,
+              "F5_percent": 87.39591231058822,
+              "F10_percent": 99.28455444957032,
+              "CA": 0.9560975609756097,
+              "Contact_IoU": 0.2345944302206922,
+              "IV_cm3": 3.0,
+              "PD_mm": 0.5787459015846252
+            },
+            "evaluatedFrames": 205,
+            "customValues": {
+              "add_aligned_mean_cm": 2.2047584148441874,
+              "obj_rel_mean_cm": 4.642512204198568,
+              "cd_h_mean_cm": 4.885509371175998,
+              "object_amodal_mean_iou": 0.44014050786088155,
+              "hand_amodal_mean_iou": 0.8333872161260465,
+              "wrist_pose_translation_mean_mm": 20.135602616100776,
+              "wrist_pose_rotation_mean_deg": 6.093118590843387,
+              "wa_mpjpe_mean_mm": 9.93521332489489,
+              "contact_iou_mean_iou": 0.2345944302206922
+            },
+            "customEvaluatedFrames": 205
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -49464,7 +50922,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -49752,6 +51210,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/GSF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/GSF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/GSF14/reconstruction.json"
             }
           }
         },
@@ -50424,6 +51899,43 @@
             "customEvaluatedFrames": 205
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 10.977420024573803,
+              "CD_cm2": 0.12845729542879047,
+              "CD_h_cm2": 19.989926438312025,
+              "F5_percent": 94.7189448048447,
+              "F10_percent": 99.74402892443483,
+              "CA": 0.8048780487804879,
+              "Contact_IoU": 0.16694797990315238,
+              "IV_cm3": 0.9878048896789551,
+              "PD_mm": 0.4380955994129181
+            },
+            "evaluatedFrames": 205,
+            "customValues": {
+              "add_aligned_mean_cm": 1.674041846903359,
+              "obj_rel_mean_cm": 4.838045196936411,
+              "cd_h_mean_cm": 4.801442892086215,
+              "object_amodal_mean_iou": 0.36771396547555923,
+              "hand_amodal_mean_iou": 0.8501773869119039,
+              "wrist_pose_translation_mean_mm": 16.664223629090845,
+              "wrist_pose_rotation_mean_deg": 5.370522702612528,
+              "wa_mpjpe_mean_mm": 10.977419265055904,
+              "contact_iou_mean_iou": 0.16694797990315238
+            },
+            "customEvaluatedFrames": 205
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -50739,7 +52251,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -51033,6 +52545,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/MC1/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC1/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/MC1/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/MC1/reconstruction.json"
             }
           }
         },
@@ -51739,6 +53268,43 @@
             "customEvaluatedFrames": 164
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 10.446371510624886,
+              "CD_cm2": 0.23539453979800823,
+              "CD_h_cm2": 2.8521355696346045,
+              "F5_percent": 88.98299808019381,
+              "F10_percent": 99.99999500000027,
+              "CA": 1.0,
+              "Contact_IoU": 0.5903765671160195,
+              "IV_cm3": 3.29296875,
+              "PD_mm": 0.06492559611797333
+            },
+            "evaluatedFrames": 128,
+            "customValues": {
+              "add_aligned_mean_cm": 2.1015912599679902,
+              "obj_rel_mean_cm": 4.312324067566292,
+              "cd_h_mean_cm": 3.489936878041523,
+              "object_amodal_mean_iou": 0.847889508779456,
+              "hand_amodal_mean_iou": 0.7443621452988648,
+              "wrist_pose_translation_mean_mm": 21.93106045955565,
+              "wrist_pose_rotation_mean_deg": 8.710836550084556,
+              "wa_mpjpe_mean_mm": 10.319617637791147,
+              "contact_iou_mean_iou": 0.5954254901838735
+            },
+            "customEvaluatedFrames": 164
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -52044,7 +53610,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -52324,6 +53890,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/MC4/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC4/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/MC4/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/MC4/reconstruction.json"
             }
           }
         },
@@ -53030,6 +54613,43 @@
             "customEvaluatedFrames": 180
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 34.20139104127884,
+              "CD_cm2": 0.5220326262360219,
+              "CD_h_cm2": 41.19643469448905,
+              "F5_percent": 66.74122115000634,
+              "F10_percent": 95.64940842204568,
+              "CA": 1.0,
+              "Contact_IoU": 0.28084874670767,
+              "IV_cm3": 31.49392318725586,
+              "PD_mm": 2.3374786376953125
+            },
+            "evaluatedFrames": 144,
+            "customValues": {
+              "add_aligned_mean_cm": 3.1646605882379744,
+              "obj_rel_mean_cm": 5.636044672747564,
+              "cd_h_mean_cm": 6.7340131031142345,
+              "object_amodal_mean_iou": 0.6605858365694682,
+              "hand_amodal_mean_iou": 0.5268929556917606,
+              "wrist_pose_translation_mean_mm": 59.77825396855672,
+              "wrist_pose_rotation_mean_deg": 24.622547144360013,
+              "wa_mpjpe_mean_mm": 33.74924002888972,
+              "contact_iou_mean_iou": 0.28649418169188484
+            },
+            "customEvaluatedFrames": 180
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -53335,7 +54955,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -53615,6 +55235,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/MDF12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MDF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/MDF12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/MDF12/reconstruction.json"
             }
           }
         },
@@ -54321,6 +55958,43 @@
             "customEvaluatedFrames": 197
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 19.202811643481255,
+              "CD_cm2": 4.046130690449366,
+              "CD_h_cm2": 12.328202200960881,
+              "F5_percent": 40.624662149684895,
+              "F10_percent": 63.17518129865173,
+              "CA": 0.9949238578680203,
+              "Contact_IoU": 0.2538591570192086,
+              "IV_cm3": 7.563451766967773,
+              "PD_mm": 4.895994663238525
+            },
+            "evaluatedFrames": 197,
+            "customValues": {
+              "add_aligned_mean_cm": 2.308001439583483,
+              "obj_rel_mean_cm": 8.277104931750468,
+              "cd_h_mean_cm": 4.567591904383625,
+              "object_amodal_mean_iou": 0.5998137212041671,
+              "hand_amodal_mean_iou": 0.6939688343081982,
+              "wrist_pose_translation_mean_mm": 38.51545500392236,
+              "wrist_pose_rotation_mean_deg": 9.24935868790912,
+              "wa_mpjpe_mean_mm": 19.202810754918925,
+              "contact_iou_mean_iou": 0.2538591570192086
+            },
+            "customEvaluatedFrames": 197
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -54626,7 +56300,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -54906,6 +56580,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/MDF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MDF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/MDF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/MDF14/reconstruction.json"
             }
           }
         },
@@ -55612,6 +57303,43 @@
             "customEvaluatedFrames": 197
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 13.217211700975895,
+              "CD_cm2": 0.7482230610626028,
+              "CD_h_cm2": 14.223002773375534,
+              "F5_percent": 61.8890040285223,
+              "F10_percent": 90.1520447359193,
+              "CA": 0.9898477157360406,
+              "Contact_IoU": 0.21487044319221207,
+              "IV_cm3": 23.742385864257812,
+              "PD_mm": 1.6468888521194458
+            },
+            "evaluatedFrames": 197,
+            "customValues": {
+              "add_aligned_mean_cm": 1.998822127199415,
+              "obj_rel_mean_cm": 6.290294139018776,
+              "cd_h_mean_cm": 3.8642782063653627,
+              "object_amodal_mean_iou": 0.5740871284213768,
+              "hand_amodal_mean_iou": 0.8147317897244758,
+              "wrist_pose_translation_mean_mm": 15.808964231292608,
+              "wrist_pose_rotation_mean_deg": 8.408043894670941,
+              "wa_mpjpe_mean_mm": 13.217215168020823,
+              "contact_iou_mean_iou": 0.21487044319221207
+            },
+            "customEvaluatedFrames": 197
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -55917,7 +57645,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -56197,6 +57925,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/SM2/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM2/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/SM2/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/SM2/reconstruction.json"
             }
           }
         },
@@ -56903,6 +58648,43 @@
             "customEvaluatedFrames": 180
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 13.78012727946043,
+              "CD_cm2": 0.3031172849413348,
+              "CD_h_cm2": 8.517299528264422,
+              "F5_percent": 81.8315034736246,
+              "F10_percent": 99.89993203032085,
+              "CA": 1.0,
+              "Contact_IoU": 0.441392883221278,
+              "IV_cm3": 2.887152671813965,
+              "PD_mm": 0.46114763617515564
+            },
+            "evaluatedFrames": 144,
+            "customValues": {
+              "add_aligned_mean_cm": 2.3954938352108,
+              "obj_rel_mean_cm": 4.163276976380268,
+              "cd_h_mean_cm": 4.625353504551781,
+              "object_amodal_mean_iou": 0.7937926802370283,
+              "hand_amodal_mean_iou": 0.7421082410547468,
+              "wrist_pose_translation_mean_mm": 27.918142675028907,
+              "wrist_pose_rotation_mean_deg": 7.949625533819199,
+              "wa_mpjpe_mean_mm": 13.957735762457368,
+              "contact_iou_mean_iou": 0.4262195666700952
+            },
+            "customEvaluatedFrames": 180
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -57208,7 +58990,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -57488,6 +59270,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/SM4/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM4/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/SM4/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/SM4/reconstruction.json"
             }
           }
         },
@@ -58194,6 +59993,43 @@
             "customEvaluatedFrames": 175
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 13.589267618954182,
+              "CD_cm2": 0.2053771050845572,
+              "CD_h_cm2": 3.197951521881644,
+              "F5_percent": 91.2613388665409,
+              "F10_percent": 99.99999500000027,
+              "CA": 1.0,
+              "Contact_IoU": 0.48109094745637787,
+              "IV_cm3": 1.495503544807434,
+              "PD_mm": 0.11647558212280273
+            },
+            "evaluatedFrames": 139,
+            "customValues": {
+              "add_aligned_mean_cm": 2.502989764894758,
+              "obj_rel_mean_cm": 5.199945630013258,
+              "cd_h_mean_cm": 4.176793429510934,
+              "object_amodal_mean_iou": 0.7617762613296509,
+              "hand_amodal_mean_iou": 0.7178192191464561,
+              "wrist_pose_translation_mean_mm": 35.03714916229248,
+              "wrist_pose_rotation_mean_deg": 10.635458711896623,
+              "wa_mpjpe_mean_mm": 13.827159332937123,
+              "contact_iou_mean_iou": 0.47591909843920055
+            },
+            "customEvaluatedFrames": 175
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -58499,7 +60335,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -58779,6 +60615,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/SMu1/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu1/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/SMu1/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/SMu1/reconstruction.json"
             }
           }
         },
@@ -59485,6 +61338,43 @@
             "customEvaluatedFrames": 203
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 6.982739083468914,
+              "CD_cm2": 0.12009164204686423,
+              "CD_h_cm2": 0.7252021406959775,
+              "F5_percent": 98.00716379839211,
+              "F10_percent": 98.9358806806086,
+              "CA": 1.0,
+              "Contact_IoU": 0.6319729379550787,
+              "IV_cm3": 4.698276042938232,
+              "PD_mm": 0.42868658900260925
+            },
+            "evaluatedFrames": 203,
+            "customValues": {
+              "add_aligned_mean_cm": 0.8114867254431024,
+              "obj_rel_mean_cm": 1.3566016050258485,
+              "cd_h_mean_cm": 2.1560561398567235,
+              "object_amodal_mean_iou": 0.865295317666284,
+              "hand_amodal_mean_iou": 0.8142404861638112,
+              "wrist_pose_translation_mean_mm": 18.132575993761055,
+              "wrist_pose_rotation_mean_deg": 5.0131120440995165,
+              "wa_mpjpe_mean_mm": 6.982739538492632,
+              "contact_iou_mean_iou": 0.6319729379550787
+            },
+            "customEvaluatedFrames": 203
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -59790,7 +61680,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -60070,6 +61960,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/SMu40/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu40/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/SMu40/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/SMu40/reconstruction.json"
             }
           }
         },
@@ -60772,6 +62679,43 @@
             "missingReason": "Invalid registration scale."
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 10.78781671822071,
+              "CD_cm2": 0.1387937585269855,
+              "CD_h_cm2": 0.8254912251676405,
+              "F5_percent": 97.82146462108165,
+              "F10_percent": 98.99373217470546,
+              "CA": 1.0,
+              "Contact_IoU": 0.38332617087354687,
+              "IV_cm3": 28.113414764404297,
+              "PD_mm": 1.1058558225631714
+            },
+            "evaluatedFrames": 205,
+            "customValues": {
+              "add_aligned_mean_cm": 0.9684299852789902,
+              "obj_rel_mean_cm": 2.050156947152287,
+              "cd_h_mean_cm": 1.8370339684370087,
+              "object_amodal_mean_iou": 0.8454507787053178,
+              "hand_amodal_mean_iou": 0.7702539755076897,
+              "wrist_pose_translation_mean_mm": 17.28306264063207,
+              "wrist_pose_rotation_mean_deg": 5.93124886489496,
+              "wa_mpjpe_mean_mm": 10.787813963042732,
+              "contact_iou_mean_iou": 0.3833334651775817
+            },
+            "customEvaluatedFrames": 205
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -61077,7 +63021,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -61357,6 +63301,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/ShSu10/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ShSu10/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/ShSu10/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/ShSu10/reconstruction.json"
             }
           }
         },
@@ -62063,6 +64024,43 @@
             "customEvaluatedFrames": 194
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 12.256286107003689,
+              "CD_cm2": 0.12772594837325307,
+              "CD_h_cm2": 8.966795001809974,
+              "F5_percent": 99.7687990080534,
+              "F10_percent": 99.99999500000027,
+              "CA": 0.9484536082474226,
+              "Contact_IoU": 0.370967259624301,
+              "IV_cm3": 0.8125,
+              "PD_mm": 0.14176438748836517
+            },
+            "evaluatedFrames": 194,
+            "customValues": {
+              "add_aligned_mean_cm": 1.9131765715854685,
+              "obj_rel_mean_cm": 7.7009279504032335,
+              "cd_h_mean_cm": 3.4887282153994765,
+              "object_amodal_mean_iou": 0.6806525823842619,
+              "hand_amodal_mean_iou": 0.7583946773071879,
+              "wrist_pose_translation_mean_mm": 23.98859223139655,
+              "wrist_pose_rotation_mean_deg": 7.977152411470708,
+              "wa_mpjpe_mean_mm": 12.2562817420388,
+              "contact_iou_mean_iou": 0.370967259624301
+            },
+            "customEvaluatedFrames": 194
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -62368,7 +64366,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
@@ -62648,6 +64646,23 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261225-astra75-fah-q0185-test-v1/astra-recon75-fah-250-14h-r1-q0185-ho3d-test/ShSu12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-revised-b-q0085",
+          "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+          "color": "#ffac66",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ShSu12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/ShSu12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261226-astra75-revised-b-q0085-test-v1/astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test/ShSu12/reconstruction.json"
             }
           }
         },
@@ -63354,6 +65369,43 @@
             "customEvaluatedFrames": 194
           },
           {
+            "baselineId": "astra75-revised-b-q0085",
+            "label": "Astra 75 Revised B \u00b7 q0085 \u00b7 178.76/260",
+            "color": "#ffac66",
+            "source": {
+              "evaluation": "astra-recon75-revised-b-tao-14h-r2-q0085-ho3d-test",
+              "trainingScore": 178.7560622081143,
+              "customProtocol": "custom-test/v3",
+              "officialProtocol": "hoi-4dhof/v3",
+              "codeSha256": "20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466"
+            },
+            "customMissingReasons": {},
+            "values": {
+              "MPJPE_mm": 13.562104664742947,
+              "CD_cm2": 0.4270118184732734,
+              "CD_h_cm2": 10.609891791021573,
+              "F5_percent": 68.31120159823651,
+              "F10_percent": 98.54156634723464,
+              "CA": 1.0,
+              "Contact_IoU": 0.4173412057376749,
+              "IV_cm3": 1.377577304840088,
+              "PD_mm": 0.21226778626441956
+            },
+            "evaluatedFrames": 194,
+            "customValues": {
+              "add_aligned_mean_cm": 2.389410165781827,
+              "obj_rel_mean_cm": 9.336695542221243,
+              "cd_h_mean_cm": 3.8803401067084873,
+              "object_amodal_mean_iou": 0.7534765470580956,
+              "hand_amodal_mean_iou": 0.7090697291585588,
+              "wrist_pose_translation_mean_mm": 33.061339928931794,
+              "wrist_pose_rotation_mean_deg": 8.578833902005067,
+              "wa_mpjpe_mean_mm": 13.562106335051924,
+              "contact_iou_mean_iou": 0.4173412057376749
+            },
+            "customEvaluatedFrames": 194
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -63659,7 +65711,7 @@
             }
           }
         ],
-        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 uses amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for q0185. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
+        "note": "Astra Recon uses Custom v3 means on eligible frames and the official 4D-HOF evaluator. The Custom frame count refers to CD-H. Paper metrics use the original frame IDs divisible by five. Earlier methods report scored CD-H and hand IoU. Frame sets and protocols can differ. Astra refinement uses the first checkpoint scoring at least 90. Only the new Recon rows use the updated HO3D wrist rotation annotations. V1 and V2 use amodal first-frame masks and the first checkpoint to reach 115 training points. Pen + Contact uses signed distance below 4 mm for Contact IoU, with official HO3D handVertContact labels. The HO3D paper metrics use the 4D-HOF frame list. Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks. Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales. A failed 4D-HOF registration leaves the Custom results intact. The 4D-HOF row uses the released network and evaluator on valid correspondence frames. CA and IV use the original 5 mm voxel protocol. Custom metrics were not run.",
         "customColumnsV3": [
           {
             "key": "add_aligned_mean_cm",
