@@ -19,7 +19,9 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("assets", type=Path)
     parser.add_argument("--revised-b", action="store_true", help="Export Revised B R2 q0085")
+    parser.add_argument("--v3", choices=["n", "u"])
     args = parser.parse_args()
+    protocol = "custom-test/v3"
     run = dict(id="astra75-fah-q0185", label="Astra 75 FAH · q0185 · 168.38/250",
                color="#c990ff", score=168.37956625261774, codeSha256=SHA)
     prefix = "astra-recon75-fah-250-14h-r1-q0185"
@@ -32,6 +34,23 @@ def main():
         run = dict(id="astra75-revised-b-q0085", label="Astra 75 Revised B · q0085 · 178.76/260",
                    color="#ffac66", score=178.7560622081143,
                    codeSha256="20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466")
+    if args.v3:
+        arm = args.v3
+        name = f"astra-recon75-v3-{arm}-24h-r1"
+        train = args.archive / "runs" / f"run-{name}"
+        state = read(train / "state.json")
+        query = {"n": "q0153", "u": "q0156"}[arm]
+        with (train / "queries.csv").open() as stream:
+            row = next(r for r in csv.DictReader(stream) if r["query"] == query[1:])
+        score = float(row["raw_score"])
+        if state["best_query"] != int(query[1:]) or score != state["best_score"] or row["hash_and_score_matched"] != "True":
+            raise ValueError("Unexpected v3 candidate")
+        prefix = f"{name}-tao-a5000-{query}"
+        expected_failures = {"dexycb": 0, "ho3d": 0}
+        mode = "rectified" if arm == "n" else "unrectified"
+        protocol = f"custom-surface-{mode}-separate/v1"
+        run = dict(id=f"astra75-v3-{arm}-{query}", label=f"Astra 75 V3 {arm.upper()} · {query} · {score:.2f}/260",
+                   color="#41d9af" if arm == "n" else "#fb82bc", score=score, codeSha256=row["source_sha256"])
     columns = [
         dict(key="wa_mpjpe_mean_mm", label="WA-MPJPE", unit="mm", direction="min", digits=2),
         dict(key="contact_iou_mean_iou", label="Contact IoU", unit="%", direction="max", scale=100, digits=2),
@@ -44,7 +63,7 @@ def main():
             raise ValueError(f"Unexpected official failure count for {dataset}")
         run[dataset] = export_dataset(
             args.archive, root, args.assets, dataset, {"code_sha256": run["codeSha256"]}, {}, DATASETS,
-            contact=True, registration_failures=failures,
+            contact=True, registration_failures=failures, custom_protocol=protocol,
         )
         with (root / "metrics/per_sequence.csv").open() as stream:
             for row in csv.DictReader(stream):
@@ -55,7 +74,15 @@ def main():
                     if not math.isfinite(value):
                         raise ValueError(f"Invalid {key} in {dataset}")
                     values[key] = value
-        if run[dataset]["rgbSha256"] != reference[dataset]["rgbSha256"]:
+        if args.v3:
+            # The aggregate includes the absolute dataset path, which differs on Tao and Grogu.
+            prior = args.archive / "eval_runs" / f"astra-recon75-revised-b-tao-14h-r2-q0085-{dataset}-test"
+            old, new = [read(path / "predictions/run_manifest.json")["runtime_rgb_fingerprint"]
+                        for path in (prior, root)]
+            if old["aggregate_sha256"] != reference[dataset]["rgbSha256"] or any(
+                    old[k] != new[k] for k in ("schema", "split", "sequence_ids", "sequences")):
+                raise ValueError(f"RGB sequence mismatch on {dataset}")
+        elif run[dataset]["rgbSha256"] != reference[dataset]["rgbSha256"]:
             raise ValueError(f"RGB mismatch on {dataset}")
     out = ROOT / f"configs/astra75-{query}-test.json"
     out.write_text(json.dumps({"release": args.assets.name, "runs": [run], "extraColumns": columns}, indent=2, allow_nan=False) + "\n")

@@ -9,6 +9,9 @@ const base = import.meta.env.BASE_URL;
 const assetBase = import.meta.env.VITE_ASSET_BASE_URL || base;
 const versionedAsset = (path) => `${base}${path}?v=${encodeURIComponent(__BUILD_ID__)}`;
 const experimentAsset = (path) => {
+  if (__LOCAL_NU__ && path.startsWith("experiments/20261227-astra75-v3-nu-test-v1/")) {
+    return versionedAsset(`assets/${path}`);
+  }
   if (__LOCAL_RECON75__ && path.startsWith("experiments/recon75-q0185/")) {
     return versionedAsset(`assets/${path}`);
   }

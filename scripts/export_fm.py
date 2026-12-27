@@ -97,7 +97,7 @@ def geometry(dataset, inputs, result, mano, output, evaluated):
     return len(source)
 
 
-def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets, *, contact=False, registration_failures=()):
+def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets, *, contact=False, registration_failures=(), custom_protocol="custom-test/v3"):
     name, count, frames = datasets[dataset]
     data = archive / "data" / name
     pred = read(root / "predictions/run_manifest.json")
@@ -123,7 +123,7 @@ def export_dataset(archive, root, assets, dataset, candidate, oakink, datasets, 
             or pred["input_fingerprint"]["dataset_manifest_sha256"] != digest(data / "manifest.json")
             or not (pred["split"] == custom["split"] == paper["split"] == "test")
             or not (custom["dataset"] == paper["dataset"] == dataset)
-            or custom["protocol"] != "custom-test/v3" or paper["schema"] != ("hoi-4dhof/v3" if contact else "hoi-4dhof/v2")
+            or custom["protocol"] != custom_protocol or paper["schema"] != ("hoi-4dhof/v3" if contact else "hoi-4dhof/v2")
             or custom["frame_count"] != frames or paper["protocol"]["stride"] != 5
             or custom["successful_sequences"] != successes
             or paper["successful_sequences"] != successes - len(paper_only)
