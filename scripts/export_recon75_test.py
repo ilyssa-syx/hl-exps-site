@@ -19,7 +19,7 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("assets", type=Path)
     parser.add_argument("--revised-b", action="store_true", help="Export Revised B R2 q0085")
-    parser.add_argument("--v3", choices=["n", "u"])
+    parser.add_argument("--v3", choices=["s", "n", "u"])
     args = parser.parse_args()
     protocol = "custom-test/v3"
     run = dict(id="astra75-fah-q0185", label="Astra 75 FAH · q0185 · 168.38/250",
@@ -36,21 +36,24 @@ def main():
                    codeSha256="20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466")
     if args.v3:
         arm = args.v3
-        name = f"astra-recon75-v3-{arm}-24h-r1"
+        revision = 2 if arm == "s" else 1
+        name = f"astra-recon75-v3-{arm}-24h-r{revision}"
         train = args.archive / "runs" / f"run-{name}"
         state = read(train / "state.json")
-        query = {"n": "q0153", "u": "q0156"}[arm]
+        query = {"s": "q0068", "n": "q0153", "u": "q0156"}[arm]
         with (train / "queries.csv").open() as stream:
             row = next(r for r in csv.DictReader(stream) if r["query"] == query[1:])
         score = float(row["raw_score"])
         if state["best_query"] != int(query[1:]) or score != state["best_score"] or row["hash_and_score_matched"] != "True":
             raise ValueError("Unexpected v3 candidate")
-        prefix = f"{name}-tao-a5000-{query}"
+        host = "" if arm == "s" else "-tao-a5000"
+        prefix = f"{name}{host}-{query}"
         expected_failures = {"dexycb": 0, "ho3d": 0}
-        mode = "rectified" if arm == "n" else "unrectified"
+        mode = "unrectified" if arm == "u" else "rectified"
         protocol = f"custom-surface-{mode}-separate/v1"
         run = dict(id=f"astra75-v3-{arm}-{query}", label=f"Astra 75 V3 {arm.upper()} · {query} · {score:.2f}/260",
-                   color="#41d9af" if arm == "n" else "#fb82bc", score=score, codeSha256=row["source_sha256"])
+                   color={"s": "#6dcaff", "n": "#41d9af", "u": "#fb82bc"}[arm],
+                   score=score, codeSha256=row["source_sha256"])
     columns = [
         dict(key="wa_mpjpe_mean_mm", label="WA-MPJPE", unit="mm", direction="min", digits=2),
         dict(key="contact_iou_mean_iou", label="Contact IoU", unit="%", direction="max", scale=100, digits=2),

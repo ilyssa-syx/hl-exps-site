@@ -376,6 +376,7 @@ def export_collection(collection: dict) -> int:
     mesh_val_cd = json.loads((ROOT / "configs/astra-recon38-mesh-val-cd.json").read_text())
     recon75 = json.loads((ROOT / "configs/astra75-q0185-test.json").read_text())
     revised_b = json.loads((ROOT / "configs/astra75-q0085-test.json").read_text())
+    v3_s = json.loads((ROOT / "configs/astra75-q0068-test.json").read_text())
     v3_n = json.loads((ROOT / "configs/astra75-q0153-test.json").read_text())
     v3_u = json.loads((ROOT / "configs/astra75-q0156-test.json").read_text())
     pen_contact = json.loads((ROOT / "configs/astra38-pen-contact.json").read_text())
@@ -447,12 +448,14 @@ def export_collection(collection: dict) -> int:
             filter_gallery(payload)
             if "reportMetrics" in payload:
                 add_report_layers(payload, astra, "first90Score")
-                add_reconstructions(payload, (*releases, recon75, revised_b, v3_n, v3_u), oakink=False)
+                dataset = "ho3d" if payload["id"].startswith("ho3d-report-stride5--") else "dexycb"
+                v3 = [spec for spec in (v3_s, v3_n, v3_u) if dataset in spec["runs"][0]]
+                add_reconstructions(payload, (*releases, recon75, revised_b, *v3), oakink=False)
                 report = payload["reportMetrics"]
                 report["extraCustomColumns"] = recon75["extraColumns"]
                 report["note"] += (" Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks."
                                    " Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales."
-                                   " Astra 75 V3 N and U use Surface Separate with intrinsic correction for N only. Compare them using Official metrics."
+                                   " Astra 75 V3 uses Surface Separate. Intrinsic correction applies to S and N only. Use Official metrics for comparisons with U."
                                    " A failed 4D-HOF registration leaves the Custom results intact.")
                 if payload["id"].startswith("ho3d-report-stride5--"):
                     add_4dhof(payload, hof)
