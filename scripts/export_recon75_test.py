@@ -75,15 +75,17 @@ def main():
                    codeSha256="50b23b06b2e3bdaf04fe2e689066beca2e89faa6aa8893a3f993f117e94cfa91")
     elif args.v3:
         arm = args.v3
-        revision = 2 if arm == "s" else 1
+        revision = 3 if arm == "s" else 1
         name = f"astra-recon75-v3-{arm}-24h-r{revision}"
         train = args.archive / "runs" / f"run-{name}"
         state = read(train / "state.json")
-        query = {"s": "q0068", "n": "q0153", "u": "q0156"}[arm]
+        query = {"s": "q0147", "n": "q0153", "u": "q0156"}[arm]
         with (train / "queries.csv").open() as stream:
             row = next(r for r in csv.DictReader(stream) if r["query"] == query[1:])
         score = float(row["raw_score"])
-        if state["best_query"] != int(query[1:]) or score != state["best_score"] or row["hash_and_score_matched"] != "True":
+        matched = (row.get("hash_and_score") == "matched" if arm == "s"
+                   else row.get("hash_and_score_matched") == "True")
+        if state["best_query"] != int(query[1:]) or score != state["best_score"] or not matched:
             raise ValueError("Unexpected v3 candidate")
         host = "" if arm == "s" else "-tao-a5000"
         prefix = f"{name}{host}-{query}"

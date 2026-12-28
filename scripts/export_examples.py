@@ -379,7 +379,7 @@ def export_collection(collection: dict) -> int:
     mesh_val_cd = json.loads((ROOT / "configs/astra-recon38-mesh-val-cd.json").read_text())
     recon75 = json.loads((ROOT / "configs/astra75-q0185-test.json").read_text())
     revised_b = json.loads((ROOT / "configs/astra75-q0085-test.json").read_text())
-    v3_s = json.loads((ROOT / "configs/astra75-q0068-test.json").read_text())
+    v3_s = json.loads((ROOT / "configs/astra75-q0147-test.json").read_text())
     v3_n = json.loads((ROOT / "configs/astra75-q0153-test.json").read_text())
     v3_b = json.loads((ROOT / "configs/astra75-q0110-test.json").read_text())
     v3_u = json.loads((ROOT / "configs/astra75-q0156-test.json").read_text())
