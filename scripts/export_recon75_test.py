@@ -19,7 +19,7 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("assets", type=Path)
     parser.add_argument("--revised-b", action="store_true", help="Export Revised B R2 q0085")
-    parser.add_argument("--v3", choices=["s", "n", "u"])
+    parser.add_argument("--v3", choices=["s", "n", "u", "b"])
     args = parser.parse_args()
     protocol = "custom-test/v3"
     run = dict(id="astra75-fah-q0185", label="Astra 75 FAH · q0185 · 168.38/250",
@@ -34,7 +34,17 @@ def main():
         run = dict(id="astra75-revised-b-q0085", label="Astra 75 Revised B · q0085 · 178.76/260",
                    color="#ffac66", score=178.7560622081143,
                    codeSha256="20dc7004478083a35fc403a535e12fa50a16c46ee798044a74e28945d34af466")
-    if args.v3:
+    if args.v3 == "b":
+        # Experiments, By experiment K79:L79. Both test manifests pin this source.
+        query = "q0110"
+        prefix = f"astra-recon75-v3-b-24h-r1-{query}"
+        expected_failures = {"dexycb": 0, "ho3d": 0}
+        # The archived test evaluator rectifies intrinsics despite unrectified training.
+        protocol = "custom-surface-rectified-separate/v1"
+        run = dict(id="astra75-v3-b-q0110", label="Astra 75 V3 B · q0110 · 177.75/260",
+                   color="#ffcf69", score=177.75421734306357,
+                   codeSha256="50b23b06b2e3bdaf04fe2e689066beca2e89faa6aa8893a3f993f117e94cfa91")
+    elif args.v3:
         arm = args.v3
         revision = 2 if arm == "s" else 1
         name = f"astra-recon75-v3-{arm}-24h-r{revision}"
