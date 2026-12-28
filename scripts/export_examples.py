@@ -143,6 +143,7 @@ COLLECTIONS = (
                 {"dataset": "HO3D Train", "split": "train stride-5", "title": "HO3D Train · Astra 38 V1 & V2 @115 and q0014", "anchor": "ho3d-train"},
             ],
             "relatedCatalogs": [
+                {"label": "Astra 75 · q0056 · Mesh", "url": "experiments/mesh75-q0056/"},
                 {"label": "Astra 75 · q0185 · Train", "url": "experiments/recon75-q0185/"},
                 {"label": "OakInk Train · Review 20", "url": "experiments/oakink-train20/"},
                 {"label": "HOCap Train · Review 20", "url": "experiments/hocap-train20/"},

@@ -1,3 +1,4 @@
+import meshData from "../configs/mesh75-q0056.json";
 import "./style.css";
 import { Preview2D } from "./preview-2d.js";
 import { loadReconstruction } from "./reconstruction-data.js";
@@ -39,6 +40,7 @@ let example = segment ? {
 } : sourceExample;
 const isSegment = Boolean(segment);
 const isReplay = document.body.dataset.stageReplay === "true";
+const hasMesh = manifestPath === "data/manifest.json" && Object.hasOwn(meshData.items, example.id);
 const pageParams = new URLSearchParams(window.location.search);
 let replay = null;
 let replayIndex = 0;
@@ -172,6 +174,7 @@ app.innerHTML = `
       <div class="tabs" role="tablist" aria-label="Visualization type">
         <button class="tab active" data-tab="overlay" role="tab">2D overlay</button>
         <button class="tab" data-tab="scene" role="tab">3D reconstruction</button>
+        ${hasMesh ? '<button class="tab" data-tab="mesh" role="tab">Mesh</button>' : ""}
         ${spiderCards ? `<button class="tab" data-tab="spider" role="tab">SPIDER</button>` : ""}
       </div>
       <div class="panel active" data-panel="overlay">
@@ -189,6 +192,7 @@ app.innerHTML = `
         </div>
         <div class="layer-row baseline-legend">${layerChips}</div>
       </div>
+      ${hasMesh ? '<div class="panel" data-panel="mesh" hidden></div>' : ""}
       ${spiderCards ? `<div class="panel" data-panel="spider" hidden><div class="spider-stack">${spiderCards}</div><p class="spider-empty" hidden>No successful SPIDER rollout for the selected baselines.</p></div>` : ""}
       <div class="transport"><button id="play" aria-label="Play sequence">▶</button><span id="frame">000 / ${String(example.frameCount - 1).padStart(3, "0")}</span><input id="timeline" type="range" min="0" max="${example.frameCount - 1}" value="0" aria-label="Sequence frame" /><span id="time">0.00 s</span></div>
       ${coverageNotes}
@@ -276,7 +280,17 @@ tabs.forEach((tab) => tab.addEventListener("click", () => {
   activeTab = tab.dataset.tab;
   tabs.forEach((item) => item.classList.toggle("active", item === tab));
   panels.forEach((panel) => { const active = panel.dataset.panel === activeTab; panel.hidden = !active; panel.classList.toggle("active", active); });
-  document.querySelector(".transport").hidden = activeTab === "spider";
+  document.querySelector(".transport").hidden = activeTab === "spider" || activeTab === "mesh";
+  if (activeTab === "mesh") {
+    stopPlayback();
+    const panel = document.querySelector('[data-panel="mesh"]');
+    if (!panel.hasChildNodes()) {
+      panel.textContent = "Loading mesh viewer…";
+      import("./static-mesh.js").then(({ showMesh }) => showMesh(panel, example.id))
+        .catch(() => { panel.textContent = "Could not load mesh viewer."; });
+    }
+    return;
+  }
   if (activeTab === "scene") void ensureSceneViewer();
   if (activeTab === "spider") { stopPlayback(); updateSpider(); }
   else setFrame(currentFrame, false, true);
@@ -344,3 +358,5 @@ if (isReplay) {
   document.querySelector("#replay-stage-select").addEventListener("change", (event) => goToStage(event.target.value));
   if (pageParams.get("view") === "scene") document.querySelector('[data-tab="scene"]').click();
 }
+
+if (hasMesh && pageParams.get("view") === "mesh") document.querySelector('[data-tab="mesh"]').click();

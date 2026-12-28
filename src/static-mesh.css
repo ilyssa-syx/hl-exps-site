@@ -1,0 +1,15 @@
+.mesh-gallery { width: min(1080px, 100%); margin: auto; padding: clamp(12px, 3vw, 36px); }
+.mesh-box { position: relative; height: clamp(320px, 55vh, 690px); background: radial-gradient(ellipse, #203548, #0b111c 75%); border-radius: 12px; }
+.mesh-box canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.mesh-box canvas:active { cursor: grabbing; }
+.mesh-status { position: absolute; inset: 46% 0 auto; text-align: center; }
+.mesh-tools, .mesh-nav { display: flex; align-items: center; gap: 12px; padding: 15px 0; font-size: 13px; }
+.mesh-tools { flex-wrap: wrap; color: var(--muted); }
+.mesh-tools span { margin-right: auto; }
+.mesh-nav select, .mesh-tools button { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; cursor: pointer; }
+.mesh-nav select { min-width: 0; flex: 1; }
+.mesh-nav a { font-size: 24px; }
+.mesh-nav a, .mesh-tools a, .mesh-tools [aria-pressed="true"] { color: var(--mint); text-decoration: none; }
+.mesh-scores { width: 100%; min-width: 0; font-size: clamp(10px, 2vw, 13px); font-variant-numeric: tabular-nums; }
+.mesh-scores :is(th,td) { padding: 10px 4px; white-space: normal; text-align: right; border-top: 1px solid var(--line); }
+.mesh-scores th:first-child { text-align: left; }

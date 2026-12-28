@@ -234,3 +234,5 @@ input[type="range"] { width: 100%; accent-color: var(--mint); }
   .sample-grid { grid-template-columns: 1fr; }
   .sample-card { min-height: 170px; padding: 22px; }
 }
+.transport[hidden] { display: none; }
+.tabs:has([data-tab="mesh"]) { flex-wrap: wrap; }
