@@ -261,6 +261,8 @@ def add_report_layers(payload, spec, score_key):
         row = {"baselineId": run["id"], "label": run["label"], "color": run["color"],
                "source": {"evaluation": source["evaluation"], score_key: run["score"]},
                "customMissingReasons": {}}
+        if "customEvaluation" in source:
+            row["source"]["customEvaluation"] = source["customEvaluation"]
         if "customProtocol" in source:
             row["source"].update(customProtocol=source["customProtocol"],
                                  officialProtocol=source["officialProtocol"], codeSha256=run["codeSha256"])
@@ -457,7 +459,7 @@ def export_collection(collection: dict) -> int:
                 report["extraCustomColumns"] = recon75["extraColumns"]
                 report["note"] += (" Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks."
                                    " Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales."
-                                   " Astra 75 V3 uses Surface Separate. Custom test metrics correct camera intrinsics for S, N and B, but leave U uncorrected. Compare U and B using Paper metrics."
+                                   " Astra 75 V3 uses Surface Separate. Custom test metrics correct camera intrinsics for S and N. U and B share the same unrectified protocol."
                                    " A failed 4D-HOF registration leaves the Custom results intact.")
                 if payload["id"].startswith("ho3d-report-stride5--"):
                     add_4dhof(payload, hof)

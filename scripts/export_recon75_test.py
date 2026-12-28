@@ -5,13 +5,42 @@ import math
 import json
 from pathlib import Path
 
-from export_fm import ROOT, export_dataset, read
+from export_fm import ROOT, digest, export_dataset, read
 
 DATASETS = {
     "dexycb": ("dexycb_report_first_frame_gt_amodal_v1", 20, 1456),
     "ho3d": ("ho3d_report_stride5_first_frame_gt_amodal_v1", 18, 3590),
 }
 SHA = "bc0ea4e02d7ed5803837c217325ba3f4b3b1528593f3be3043aed4bb8b76ae66"
+
+
+def apply_b_rescore(root, result):
+    # Keep the original geometry and Official rows. Only Custom was rescored.
+    rescored = root.with_name(root.name.replace("-q0110-", "-unrectified-q0110-"))
+    original, updated = [
+        read(path / "inputs/dataset_manifest.json")["predictions"].copy()
+        for path in (root, rescored)
+    ]
+    for files in (original, updated):
+        files.pop("run_manifest.json")  # Grogu paths were relocated to Tao.
+    metrics = rescored / "metrics"
+    summary = read(metrics / "summary.json")
+    if (original != updated or summary["protocol"] != "custom-surface-unrectified-separate/v1"
+            or read(metrics / "failures.json") or summary["successful_sequences"] != len(result["sequences"])):
+        raise ValueError(f"Unexpected B rescore for {root.name}")
+    with (metrics / "per_sequence.csv").open() as stream:
+        records = list(csv.DictReader(stream))
+    if sorted(r["sequence_id"] for r in records) != sorted(result["sequences"]):
+        raise ValueError("B rescore sequence mismatch")
+    for record in records:
+        row = result["sequences"][record["sequence_id"]]
+        if int(record["frame_count"]) != row["frameCount"]:
+            raise ValueError("B rescore timeline mismatch")
+        row["customValues"] = {key: float(record[key]) for key in row["customValues"]}
+        row["customEvaluatedFrames"] = int(record["cd_h_count"])
+    result["customEvaluation"] = rescored.name
+    result["customProtocol"] = summary["protocol"]
+    result["customSha256"] = {f: digest(rescored / f) for f in ("metrics/per_sequence.csv", "metrics/summary.json")}
 
 
 def main():
@@ -87,6 +116,8 @@ def main():
                     if not math.isfinite(value):
                         raise ValueError(f"Invalid {key} in {dataset}")
                     values[key] = value
+        if args.v3 == "b":
+            apply_b_rescore(root, run[dataset])
         if args.v3:
             # The aggregate includes the absolute dataset path, which differs on Tao and Grogu.
             prior = args.archive / "eval_runs" / f"astra-recon75-revised-b-tao-14h-r2-q0085-{dataset}-test"
