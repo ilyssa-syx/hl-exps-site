@@ -1,4 +1,4 @@
-import meshData from "../configs/mesh75-q0056.json";
+import meshData from "../configs/mesh75-q0085.json";
 import "./style.css";
 import { Preview2D } from "./preview-2d.js";
 import { loadReconstruction } from "./reconstruction-data.js";

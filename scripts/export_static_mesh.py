@@ -1,4 +1,4 @@
-"""Stage q0056 static predictions and score rows without copying training or GT assets."""
+"""Stage q0085 static predictions and score rows without copying training or GT assets."""
 import csv
 import hashlib
 import json
@@ -6,8 +6,8 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = "experiments/20261227-mesh75-q0056-v1"
-RUN = "astra-recon75-mesh-8h-r1-q0056"
+RELEASE = "experiments/20261229-mesh75-q0085-v1"
+RUN = "astra-recon75-mesh-8h-r1-q0085"
 
 
 def export(archive):
@@ -40,7 +40,7 @@ def export(archive):
             assert set(rows) == set(ids)
             for sid, row in rows.items():
                 items[f"{prefix}--{sid}"][protocol] = None if row.get("error") else [float(row[k]) for k in keys]
-    (ROOT / "configs/mesh75-q0056.json").write_text(json.dumps(dict(release=RELEASE, items=items), indent=2, allow_nan=False) + "\n")
+    (ROOT / "configs/mesh75-q0085.json").write_text(json.dumps(dict(query="q0085", release=RELEASE, items=items), indent=2, allow_nan=False) + "\n")
     print(len(items), "meshes,", sum(bool(x["official"]) for x in items.values()), "official scores")
 
 
