@@ -48305,6 +48305,40 @@
           }
         },
         {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/ABF12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/ABF12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/ABF12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/ABF12/reconstruction.json"
+            }
+          }
+        },
+        {
           "id": "adadex",
           "label": "AdaDex",
           "color": "#ec4899",
@@ -49176,6 +49210,76 @@
             "customEvaluatedFrames": 178
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.5290647060296083,
+              "obj_rel_mean_cm": 3.8914670065885275,
+              "cd_h_mean_cm": 3.8921883566925244,
+              "object_amodal_mean_iou": 0.8606091227089421,
+              "hand_amodal_mean_iou": 0.7651553408483441,
+              "wrist_pose_translation_mean_mm": 18.617798385995158,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 15.06589208188511,
+              "contact_iou_mean_iou": 0.22812881654821104
+            },
+            "customEvaluatedFrames": 178,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 2.0297980630212145,
+              "obj_rel_mean_cm": 3.999660164517546,
+              "cd_h_mean_cm": 4.052735973309998,
+              "object_amodal_mean_iou": 0.8288478904895569,
+              "hand_amodal_mean_iou": 0.7760843852262819,
+              "wrist_pose_translation_mean_mm": 48.59006539489446,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 16.74761827767629,
+              "contact_iou_mean_iou": 0.29785567052254375
+            },
+            "customEvaluatedFrames": 178,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -49859,6 +49963,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/ABF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/ABF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/ABF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ABF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/ABF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/ABF14/reconstruction.json"
             }
           }
         },
@@ -50751,6 +50889,76 @@
             "customEvaluatedFrames": 178
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.8810514474878206,
+              "obj_rel_mean_cm": 4.57603835636276,
+              "cd_h_mean_cm": 5.496063197155415,
+              "object_amodal_mean_iou": 0.8561657882306013,
+              "hand_amodal_mean_iou": 0.7720462967840473,
+              "wrist_pose_translation_mean_mm": 74.49517572595832,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 9.881309238441366,
+              "contact_iou_mean_iou": 0.24707911015085413
+            },
+            "customEvaluatedFrames": 178,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 0.7583485853908825,
+              "obj_rel_mean_cm": 1.3898648491075776,
+              "cd_h_mean_cm": 1.8484153228095987,
+              "object_amodal_mean_iou": 0.8945547235145997,
+              "hand_amodal_mean_iou": 0.7864316812392032,
+              "wrist_pose_translation_mean_mm": 13.846424563882056,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 11.409058222809279,
+              "contact_iou_mean_iou": 0.330646955003651
+            },
+            "customEvaluatedFrames": 178,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -51404,6 +51612,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/BB12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/BB12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/BB12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/BB12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/BB12/reconstruction.json"
             }
           }
         },
@@ -52269,6 +52511,76 @@
             "customEvaluatedFrames": 192
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 3.3353071234690597,
+              "obj_rel_mean_cm": 12.15165789187713,
+              "cd_h_mean_cm": 10.548551414559359,
+              "object_amodal_mean_iou": 0.6398471592692658,
+              "hand_amodal_mean_iou": 0.8152582735444108,
+              "wrist_pose_translation_mean_mm": 43.65781286358833,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 9.475908009453663,
+              "contact_iou_mean_iou": 0.2335490788992031
+            },
+            "customEvaluatedFrames": 192,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.0990300921048186,
+              "obj_rel_mean_cm": 9.676754628544227,
+              "cd_h_mean_cm": 5.779429315922202,
+              "object_amodal_mean_iou": 0.32613309572442023,
+              "hand_amodal_mean_iou": 0.7403793127305107,
+              "wrist_pose_translation_mean_mm": 36.83177282909552,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 16.072056642644814,
+              "contact_iou_mean_iou": 0.18626420704435623
+            },
+            "customEvaluatedFrames": 192,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -52952,6 +53264,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/BB13/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/BB13/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/BB13/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/BB13/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/BB13/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/BB13/reconstruction.json"
             }
           }
         },
@@ -53800,6 +54146,76 @@
             "customEvaluatedFrames": 192
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 2.522286445606224,
+              "obj_rel_mean_cm": 7.3297003264914595,
+              "cd_h_mean_cm": 6.631433872323089,
+              "object_amodal_mean_iou": 0.7301971106013904,
+              "hand_amodal_mean_iou": 0.8697154379139344,
+              "wrist_pose_translation_mean_mm": 50.792500068744026,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 10.600630229353786,
+              "contact_iou_mean_iou": 0.17644464717430028
+            },
+            "customEvaluatedFrames": 192,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 2.238140488825379,
+              "obj_rel_mean_cm": 6.453159599123494,
+              "cd_h_mean_cm": 5.50573628803658,
+              "object_amodal_mean_iou": 0.5843761933113759,
+              "hand_amodal_mean_iou": 0.8054921090273032,
+              "wrist_pose_translation_mean_mm": 32.78295235335827,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 11.401991369867963,
+              "contact_iou_mean_iou": 0.23710810565078988
+            },
+            "customEvaluatedFrames": 192,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -54511,6 +54927,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/GPMF12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/GPMF12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/GPMF12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/GPMF12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/GPMF12/reconstruction.json"
             }
           }
         },
@@ -55332,6 +55782,76 @@
             "customEvaluatedFrames": 199
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.2627257420577773,
+              "obj_rel_mean_cm": 7.160460545335256,
+              "cd_h_mean_cm": 5.019761498988446,
+              "object_amodal_mean_iou": 0.7778233449962271,
+              "hand_amodal_mean_iou": 0.8004427872710491,
+              "wrist_pose_translation_mean_mm": 38.25007101279407,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 9.785370101695369,
+              "contact_iou_mean_iou": 0.12726577759521984
+            },
+            "customEvaluatedFrames": 199,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.186555978106472,
+              "obj_rel_mean_cm": 6.1255979006473895,
+              "cd_h_mean_cm": 3.751902989812994,
+              "object_amodal_mean_iou": 0.6980270869168804,
+              "hand_amodal_mean_iou": 0.7639914469503278,
+              "wrist_pose_translation_mean_mm": 44.978486535537186,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 14.264958548592906,
+              "contact_iou_mean_iou": 0.2340536499072939
+            },
+            "customEvaluatedFrames": 199,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -56042,6 +56562,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/GPMF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/GPMF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/GPMF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GPMF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/GPMF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/GPMF14/reconstruction.json"
             }
           }
         },
@@ -56917,6 +57471,76 @@
             "customEvaluatedFrames": 199
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.3102215474033432,
+              "obj_rel_mean_cm": 7.59669721787223,
+              "cd_h_mean_cm": 5.2030866750364595,
+              "object_amodal_mean_iou": 0.8448330637198597,
+              "hand_amodal_mean_iou": 0.8151700907017119,
+              "wrist_pose_translation_mean_mm": 73.123197066724,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 9.095824912735992,
+              "contact_iou_mean_iou": 0.2172629878395077
+            },
+            "customEvaluatedFrames": 199,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.0304333690193856,
+              "obj_rel_mean_cm": 6.440732420735998,
+              "cd_h_mean_cm": 2.586482043181676,
+              "object_amodal_mean_iou": 0.807300989352279,
+              "hand_amodal_mean_iou": 0.7975423162681373,
+              "wrist_pose_translation_mean_mm": 14.961996826095199,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 11.528939456054255,
+              "contact_iou_mean_iou": 0.25886168048891645
+            },
+            "customEvaluatedFrames": 199,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -57600,6 +58224,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/GSF13/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF13/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/GSF13/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/GSF13/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF13/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/GSF13/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/GSF13/reconstruction.json"
             }
           }
         },
@@ -58475,6 +59133,76 @@
             "customEvaluatedFrames": 205
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 4.004948857464898,
+              "obj_rel_mean_cm": 7.027725388265788,
+              "cd_h_mean_cm": 8.178536757144794,
+              "object_amodal_mean_iou": 0.6216507917497216,
+              "hand_amodal_mean_iou": 0.8746328848164256,
+              "wrist_pose_translation_mean_mm": 45.7973542283221,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 10.793086439945693,
+              "contact_iou_mean_iou": 0.06287977305635035
+            },
+            "customEvaluatedFrames": 205,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 2.343021983749838,
+              "obj_rel_mean_cm": 7.302212138227053,
+              "cd_h_mean_cm": 4.221789603897359,
+              "object_amodal_mean_iou": 0.4617555663716502,
+              "hand_amodal_mean_iou": 0.8731890905194166,
+              "wrist_pose_translation_mean_mm": 16.06923695773613,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 8.333075495284056,
+              "contact_iou_mean_iou": 0.28296166578880727
+            },
+            "customEvaluatedFrames": 205,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -59158,6 +59886,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/GSF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/GSF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/GSF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/GSF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/GSF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/GSF14/reconstruction.json"
             }
           }
         },
@@ -60016,6 +60778,76 @@
             "customEvaluatedFrames": 205
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 2.883537577180527,
+              "obj_rel_mean_cm": 4.90356327764381,
+              "cd_h_mean_cm": 6.327496754482439,
+              "object_amodal_mean_iou": 0.6140966963477251,
+              "hand_amodal_mean_iou": 0.8508260692038188,
+              "wrist_pose_translation_mean_mm": 70.0496696472168,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 9.67748952437361,
+              "contact_iou_mean_iou": 0.15545878697869586
+            },
+            "customEvaluatedFrames": 205,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 5.100641141482299,
+              "obj_rel_mean_cm": 6.41384717253944,
+              "cd_h_mean_cm": 8.33038182618625,
+              "object_amodal_mean_iou": 0.4494577748019521,
+              "hand_amodal_mean_iou": 0.8323319429304542,
+              "wrist_pose_translation_mean_mm": 35.77554619951946,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 10.397371936744378,
+              "contact_iou_mean_iou": 0.12753814111522704
+            },
+            "customEvaluatedFrames": 205,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -60710,6 +61542,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/MC1/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC1/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/MC1/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/MC1/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC1/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/MC1/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/MC1/reconstruction.json"
             }
           }
         },
@@ -61602,6 +62468,76 @@
             "customEvaluatedFrames": 164
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.0991551813409124,
+              "obj_rel_mean_cm": 2.5869723159774973,
+              "cd_h_mean_cm": 3.44495382741404,
+              "object_amodal_mean_iou": 0.92225960841993,
+              "hand_amodal_mean_iou": 0.7584747101475553,
+              "wrist_pose_translation_mean_mm": 29.82166383469977,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 9.623375236347718,
+              "contact_iou_mean_iou": 0.7225338795722822
+            },
+            "customEvaluatedFrames": 164,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.274010111720119,
+              "obj_rel_mean_cm": 2.3916817111254067,
+              "cd_h_mean_cm": 2.7518299047801325,
+              "object_amodal_mean_iou": 0.8425925152330864,
+              "hand_amodal_mean_iou": 0.7374213877611044,
+              "wrist_pose_translation_mean_mm": 18.27743867112369,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 13.661995433392077,
+              "contact_iou_mean_iou": 0.5264435042309605
+            },
+            "customEvaluatedFrames": 164,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -62272,6 +63208,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/MC4/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC4/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/MC4/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/MC4/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MC4/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/MC4/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/MC4/reconstruction.json"
             }
           }
         },
@@ -63164,6 +64134,76 @@
             "customEvaluatedFrames": 180
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.3577033163957335,
+              "obj_rel_mean_cm": 3.305753402961463,
+              "cd_h_mean_cm": 5.143176793274614,
+              "object_amodal_mean_iou": 0.843608266280757,
+              "hand_amodal_mean_iou": 0.6965584294663535,
+              "wrist_pose_translation_mean_mm": 40.34988615380393,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 17.359131543835005,
+              "contact_iou_mean_iou": 0.5347274555617167
+            },
+            "customEvaluatedFrames": 180,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 3.382185450561303,
+              "obj_rel_mean_cm": 7.331196294362506,
+              "cd_h_mean_cm": 9.78620092516401,
+              "object_amodal_mean_iou": 0.5989916468660037,
+              "hand_amodal_mean_iou": 0.4870003381744027,
+              "wrist_pose_translation_mean_mm": 54.12911230193244,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 41.94017691170728,
+              "contact_iou_mean_iou": 0.2565285605064692
+            },
+            "customEvaluatedFrames": 180,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -63834,6 +64874,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/MDF12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MDF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/MDF12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/MDF12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MDF12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/MDF12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/MDF12/reconstruction.json"
             }
           }
         },
@@ -64726,6 +65800,76 @@
             "customEvaluatedFrames": 197
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.1016385709685426,
+              "obj_rel_mean_cm": 6.389118708642959,
+              "cd_h_mean_cm": 2.904489160228418,
+              "object_amodal_mean_iou": 0.7816699487606281,
+              "hand_amodal_mean_iou": 0.8042023711398169,
+              "wrist_pose_translation_mean_mm": 18.27464993714076,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 10.892270788417107,
+              "contact_iou_mean_iou": 0.2843691521948814
+            },
+            "customEvaluatedFrames": 197,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.5605994844193403,
+              "obj_rel_mean_cm": 5.8866926696614055,
+              "cd_h_mean_cm": 2.4539626456400554,
+              "object_amodal_mean_iou": 0.6723010533957312,
+              "hand_amodal_mean_iou": 0.8137624094328905,
+              "wrist_pose_translation_mean_mm": 24.485894014387565,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 11.528687574327757,
+              "contact_iou_mean_iou": 0.26981821609071566
+            },
+            "customEvaluatedFrames": 197,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -65396,6 +66540,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/MDF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MDF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/MDF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/MDF14/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/MDF14/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/MDF14/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/MDF14/reconstruction.json"
             }
           }
         },
@@ -66288,6 +67466,76 @@
             "customEvaluatedFrames": 197
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.1017340237708553,
+              "obj_rel_mean_cm": 4.817641142226828,
+              "cd_h_mean_cm": 3.82690480573381,
+              "object_amodal_mean_iou": 0.8246829977192854,
+              "hand_amodal_mean_iou": 0.8466089349712818,
+              "wrist_pose_translation_mean_mm": 54.889767487037,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 9.995365562965134,
+              "contact_iou_mean_iou": 0.38017082795707163
+            },
+            "customEvaluatedFrames": 197,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 2.5087387709087734,
+              "obj_rel_mean_cm": 7.632849165395274,
+              "cd_h_mean_cm": 5.027978082901093,
+              "object_amodal_mean_iou": 0.5560557739383678,
+              "hand_amodal_mean_iou": 0.7943188020117997,
+              "wrist_pose_translation_mean_mm": 13.705530921819852,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 13.042365832398817,
+              "contact_iou_mean_iou": 0.1585859179944772
+            },
+            "customEvaluatedFrames": 197,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -66958,6 +68206,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/SM2/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM2/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/SM2/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/SM2/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM2/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/SM2/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/SM2/reconstruction.json"
             }
           }
         },
@@ -67850,6 +69132,76 @@
             "customEvaluatedFrames": 180
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.307531498239256,
+              "obj_rel_mean_cm": 3.53709556160894,
+              "cd_h_mean_cm": 2.208969549461928,
+              "object_amodal_mean_iou": 0.853784391283989,
+              "hand_amodal_mean_iou": 0.7616015555130111,
+              "wrist_pose_translation_mean_mm": 21.738583138253954,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 13.606810348804192,
+              "contact_iou_mean_iou": 0.4808125036275407
+            },
+            "customEvaluatedFrames": 180,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.1583819634927113,
+              "obj_rel_mean_cm": 2.282080383401083,
+              "cd_h_mean_cm": 2.486318274032283,
+              "object_amodal_mean_iou": 0.7669904281695684,
+              "hand_amodal_mean_iou": 0.6779468150602447,
+              "wrist_pose_translation_mean_mm": 22.32140175236596,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 17.003213316365763,
+              "contact_iou_mean_iou": 0.5324304731900888
+            },
+            "customEvaluatedFrames": 180,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -68520,6 +69872,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/SM4/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM4/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/SM4/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/SM4/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SM4/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/SM4/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/SM4/reconstruction.json"
             }
           }
         },
@@ -69412,6 +70798,76 @@
             "customEvaluatedFrames": 175
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 0.8212644918431076,
+              "obj_rel_mean_cm": 1.6415039575575538,
+              "cd_h_mean_cm": 1.6118341487442425,
+              "object_amodal_mean_iou": 0.9085044697352818,
+              "hand_amodal_mean_iou": 0.8026113772392273,
+              "wrist_pose_translation_mean_mm": 16.484396231515067,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 8.570474810713815,
+              "contact_iou_mean_iou": 0.6893157672558802
+            },
+            "customEvaluatedFrames": 175,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.749308346652003,
+              "obj_rel_mean_cm": 3.754863608924514,
+              "cd_h_mean_cm": 3.2355585077157425,
+              "object_amodal_mean_iou": 0.7198320630724941,
+              "hand_amodal_mean_iou": 0.7001384348954474,
+              "wrist_pose_translation_mean_mm": 29.32018521990095,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 18.908083040568293,
+              "contact_iou_mean_iou": 0.5001186917154288
+            },
+            "customEvaluatedFrames": 175,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -70082,6 +71538,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/SMu1/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu1/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/SMu1/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/SMu1/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu1/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/SMu1/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/SMu1/reconstruction.json"
             }
           }
         },
@@ -70974,6 +72464,76 @@
             "customEvaluatedFrames": 203
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 0.857157385365776,
+              "obj_rel_mean_cm": 1.5584429426214357,
+              "cd_h_mean_cm": 3.648685939313855,
+              "object_amodal_mean_iou": 0.9137159380419501,
+              "hand_amodal_mean_iou": 0.8333123570005295,
+              "wrist_pose_translation_mean_mm": 21.966600972443377,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 7.479153156839792,
+              "contact_iou_mean_iou": 0.5469699037957487
+            },
+            "customEvaluatedFrames": 203,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 0.9001574006281537,
+              "obj_rel_mean_cm": 1.0577093188251225,
+              "cd_h_mean_cm": 2.220703837658591,
+              "object_amodal_mean_iou": 0.8978413152577255,
+              "hand_amodal_mean_iou": 0.8424933129930731,
+              "wrist_pose_translation_mean_mm": 14.652214979890532,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 6.629935241755035,
+              "contact_iou_mean_iou": 0.5278865686836225
+            },
+            "customEvaluatedFrames": 203,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -71644,6 +73204,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/SMu40/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu40/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/SMu40/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/SMu40/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/SMu40/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/SMu40/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/SMu40/reconstruction.json"
             }
           }
         },
@@ -72532,6 +74126,76 @@
             "customEvaluatedFrames": 205
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 0.2839392965854651,
+              "obj_rel_mean_cm": 1.3719485083729046,
+              "cd_h_mean_cm": 0.5253918702768219,
+              "object_amodal_mean_iou": 0.8834183332396717,
+              "hand_amodal_mean_iou": 0.8144387463243996,
+              "wrist_pose_translation_mean_mm": 7.970463605043364,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 6.006086634696568,
+              "contact_iou_mean_iou": 0.4848637322716742
+            },
+            "customEvaluatedFrames": 205,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 0.2820523852646187,
+              "obj_rel_mean_cm": 1.6961256743262443,
+              "cd_h_mean_cm": 0.5628544717163898,
+              "object_amodal_mean_iou": 0.8638719203995495,
+              "hand_amodal_mean_iou": 0.8489882323800064,
+              "wrist_pose_translation_mean_mm": 8.128683143708765,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 6.291427489197905,
+              "contact_iou_mean_iou": 0.5923513166688632
+            },
+            "customEvaluatedFrames": 205,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -73202,6 +74866,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/ShSu10/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ShSu10/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/ShSu10/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/ShSu10/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ShSu10/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/ShSu10/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/ShSu10/reconstruction.json"
             }
           }
         },
@@ -74094,6 +75792,76 @@
             "customEvaluatedFrames": 194
           },
           {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.4578586109132345,
+              "obj_rel_mean_cm": 7.879761846164191,
+              "cd_h_mean_cm": 3.4082402883484453,
+              "object_amodal_mean_iou": 0.818693209401111,
+              "hand_amodal_mean_iou": 0.7730125201117132,
+              "wrist_pose_translation_mean_mm": 23.311057026853266,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 9.32335424307637,
+              "contact_iou_mean_iou": 0.2809075485506924
+            },
+            "customEvaluatedFrames": 194,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 0.5742247729920656,
+              "obj_rel_mean_cm": 3.416948931247971,
+              "cd_h_mean_cm": 1.2430695137426104,
+              "object_amodal_mean_iou": 0.8973641466234148,
+              "hand_amodal_mean_iou": 0.8045654647129098,
+              "wrist_pose_translation_mean_mm": 13.158655695079528,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 8.251033143972027,
+              "contact_iou_mean_iou": 0.412321227169147
+            },
+            "customEvaluatedFrames": 194,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
             "baselineId": "adadex",
             "label": "AdaDex",
             "color": "#ec4899",
@@ -74764,6 +76532,40 @@
             },
             "scene3d": {
               "reconstruction": "experiments/20261228-astra75-v3-b-test-v1/astra-recon75-v3-b-24h-r1-q0110-ho3d-test/ShSu12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-geometry-q0107",
+          "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+          "color": "#22d3ee",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ShSu12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/ShSu12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test/ShSu12/reconstruction.json"
+            }
+          }
+        },
+        {
+          "id": "astra75-open10k-physics-q0083",
+          "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+          "color": "#fb923c",
+          "views": {
+            "overlay2d": {
+              "rgb": {
+                "type": "video",
+                "url": "experiments/20261128-rgb-only-repeats-ho3d-report18-stride5/ShSu12/input-rgb.mp4"
+              },
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/ShSu12/reconstruction.json"
+            },
+            "scene3d": {
+              "reconstruction": "experiments/20261230-astra75-open10k-ho3d-v1/astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test/ShSu12/reconstruction.json"
             }
           }
         },
@@ -75654,6 +77456,76 @@
               "contact_iou_mean_iou": 0.3622008305806041
             },
             "customEvaluatedFrames": 194
+          },
+          {
+            "baselineId": "astra75-open10k-geometry-q0107",
+            "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+            "color": "#22d3ee",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
+              "trainingScore": 123.1621315670306,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.2917682815492617,
+              "obj_rel_mean_cm": 10.382772729397981,
+              "cd_h_mean_cm": 6.283054006115874,
+              "object_amodal_mean_iou": 0.7748264183395916,
+              "hand_amodal_mean_iou": 0.6727830985772241,
+              "wrist_pose_translation_mean_mm": 18.810169475594748,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 11.412068975764743,
+              "contact_iou_mean_iou": 0.365809189284918
+            },
+            "customEvaluatedFrames": 194,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
+          },
+          {
+            "baselineId": "astra75-open10k-physics-q0083",
+            "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+            "color": "#fb923c",
+            "source": {
+              "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
+              "trainingScore": 170.20116720075097,
+              "customProtocol": "custom-surface-unrectified-separate/v1",
+              "officialProtocol": null,
+              "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4"
+            },
+            "customMissingReasons": {
+              "wrist_pose_rotation_mean_deg": "HO3D does not supply wrist rotation ground truth."
+            },
+            "customValues": {
+              "add_aligned_mean_cm": 1.5052967532608328,
+              "obj_rel_mean_cm": 2.9692990308775897,
+              "cd_h_mean_cm": 1.8866348293796795,
+              "object_amodal_mean_iou": 0.8561484844414229,
+              "hand_amodal_mean_iou": 0.7235918422949683,
+              "wrist_pose_translation_mean_mm": 31.378782075704986,
+              "wrist_pose_rotation_mean_deg": null,
+              "wa_mpjpe_mean_mm": 10.360568141331553,
+              "contact_iou_mean_iou": 0.4315407574296833
+            },
+            "customEvaluatedFrames": 194,
+            "values": {
+              "MPJPE_mm": null,
+              "CD_cm2": null,
+              "CD_h_cm2": null,
+              "F5_percent": null,
+              "F10_percent": null
+            },
+            "missingReason": "Official 4D-HOF evaluation was not run."
           },
           {
             "baselineId": "adadex",

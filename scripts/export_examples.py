@@ -383,7 +383,10 @@ def export_collection(collection: dict) -> int:
     v3_n = json.loads((ROOT / "configs/astra75-q0153-test.json").read_text())
     v3_b = json.loads((ROOT / "configs/astra75-q0110-test.json").read_text())
     v3_u = json.loads((ROOT / "configs/astra75-q0156-test.json").read_text())
-    open10k = json.loads((ROOT / "configs/astra75-open10k-test.json").read_text())
+    open10k = {
+        "dexycb": json.loads((ROOT / "configs/astra75-open10k-test.json").read_text()),
+        "ho3d": json.loads((ROOT / "configs/astra75-open10k-ho3d-test.json").read_text()),
+    }
     pen_contact = json.loads((ROOT / "configs/astra38-pen-contact.json").read_text())
     hof = json.loads((ROOT / "configs/4dhof-ho3d.json").read_text())
     releases = (val115, fm, open90, simplified, mesh, mesh_cd, mesh_val_cd, pen_contact)
@@ -455,10 +458,9 @@ def export_collection(collection: dict) -> int:
                 add_report_layers(payload, astra, "first90Score")
                 dataset = "ho3d" if payload["id"].startswith("ho3d-report-stride5--") else "dexycb"
                 v3 = [spec for spec in (v3_s, v3_n, v3_u, v3_b) if dataset in spec["runs"][0]]
-                if dataset == "dexycb":
-                    v3.append(open10k)
-                    payload["reportMetrics"]["note"] += (" Open 10k Geometry and Physics use fixed, simplified GT canonical meshes"
-                                                         " and unrectified Custom evaluation only.")
+                v3.append(open10k[dataset])
+                payload["reportMetrics"]["note"] += (" Open 10k Geometry and Physics use fixed, simplified GT canonical meshes"
+                                                     " and unrectified Custom evaluation only.")
                 add_reconstructions(payload, (*releases, recon75, revised_b, *v3), oakink=False)
                 report = payload["reportMetrics"]
                 report["extraCustomColumns"] = recon75["extraColumns"]
