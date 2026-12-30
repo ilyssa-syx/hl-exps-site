@@ -81,8 +81,10 @@ def geometry(dataset, inputs, result, mano, output, evaluated):
             if gt["frame_indices"].tolist() != expected:
                 raise ValueError(f"OakInk ordinal mapping differs for {inputs}")
             source = gt["source_frame_indices"].tolist()
-    if (len(source) != len(expected) or source != sorted(set(source))
-            or not evaluated or evaluated != sorted(set(evaluated))
+    if len(source) != len(expected) or source != sorted(set(source)):
+        raise ValueError(f"Invalid source timeline for {inputs}")
+    if evaluated is not None and (
+            not evaluated or evaluated != sorted(set(evaluated))
             or not set(evaluated) <= {i for i in source if i % 5 == 0}):
         raise ValueError(f"Official frame selection disagrees with the source timeline for {inputs}")
     truth = read(inputs / "groundtruth/manifest.json")

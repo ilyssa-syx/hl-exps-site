@@ -1,0 +1,723 @@
+{
+  "release": "20261230-astra75-open10k-dexycb-v1",
+  "runs": [
+    {
+      "id": "astra75-open10k-geometry-q0107",
+      "label": "Astra 75 Open 10k Geometry \u00b7 q0107 \u00b7 123.16/160",
+      "color": "#22d3ee",
+      "score": 123.1621315670306,
+      "codeSha256": "4ef94eb8e757372f9a04429cb80f0d5450f272d6e7d48c2284ddb38c2e0baf34",
+      "dexycb": {
+        "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-dexycb-test",
+        "customProtocol": "custom-surface-unrectified-separate/v1",
+        "officialProtocol": null,
+        "sha256": {
+          "metrics/summary.json": "ef75e11c6de32fa6b73c50b060fc7ece827bf471d77f1bc577596db92ab377e2",
+          "metrics/per_sequence.csv": "373d0812c564282356e9d0e5a6cd94fefe6727c5b00d87131d012eee91cc1fb2",
+          "predictions/run_manifest.json": "276942ef56c0a59298c14240870ee1d50395480c924915deaa4961e242d67b34"
+        },
+        "sequences": {
+          "20200709-subject-01__20200709_141754__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.4087221267559977,
+              "obj_rel_mean_cm": 2.2073356875738908,
+              "cd_h_mean_cm": 5.896029927191719,
+              "object_amodal_mean_iou": 0.9439181536436081,
+              "hand_amodal_mean_iou": 0.7848978572421603,
+              "wrist_pose_translation_mean_mm": 42.96023492964487,
+              "wrist_pose_rotation_mean_deg": 4.5925149392514,
+              "wa_mpjpe_mean_mm": 7.532446533497859,
+              "contact_iou_mean_iou": 0.5139715365452201
+            },
+            "customEvaluatedFrames": 63,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200709-subject-01__20200709_142853__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 1.0802564911948098,
+              "obj_rel_mean_cm": 2.690823342205503,
+              "cd_h_mean_cm": 4.997701828669604,
+              "object_amodal_mean_iou": 0.9432884784969123,
+              "hand_amodal_mean_iou": 0.7343338131904602,
+              "wrist_pose_translation_mean_mm": 48.170666936618176,
+              "wrist_pose_rotation_mean_deg": 11.358354475960803,
+              "wa_mpjpe_mean_mm": 9.86915342589177,
+              "contact_iou_mean_iou": 0.360594310490856
+            },
+            "customEvaluatedFrames": 67,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200813-subject-02__20200813_154204__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 3.1062015925631132,
+              "obj_rel_mean_cm": 6.651565709314219,
+              "cd_h_mean_cm": 4.951849322351712,
+              "object_amodal_mean_iou": 0.9140531354480319,
+              "hand_amodal_mean_iou": 0.8148034347428216,
+              "wrist_pose_translation_mean_mm": 63.22977357440524,
+              "wrist_pose_rotation_mean_deg": 6.072277297576268,
+              "wa_mpjpe_mean_mm": 10.853255777723259,
+              "contact_iou_mean_iou": 0.4562587199504016
+            },
+            "customEvaluatedFrames": 72,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200813-subject-02__20200813_153453__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 2.5439486947980803,
+              "obj_rel_mean_cm": 1.7536034869534853,
+              "cd_h_mean_cm": 5.25479253781548,
+              "object_amodal_mean_iou": 0.8807773391405741,
+              "hand_amodal_mean_iou": 0.7874525396360291,
+              "wrist_pose_translation_mean_mm": 34.909312764803566,
+              "wrist_pose_rotation_mean_deg": 6.1548331711027355,
+              "wa_mpjpe_mean_mm": 8.596761048017513,
+              "contact_iou_mean_iou": 0.3515329734179644
+            },
+            "customEvaluatedFrames": 72,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200820-subject-03__20200820_141856__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 2.8004733822381445,
+              "obj_rel_mean_cm": 8.20577050335229,
+              "cd_h_mean_cm": 5.485108276721255,
+              "object_amodal_mean_iou": 0.9113545616467794,
+              "hand_amodal_mean_iou": 0.8471163388282533,
+              "wrist_pose_translation_mean_mm": 63.9727844056629,
+              "wrist_pose_rotation_mean_deg": 7.891743979756794,
+              "wa_mpjpe_mean_mm": 10.207857596901269,
+              "contact_iou_mean_iou": 0.4267095484373594
+            },
+            "customEvaluatedFrames": 63,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200820-subject-03__20200820_143330__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 5.201419691461577,
+              "obj_rel_mean_cm": 4.426008499178182,
+              "cd_h_mean_cm": 5.846661113973821,
+              "object_amodal_mean_iou": 0.88047138500858,
+              "hand_amodal_mean_iou": 0.8605249338462705,
+              "wrist_pose_translation_mean_mm": 71.3616277350754,
+              "wrist_pose_rotation_mean_deg": 7.9946420075463465,
+              "wa_mpjpe_mean_mm": 10.107635556022979,
+              "contact_iou_mean_iou": 0.11937222525054192
+            },
+            "customEvaluatedFrames": 61,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200903-subject-04__20200903_103554__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 2.0222904955991763,
+              "obj_rel_mean_cm": 1.323346315143923,
+              "cd_h_mean_cm": 6.946848794086811,
+              "object_amodal_mean_iou": 0.9409644313760706,
+              "hand_amodal_mean_iou": 0.779902277422733,
+              "wrist_pose_translation_mean_mm": 39.60177824927158,
+              "wrist_pose_rotation_mean_deg": 9.282124019059978,
+              "wa_mpjpe_mean_mm": 7.5774933413822705,
+              "contact_iou_mean_iou": 0.2210870644762292
+            },
+            "customEvaluatedFrames": 61,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200903-subject-04__20200903_113012__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.9964283956022346,
+              "obj_rel_mean_cm": 1.6618176715703843,
+              "cd_h_mean_cm": 5.332919868496492,
+              "object_amodal_mean_iou": 0.9383422657847404,
+              "hand_amodal_mean_iou": 0.7488907629793341,
+              "wrist_pose_translation_mean_mm": 34.77394853071733,
+              "wrist_pose_rotation_mean_deg": 9.101898032968695,
+              "wa_mpjpe_mean_mm": 8.152690217660105,
+              "contact_iou_mean_iou": 0.4594023866989031
+            },
+            "customEvaluatedFrames": 55,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200908-subject-05__20200908_144138__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.7191255928523441,
+              "obj_rel_mean_cm": 1.806975256400994,
+              "cd_h_mean_cm": 7.1348824912467,
+              "object_amodal_mean_iou": 0.904025076991982,
+              "hand_amodal_mean_iou": 0.7835777203241984,
+              "wrist_pose_translation_mean_mm": 40.820708986312624,
+              "wrist_pose_rotation_mean_deg": 4.975974673316593,
+              "wa_mpjpe_mean_mm": 6.764185887829697,
+              "contact_iou_mean_iou": 0.4674947253048453
+            },
+            "customEvaluatedFrames": 63,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200908-subject-05__20200908_152416__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 2.8839544478790593,
+              "obj_rel_mean_cm": 1.0155716892914428,
+              "cd_h_mean_cm": 3.539741880087058,
+              "object_amodal_mean_iou": 0.8355735598338975,
+              "hand_amodal_mean_iou": 0.7030670808964088,
+              "wrist_pose_translation_mean_mm": 32.953720577427596,
+              "wrist_pose_rotation_mean_deg": 4.82128797789089,
+              "wa_mpjpe_mean_mm": 6.145697813449105,
+              "contact_iou_mean_iou": 0.36509034261937845
+            },
+            "customEvaluatedFrames": 61,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200918-subject-06__20200918_113441__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 1.3255353189140302,
+              "obj_rel_mean_cm": 3.8836911353824037,
+              "cd_h_mean_cm": 6.405787955598651,
+              "object_amodal_mean_iou": 0.91989323738459,
+              "hand_amodal_mean_iou": 0.8153244228590102,
+              "wrist_pose_translation_mean_mm": 49.771925971621556,
+              "wrist_pose_rotation_mean_deg": 5.594374955646575,
+              "wa_mpjpe_mean_mm": 7.074256258824515,
+              "contact_iou_mean_iou": 0.3470647202797993
+            },
+            "customEvaluatedFrames": 63,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200918-subject-06__20200918_114747__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 2.409095960342966,
+              "obj_rel_mean_cm": 2.355389482068707,
+              "cd_h_mean_cm": 7.29922974159582,
+              "object_amodal_mean_iou": 0.9048550228277842,
+              "hand_amodal_mean_iou": 0.7406574858993781,
+              "wrist_pose_translation_mean_mm": 44.72924785926694,
+              "wrist_pose_rotation_mean_deg": 7.435285890688662,
+              "wa_mpjpe_mean_mm": 7.271854289428598,
+              "contact_iou_mean_iou": 0.4511852329175116
+            },
+            "customEvaluatedFrames": 61,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200928-subject-07__20200928_153800__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.849929539174453,
+              "obj_rel_mean_cm": 2.209561880575427,
+              "cd_h_mean_cm": 7.067359902605281,
+              "object_amodal_mean_iou": 0.9420085913605161,
+              "hand_amodal_mean_iou": 0.7273784025770719,
+              "wrist_pose_translation_mean_mm": 35.7724522137251,
+              "wrist_pose_rotation_mean_deg": 5.897448287635553,
+              "wa_mpjpe_mean_mm": 8.962720245751063,
+              "contact_iou_mean_iou": 0.2996604288678916
+            },
+            "customEvaluatedFrames": 61,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200928-subject-07__20200928_144300__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 1.862251514108509,
+              "obj_rel_mean_cm": 2.0158074500583307,
+              "cd_h_mean_cm": 6.427765397002605,
+              "object_amodal_mean_iou": 0.9311744788208524,
+              "hand_amodal_mean_iou": 0.7617292951364987,
+              "wrist_pose_translation_mean_mm": 35.04354392505083,
+              "wrist_pose_rotation_mean_deg": 11.187021067885102,
+              "wa_mpjpe_mean_mm": 11.40181625229041,
+              "contact_iou_mean_iou": 0.40880192099457247
+            },
+            "customEvaluatedFrames": 61,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20201002-subject-08__20201002_110940__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 3.8032109819767737,
+              "obj_rel_mean_cm": 4.727445694970418,
+              "cd_h_mean_cm": 9.523999068179993,
+              "object_amodal_mean_iou": 0.870392732322216,
+              "hand_amodal_mean_iou": 0.7440155916294809,
+              "wrist_pose_translation_mean_mm": 53.26043078858974,
+              "wrist_pose_rotation_mean_deg": 6.949715470863601,
+              "wa_mpjpe_mean_mm": 10.751570117675652,
+              "contact_iou_mean_iou": 0.15535978935030842
+            },
+            "customEvaluatedFrames": 59,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20201002-subject-08__20201002_105558__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 2.0826997449914266,
+              "obj_rel_mean_cm": 2.554999542808554,
+              "cd_h_mean_cm": 6.914994252470462,
+              "object_amodal_mean_iou": 0.897208076876563,
+              "hand_amodal_mean_iou": 0.7509737580509509,
+              "wrist_pose_translation_mean_mm": 44.76941325300831,
+              "wrist_pose_rotation_mean_deg": 6.711589405092142,
+              "wa_mpjpe_mean_mm": 9.706915692998285,
+              "contact_iou_mean_iou": 0.4773929241493831
+            },
+            "customEvaluatedFrames": 59,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20201015-subject-09__20201015_143700__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 5.0889951418176835,
+              "obj_rel_mean_cm": 6.682429383815817,
+              "cd_h_mean_cm": 9.307735385791535,
+              "object_amodal_mean_iou": 0.7635948859356545,
+              "hand_amodal_mean_iou": 0.7780836812547736,
+              "wrist_pose_translation_mean_mm": 66.68811357343519,
+              "wrist_pose_rotation_mean_deg": 5.7354474228781624,
+              "wa_mpjpe_mean_mm": 9.812142748975385,
+              "contact_iou_mean_iou": 0.028729387923641627
+            },
+            "customEvaluatedFrames": 74,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20201015-subject-09__20201015_142940__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 3.157548039993487,
+              "obj_rel_mean_cm": 2.110525995559428,
+              "cd_h_mean_cm": 7.596664370607283,
+              "object_amodal_mean_iou": 0.9160716614207706,
+              "hand_amodal_mean_iou": 0.6916152536869049,
+              "wrist_pose_translation_mean_mm": 54.17164379841572,
+              "wrist_pose_rotation_mean_deg": 6.6515095652760685,
+              "wa_mpjpe_mean_mm": 8.234729172544435,
+              "contact_iou_mean_iou": 0.13540089315255413
+            },
+            "customEvaluatedFrames": 74,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20201022-subject-10__20201022_111745__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.9294413249557267,
+              "obj_rel_mean_cm": 2.887832161876596,
+              "cd_h_mean_cm": 7.0894839118533675,
+              "object_amodal_mean_iou": 0.9548366069793701,
+              "hand_amodal_mean_iou": 0.8077047872093489,
+              "wrist_pose_translation_mean_mm": 38.915986474954856,
+              "wrist_pose_rotation_mean_deg": 6.272860691232501,
+              "wa_mpjpe_mean_mm": 9.890200793341485,
+              "contact_iou_mean_iou": 0.34178331499026793
+            },
+            "customEvaluatedFrames": 53,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20201022-subject-10__20201022_111209__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.4149217949607353,
+              "obj_rel_mean_cm": 2.106558187695956,
+              "cd_h_mean_cm": 5.484242076278242,
+              "object_amodal_mean_iou": 0.93293337441153,
+              "hand_amodal_mean_iou": 0.786212925183571,
+              "wrist_pose_translation_mean_mm": 26.92327205205368,
+              "wrist_pose_rotation_mean_deg": 5.929734935194759,
+              "wa_mpjpe_mean_mm": 7.776497719988312,
+              "contact_iou_mean_iou": 0.20339034728848623
+            },
+            "customEvaluatedFrames": 59,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          }
+        }
+      }
+    },
+    {
+      "id": "astra75-open10k-physics-q0083",
+      "label": "Astra 75 Open 10k Physics \u00b7 q0083 \u00b7 170.20/240",
+      "color": "#fb923c",
+      "score": 170.20116720075097,
+      "codeSha256": "f5e4e559772c2b623a43f2d85d4a269fc5d1fd21f66fcd1dc0b66d0ee9ca5df4",
+      "dexycb": {
+        "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-dexycb-test",
+        "customProtocol": "custom-surface-unrectified-separate/v1",
+        "officialProtocol": null,
+        "sha256": {
+          "metrics/summary.json": "3a6cd6856b5d322222102b36736b0415e824244eca43ecb7416c6de8141f1f60",
+          "metrics/per_sequence.csv": "1db74f9b6fd434a6f9990eee27f1aec96de0f426441217cd522306e42a7dfab8",
+          "predictions/run_manifest.json": "4975b98e54d1edd0827960c2fbd18b5a4e4d3f2461f2fa8db87c48c3c9e3721b"
+        },
+        "sequences": {
+          "20200709-subject-01__20200709_141754__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.4070761143076256,
+              "obj_rel_mean_cm": 0.9854480255406805,
+              "cd_h_mean_cm": 1.5561699072321802,
+              "object_amodal_mean_iou": 0.9178920247488551,
+              "hand_amodal_mean_iou": 0.7920126678451659,
+              "wrist_pose_translation_mean_mm": 34.55543851095533,
+              "wrist_pose_rotation_mean_deg": 6.765798782545422,
+              "wa_mpjpe_mean_mm": 9.116067828257158,
+              "contact_iou_mean_iou": 0.451192093150934
+            },
+            "customEvaluatedFrames": 63,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200709-subject-01__20200709_142853__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 1.4615511948194024,
+              "obj_rel_mean_cm": 0.8582276325319295,
+              "cd_h_mean_cm": 1.795084402588768,
+              "object_amodal_mean_iou": 0.9122327396998534,
+              "hand_amodal_mean_iou": 0.7404515027110257,
+              "wrist_pose_translation_mean_mm": 42.326094186128074,
+              "wrist_pose_rotation_mean_deg": 12.913060316398962,
+              "wa_mpjpe_mean_mm": 14.351103690217894,
+              "contact_iou_mean_iou": 0.4391274967227079
+            },
+            "customEvaluatedFrames": 67,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200813-subject-02__20200813_154204__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.0234157383576838,
+              "obj_rel_mean_cm": 1.6772055946103808,
+              "cd_h_mean_cm": 1.2741683212238888,
+              "object_amodal_mean_iou": 0.8497859926687347,
+              "hand_amodal_mean_iou": 0.8353544515040185,
+              "wrist_pose_translation_mean_mm": 28.920295582877266,
+              "wrist_pose_rotation_mean_deg": 7.64492325981458,
+              "wa_mpjpe_mean_mm": 11.518865772498348,
+              "contact_iou_mean_iou": 0.4757254044380375
+            },
+            "customEvaluatedFrames": 72,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200813-subject-02__20200813_153453__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.494877275459378,
+              "obj_rel_mean_cm": 2.7033948360011752,
+              "cd_h_mean_cm": 2.589665905851749,
+              "object_amodal_mean_iou": 0.8683340027928352,
+              "hand_amodal_mean_iou": 0.766065331796805,
+              "wrist_pose_translation_mean_mm": 27.525387234157986,
+              "wrist_pose_rotation_mean_deg": 7.559619597262806,
+              "wa_mpjpe_mean_mm": 12.562729925311434,
+              "contact_iou_mean_iou": 0.390047305981885
+            },
+            "customEvaluatedFrames": 72,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200820-subject-03__20200820_141856__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.3680495329968687,
+              "obj_rel_mean_cm": 5.483647009235398,
+              "cd_h_mean_cm": 1.8415923780724486,
+              "object_amodal_mean_iou": 0.8839263096451759,
+              "hand_amodal_mean_iou": 0.7581149107880063,
+              "wrist_pose_translation_mean_mm": 35.88880950685532,
+              "wrist_pose_rotation_mean_deg": 8.127991199493408,
+              "wa_mpjpe_mean_mm": 14.469643579588995,
+              "contact_iou_mean_iou": 0.4397801177338233
+            },
+            "customEvaluatedFrames": 63,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200820-subject-03__20200820_143330__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 0.822278723449774,
+              "obj_rel_mean_cm": 2.3587612847207744,
+              "cd_h_mean_cm": 2.3693593512862514,
+              "object_amodal_mean_iou": 0.8268052291225743,
+              "hand_amodal_mean_iou": 0.8380892022711331,
+              "wrist_pose_translation_mean_mm": 27.496382213029705,
+              "wrist_pose_rotation_mean_deg": 9.466659366107377,
+              "wa_mpjpe_mean_mm": 9.072999838969373,
+              "contact_iou_mean_iou": 0.32636993599620845
+            },
+            "customEvaluatedFrames": 61,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200903-subject-04__20200903_103554__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 1.1913452017139177,
+              "obj_rel_mean_cm": 0.948378664529137,
+              "cd_h_mean_cm": 1.6249925156511977,
+              "object_amodal_mean_iou": 0.92819177943307,
+              "hand_amodal_mean_iou": 0.8128997966891429,
+              "wrist_pose_translation_mean_mm": 28.773101024940367,
+              "wrist_pose_rotation_mean_deg": 7.911542036494271,
+              "wa_mpjpe_mean_mm": 6.859477608023353,
+              "contact_iou_mean_iou": 0.4336232611845872
+            },
+            "customEvaluatedFrames": 61,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200903-subject-04__20200903_113012__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.2005225000471418,
+              "obj_rel_mean_cm": 1.1363724239911495,
+              "cd_h_mean_cm": 1.512669822916043,
+              "object_amodal_mean_iou": 0.9125223615103297,
+              "hand_amodal_mean_iou": 0.733808620409532,
+              "wrist_pose_translation_mean_mm": 33.77796478271485,
+              "wrist_pose_rotation_mean_deg": 10.709217374975031,
+              "wa_mpjpe_mean_mm": 11.15200854395375,
+              "contact_iou_mean_iou": 0.44259631885224526
+            },
+            "customEvaluatedFrames": 55,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200908-subject-05__20200908_144138__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.0290319488643738,
+              "obj_rel_mean_cm": 1.0658810503169485,
+              "cd_h_mean_cm": 1.1381900072741484,
+              "object_amodal_mean_iou": 0.844142249888844,
+              "hand_amodal_mean_iou": 0.7644532682403685,
+              "wrist_pose_translation_mean_mm": 30.11697997744121,
+              "wrist_pose_rotation_mean_deg": 6.948411739061749,
+              "wa_mpjpe_mean_mm": 8.606167589872511,
+              "contact_iou_mean_iou": 0.47736032719273686
+            },
+            "customEvaluatedFrames": 63,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200908-subject-05__20200908_152416__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.3020419762208888,
+              "obj_rel_mean_cm": 0.7009627548087836,
+              "cd_h_mean_cm": 2.0666240090789176,
+              "object_amodal_mean_iou": 0.7846448454591963,
+              "hand_amodal_mean_iou": 0.7258789231542682,
+              "wrist_pose_translation_mean_mm": 35.63737739500452,
+              "wrist_pose_rotation_mean_deg": 8.611087381839752,
+              "wa_mpjpe_mean_mm": 11.560713613666099,
+              "contact_iou_mean_iou": 0.29392135235813777
+            },
+            "customEvaluatedFrames": 61,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200918-subject-06__20200918_113441__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 0.9437112717022661,
+              "obj_rel_mean_cm": 0.9393169688840382,
+              "cd_h_mean_cm": 1.1868231977938568,
+              "object_amodal_mean_iou": 0.9047988016863127,
+              "hand_amodal_mean_iou": 0.8128465981710524,
+              "wrist_pose_translation_mean_mm": 27.828509300474135,
+              "wrist_pose_rotation_mean_deg": 8.39278395213778,
+              "wa_mpjpe_mean_mm": 9.017870469428516,
+              "contact_iou_mean_iou": 0.4823067915192331
+            },
+            "customEvaluatedFrames": 63,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200918-subject-06__20200918_114747__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.324125379777246,
+              "obj_rel_mean_cm": 1.5295466677481488,
+              "cd_h_mean_cm": 2.298386855456076,
+              "object_amodal_mean_iou": 0.8765999633404944,
+              "hand_amodal_mean_iou": 0.7359696719490114,
+              "wrist_pose_translation_mean_mm": 33.34785264437316,
+              "wrist_pose_rotation_mean_deg": 8.020493421398225,
+              "wa_mpjpe_mean_mm": 11.886716580223421,
+              "contact_iou_mean_iou": 0.2809210813176364
+            },
+            "customEvaluatedFrames": 61,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200928-subject-07__20200928_153800__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 0.8981640579318234,
+              "obj_rel_mean_cm": 1.1659100318864353,
+              "cd_h_mean_cm": 1.3611334712250829,
+              "object_amodal_mean_iou": 0.9024987113144662,
+              "hand_amodal_mean_iou": 0.7328224846574126,
+              "wrist_pose_translation_mean_mm": 23.66296244449303,
+              "wrist_pose_rotation_mean_deg": 9.130783628244869,
+              "wa_mpjpe_mean_mm": 10.948819431357789,
+              "contact_iou_mean_iou": 0.46173602872331465
+            },
+            "customEvaluatedFrames": 61,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20200928-subject-07__20200928_144300__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 0.7769048442713031,
+              "obj_rel_mean_cm": 0.4693250143752076,
+              "cd_h_mean_cm": 2.845906647768965,
+              "object_amodal_mean_iou": 0.9344451878521893,
+              "hand_amodal_mean_iou": 0.7514407048459912,
+              "wrist_pose_translation_mean_mm": 36.95619014052094,
+              "wrist_pose_rotation_mean_deg": 9.71836820195933,
+              "wa_mpjpe_mean_mm": 12.349637693766967,
+              "contact_iou_mean_iou": 0.3094214160179496
+            },
+            "customEvaluatedFrames": 61,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20201002-subject-08__20201002_110940__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.3519000541294992,
+              "obj_rel_mean_cm": 3.3543217514948096,
+              "cd_h_mean_cm": 3.5469369337676717,
+              "object_amodal_mean_iou": 0.8418997906976275,
+              "hand_amodal_mean_iou": 0.7357760849645583,
+              "wrist_pose_translation_mean_mm": 32.1031558149952,
+              "wrist_pose_rotation_mean_deg": 6.3392386678921975,
+              "wa_mpjpe_mean_mm": 10.705619017812301,
+              "contact_iou_mean_iou": 0.16432613440071667
+            },
+            "customEvaluatedFrames": 59,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20201002-subject-08__20201002_105558__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 0.8111624087638146,
+              "obj_rel_mean_cm": 1.2969223879830236,
+              "cd_h_mean_cm": 1.046073323338964,
+              "object_amodal_mean_iou": 0.8867028919426171,
+              "hand_amodal_mean_iou": 0.7809348581200939,
+              "wrist_pose_translation_mean_mm": 20.940922397678182,
+              "wrist_pose_rotation_mean_deg": 7.29068559913312,
+              "wa_mpjpe_mean_mm": 9.81089895275738,
+              "contact_iou_mean_iou": 0.4571909575133906
+            },
+            "customEvaluatedFrames": 59,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20201015-subject-09__20201015_143700__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 1.3552188376177117,
+              "obj_rel_mean_cm": 1.8575910327296474,
+              "cd_h_mean_cm": 1.9236310806175618,
+              "object_amodal_mean_iou": 0.8964430061546532,
+              "hand_amodal_mean_iou": 0.7328728211892618,
+              "wrist_pose_translation_mean_mm": 23.60280333338557,
+              "wrist_pose_rotation_mean_deg": 7.077309515025164,
+              "wa_mpjpe_mean_mm": 10.824225003885028,
+              "contact_iou_mean_iou": 0.3214120917413944
+            },
+            "customEvaluatedFrames": 74,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20201015-subject-09__20201015_142940__836212060125": {
+            "available": true,
+            "frameCount": 74,
+            "customValues": {
+              "add_aligned_mean_cm": 1.1192377206712312,
+              "obj_rel_mean_cm": 1.2223163979426341,
+              "cd_h_mean_cm": 2.040582387769516,
+              "object_amodal_mean_iou": 0.9054841946911167,
+              "hand_amodal_mean_iou": 0.7446260234794101,
+              "wrist_pose_translation_mean_mm": 33.807517154796706,
+              "wrist_pose_rotation_mean_deg": 7.02732112439903,
+              "wa_mpjpe_mean_mm": 8.035747647774496,
+              "contact_iou_mean_iou": 0.246759504006933
+            },
+            "customEvaluatedFrames": 74,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20201022-subject-10__20201022_111745__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.014199483893044,
+              "obj_rel_mean_cm": 0.9721055672544096,
+              "cd_h_mean_cm": 2.271350033840836,
+              "object_amodal_mean_iou": 0.9150795622004403,
+              "hand_amodal_mean_iou": 0.777330792175149,
+              "wrist_pose_translation_mean_mm": 33.704675494499924,
+              "wrist_pose_rotation_mean_deg": 8.859143747473663,
+              "wa_mpjpe_mean_mm": 11.67553501791067,
+              "contact_iou_mean_iou": 0.33268868488911574
+            },
+            "customEvaluatedFrames": 53,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          },
+          "20201022-subject-10__20201022_111209__836212060125": {
+            "available": true,
+            "frameCount": 72,
+            "customValues": {
+              "add_aligned_mean_cm": 1.110324635403524,
+              "obj_rel_mean_cm": 1.9701884859801777,
+              "cd_h_mean_cm": 2.1162892601176106,
+              "object_amodal_mean_iou": 0.9290946366058456,
+              "hand_amodal_mean_iou": 0.7821307283336834,
+              "wrist_pose_translation_mean_mm": 30.26255216436871,
+              "wrist_pose_rotation_mean_deg": 7.029383689670239,
+              "wa_mpjpe_mean_mm": 9.24338766213287,
+              "contact_iou_mean_iou": 0.3348815055298969
+            },
+            "customEvaluatedFrames": 59,
+            "paperFailure": "Official 4D-HOF evaluation was not run."
+          }
+        }
+      }
+    }
+  ]
+}
