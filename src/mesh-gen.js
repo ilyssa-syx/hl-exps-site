@@ -9,9 +9,17 @@ import r1 from "../configs/mesh75-q0056.json";
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 const base = import.meta.env.VITE_ASSET_BASE_URL;
-const ids = Object.keys(run.items);
+const dataset = key => key.startsWith("ho3d-") ? "HO3D" : "DexYCB";
+const chosen = params.get("sample");
+const datasetPicker = $("#dataset");
+datasetPicker.value = run.items[chosen] ? dataset(chosen) : params.get("dataset")==="HO3D" ? "HO3D" : "DexYCB";
+const ids = Object.keys(run.items).filter(key => dataset(key)===datasetPicker.value);
+datasetPicker.onchange = () => location.assign("?" + new URLSearchParams({
+  dataset:datasetPicker.value,sort:$("#sort").value,mode:$("#mode").value,
+  compare:Number($("#compare").checked),sync:Number($("#sync").checked)
+}));
 const name = key => r1.items[key].object.replace(/^\d+_/, "").replaceAll("_", " ");
-const cd = key => run.items[key].surface[0];
+const cd = key => run.items[key].surface?.[0] ?? null;
 const url = key => "?" + new URLSearchParams({sample:key, sort:$("#sort").value,
   mode:$("#mode").value, compare:Number($("#compare").checked), sync:Number($("#sync").checked)});
 $("#compare").checked = params.get("compare") === "1";
@@ -20,15 +28,16 @@ for (const key of ["mode","sort"]) {
   const el = $("#"+key);
   if ([...el.options].some(o => o.value === params.get(key))) el.value = params.get(key);
 }
-const id = ids.includes(params.get("sample")) ? params.get("sample") : ids[0];
+const first = ids.find(key => !run.items[key].missingMesh) ?? ids[0];
+const id = ids.includes(chosen) ? chosen : ids.reduce((a,b)=>(cd(b)??-1)>(cd(a)??-1)?b:a,first);
 const item = run.items[id], ref = r1.items[id], sid = id.split("--")[1];
 const prefix = base + run.release + "/" + sid;
 const remember = () => history.replaceState(null, "", url(id));
 function order() {
   const sort = $("#sort").value;
-  ids.sort((a,b) => sort === "name" ? name(a).localeCompare(name(b)) : (cd(a)-cd(b))*(sort==="high"?-1:1));
+  ids.sort((a,b) => sort === "name" ? name(a).localeCompare(name(b)) : Number(cd(a)===null)-Number(cd(b)===null) || (cd(a)-cd(b))*(sort==="high"?-1:1));
   $("#seq").replaceChildren(...ids.map((key,i) => new Option(
-    `${i+1} / ${ids.length} · ${name(key)} · CD ${cd(key).toFixed(3)} · ${key.split("--")[1]}`,key)));
+    `${i+1} / ${ids.length} · ${name(key)} · ${cd(key)===null?"Unscored":"CD "+cd(key).toFixed(3)} · ${key.split("--")[1]}`,key)));
   $("#seq").value = id;
   remember();
 }
@@ -39,12 +48,18 @@ for (const [button,delta] of [["#prev",-1],["#next",1]]) {
   $(button).onclick = () => location.assign(url(ids[(ids.indexOf(id)+delta+ids.length)%ids.length]));
 }
 $("h1").textContent = name(id);
-$("#sid").textContent = "DexYCB · Test / " + sid;
-$("#metrics").innerHTML = ["CD (cm²) ↓","F@5 mm ↑","F@10 mm ↑"].map((title,i)=>
+$("#sid").textContent = dataset(id) + " · Test / " + sid + (item.note ? " · "+item.note : "");
+$("#metrics").innerHTML = !item.surface ? (item.missingMesh ? "Reconstruction incomplete" : "Surface pending") : ["CD (cm²) ↓","F@5 mm ↑","F@10 mm ↑"].map((title,i)=>
   `<div><small>${title}</small><b>${item.surface[i].toFixed(i?2:4)}${i?"%":""}</b></div>`).join("");
 $("video").src = base + item.rgb;
+if (!item.views) {
+  $("#zoom").remove();
+  $("#sheet").remove();
+  $("#views").textContent = "Generated image unavailable";
+} else {
 $("img").src = $("#sheet").href = $("#zoom").href = prefix+".png";
 $("#views").textContent = "Selected views (replayed) · " + item.views.join(" / ");
+}
 const cameras = [];
 function syncFrom(source) {
   if (!$("#sync").checked) return;
@@ -121,7 +136,8 @@ async function show(title, file, color, links) {
   return panel;
 }
 const link = (file,label) => `<a href="${file}" target="_blank" rel="noopener">${label} ↗</a>`;
-show("Final · q0051",prefix+".glb",0xf4a363,link(prefix+".obj","OBJ")+" · "+link(prefix+".glb","GLB"));
+if (!item.missingMesh) show("Final · q0051",prefix+".glb",0xf4a363,link(prefix+".obj","OBJ")+" · "+link(prefix+".glb","GLB"));
+else $("#models").innerHTML = "<article><h2>Final · q0051</h2><output>No completed mesh</output></article>";
 show("Ground truth",prefix+".gt.obj",0x66c7c4,link(prefix+".gt.obj","OBJ"));
 let baseline;
 function compare() {
