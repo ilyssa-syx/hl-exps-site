@@ -145,6 +145,7 @@ COLLECTIONS = (
             "relatedCatalogs": [
                 {"label": "Astra 75 · q0085 · Mesh", "url": "experiments/mesh75-q0085/"},
                 {"label": "Astra 75 · q0185 · Train", "url": "experiments/recon75-q0185/"},
+                {"label": "Mesh20 · First-frame occlusion", "url": "experiments/mesh20-occlusion/"},
                 {"label": "OakInk Train · Review 20", "url": "experiments/oakink-train20/"},
                 {"label": "HOCap Train · Review 20", "url": "experiments/hocap-train20/"},
                 {"label": "SHOWMe Train · Review 20", "url": "experiments/showme-train20/"},

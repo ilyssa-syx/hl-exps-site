@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mesh20 · 首帧遮挡与视角变化 | HL Experiments</title>
+<link rel="stylesheet" href="../../src/style.css">
+<style>
+main{width:min(1320px,94%);margin:auto;padding:32px 0 80px}
+a,small{color:var(--mint);text-decoration:none}
+h1{font-size:clamp(24px,4vw,44px);margin:22px 0 8px}
+p{color:#acbbca;line-height:1.75;margin:6px 0}
+nav,header,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{position:sticky;top:0;background:#090d14f5;padding:16px 0;z-index:1;margin-bottom:8px}
+button,select,footer a{border:1px solid #36485b;background:#172231;color:inherit;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit}
+button:hover,select:hover,footer a:hover,button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(510px,100%),1fr));gap:18px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;scroll-margin-top:110px}
+article:target{border-color:var(--mint)}
+header,footer{padding:14px 16px}
+h2{margin:0;font-size:19px}
+header a{font:16px monospace}
+header span{margin-left:auto;color:#a6b9cc;font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+figure{margin:0}
+img,video{width:100%;aspect-ratio:4/3;object-fit:contain;background:#03070b;display:block}
+video{aspect-ratio:auto;max-height:58vh}
+[hidden]{display:none}
+figcaption{font-size:14px;padding:9px 14px;color:#c5d5e5}
+b{color:var(--orange)}
+footer{font-size:14px;padding-top:8px}
+footer a{margin-left:auto}
+code{display:block;color:#a6b9cc;padding:0 16px 14px;overflow-wrap:anywhere;font-size:12px}
+@media(max-width:600px){nav,footer,figcaption{font-size:12px}nav,footer{gap:5px}button,select,footer a{padding:7px}article{scroll-margin-top:140px}}
+</style>
+</head>
+<body>
+<main>
+<a href="../../">← HL / Experiments</a>
+<h1>Mesh20 · 首帧遮挡与视角变化</h1>
+<p>20 条训练片段 · 2,741 帧 RGB · SHOWMe 17 / HO-Cap 2 / OakInk 1</p>
+<p>左图为片段首帧，右图为后续对照帧。遮挡率由手和物体的深度估算。视角和旋转均以首帧为参照。<br>
+视频按每秒 10 个采样帧播放，帧号从 0 开始。标有「稀疏」的片段采样间隔不固定。</p>
+<nav>
+<select id="dataset" aria-label="数据集"><option value="">全部数据集</option><option>SHOWMe</option><option>HO-Cap</option><option>OakInk</option></select>
+<select id="sort" aria-label="排序"><option value="id">样例编号</option><option value="firstOcclusion">首帧遮挡从高到低</option><option value="view">视角变化从大到小</option></select>
+<button id="heavy" aria-pressed="false">首帧遮挡 ≥ 40%</button><small id="count"></small>
+</nav>
+<div id="grid"></div>
+</main>
+<script type="module" src="../../src/mesh20.js"></script>
+</body>
+</html>
