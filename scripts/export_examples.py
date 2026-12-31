@@ -145,6 +145,7 @@ COLLECTIONS = (
             "relatedCatalogs": [
                 {"label": "Astra 75 · q0085 · Mesh", "url": "experiments/mesh75-q0085/"},
                 {"label": "Astra 75 · q0185 · Train", "url": "experiments/recon75-q0185/"},
+                {"label": "Mesh35 · q0013 失分案例与网格对照", "url": "experiments/mesh35-q0013/"},
                 {"label": "HO3D · q0011 失败样例与上次对比", "url": "experiments/ho3d-mesh-q0011/"},
                 {"label": "DexYCB · q0011 物体几何失真对比", "url": "experiments/dexycb-mesh-q0011/"},
                 {"label": "Mesh20 · First-frame occlusion", "url": "experiments/mesh20-occlusion/"},

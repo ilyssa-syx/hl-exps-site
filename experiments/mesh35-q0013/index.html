@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Mesh35 失分案例 · DexYCB 与 HO3D</title>
+<link rel="stylesheet" href="./review.css"></head>
+<body data-assets="%VITE_ASSET_BASE_URL%experiments/20261231-mesh35-q0013-review-v1/">
+<header><div class="wrap">
+<div class="brand"><h1>Mesh35 失分案例</h1><div class="sub">Mesh20 q0011 → Mesh35 q0013　·　DexYCB 与 HO3D　·　2026.12.31</div></div>
+<div class="score">38 条 Surface 均分　56.06 → <b>73.58</b><span>27 条提升　11 条下降</span></div>
+<div class="site-links"><a href="../../">← 首页</a><a href="%VITE_ASSET_BASE_URL%experiments/20261231-mesh35-q0013-review-v1/priority.png" target="_blank" rel="noopener">10 条重点图 ↗</a><a href="%VITE_ASSET_BASE_URL%experiments/20261231-mesh35-q0013-review-v1/cases.csv">完整 CSV ↓</a></div>
+</div></header>
+<p class="wrap" role="status" id="splash">正在加载 38 条案例目录…</p>
+<div class="wrap" id="workspace" hidden>
+<nav id="tabs" aria-label="复查范围"></nav><p id="hint"></p>
+<main>
+<aside><div class="filters">
+<select id="dataset" aria-label="选择数据集"><option value="">两套测试集</option><option>DexYCB</option><option>HO3D</option></select>
+<select id="sort" aria-label="排序"><option value="low">本轮分数从低到高</option><option value="drop">按退步幅度</option><option value="cd">按 CD 从高到低</option></select></div>
+<div class="labels"><span id="counter">序列</span><span>得分</span><span>分差</span></div><div id="list"></div></aside>
+<article id="main">
+<section class="card">
+<div class="between"><div class="line"><h2 id="title"></h2><span class="pill" id="ds"></span></div>
+<div class="line controls"><button id="prev">← 上一条</button><span class="minor index" id="position"></span><button id="next">下一条 →</button></div></div>
+<div class="between"><div class="scoreline"><small>Surface</small><span id="old"></span>→<span id="current"></span><b id="delta"></b></div><div id="flags" class="line"></div></div>
+<p id="diagnosis"></p><div id="caseMeta"></div>
+<div role="status" id="notice" hidden></div>
+<div class="figs" id="geometry">
+<div class="mesh"><h3>Mesh20 <small>q0011</small></h3><canvas tabindex="0" aria-label="上轮网格"></canvas><div class="dim"></div></div>
+<div class="mesh"><h3 class="green">Mesh35 <small>q0013</small></h3><canvas tabindex="0" aria-label="本轮网格"></canvas><div class="dim"></div></div>
+<div class="mesh"><h3>真值 <small>GT</small></h3><canvas tabindex="0" aria-label="真值网格"></canvas><div class="dim"></div></div></div>
+<div class="between below"><div class="line controls" id="angles"><button data-y="0" data-x="0" class="chosen">初始视角</button><button data-y="90" data-x="0">侧转 90°</button><button data-y="0" data-x="90">俯转 90°</button><button data-y="180" data-x="0">背面</button></div>
+<label class="line minor">缩放 <input class="slider" id="zoom" type="range" min="70" max="180" value="100" aria-label="网格缩放"></label></div>
+<div id="touch">拖动任一网格可同步旋转，双击复位。下方尺寸为有向包围盒三边，按最长边 100 等比换算。</div>
+</section>
+<section class="card"><div class="between"><h3>逐项评分</h3><small>CD 越低越好，F 值和得分越高越好</small></div>
+<div class="tableWrap"><table><thead><tr><th>评分协议</th><th>候选</th><th>CD (cm²)</th><th>F@5mm</th><th>F@10mm</th><th>得分</th></tr></thead><tbody id="values"></tbody></table></div>
+<p id="metricNote"></p></section>
+<section class="card"><div class="between"><h3>原始输入帧</h3><small>点击放大　·　原帧编号从 0 开始</small></div><div id="photos"></div>
+<p class="note">为复查选取了首帧、物体转动时的帧和后段帧。它们来自原始测试输入，实际模型选帧没有完整记录。</p></section>
+<details id="sugar" class="card" hidden><summary>糖盒 111209 的截面与观察角度</summary>
+<p class="note">首帧露出了约 99.6% 的物体投影，但只看清了大面。第 42–47 帧转过较大的角度，同时有手部遮挡和运动模糊。当前候选只尝试了一次 SAM3D 形状重建，没有尝试补图。原始中间形状未保存，无法分辨厚度偏差来自单视图初始形状，还是后续拟合。</p>
+<img id="sugarImg" alt="两轮糖盒中间截面、真值和逐帧观察角度" loading="lazy" src="%VITE_ASSET_BASE_URL%experiments/20261231-mesh35-q0013-review-v1/sugar.png">
+<a class="green" href="%VITE_ASSET_BASE_URL%experiments/20261231-mesh35-q0013-review-v1/sugar-frames.csv">下载糖盒逐帧角度与可见比例 CSV</a>
+</details>
+<details class="card"><summary>与其余 4 个候选比较</summary>
+<p class="note">以下 5 个候选使用相同输入、Surface 评分器和评测实现。合并分按 20 条 DexYCB 和 18 条 HO3D 等权计算。训练集、搜索过程和候选代码等条件不同，无法单独归因于新增样本。</p>
+<div class="tableWrap"><table class="history"><thead><tr><th>候选</th><th>DexYCB</th><th>HO3D</th><th>合并均分</th></tr></thead>
+<tbody>
+<tr class="now"><td>Mesh35 Gen R1 q0013</td><td>65.58</td><td>82.47</td><td>73.58</td></tr>
+<tr><td>Mesh75 R1 q0056</td><td>64.02</td><td>74.73</td><td>69.09</td></tr>
+<tr><td>Mesh75 R1 q0085</td><td>63.98</td><td>73.84</td><td>68.65</td></tr>
+<tr><td>Mesh20 Gen R1 q0011</td><td>50.95</td><td>61.73</td><td>56.06</td></tr>
+<tr><td>Mesh75 Gen R2 q0051</td><td>54.75</td><td>56.46</td><td>55.56</td></tr>
+</tbody></table></div>
+</details>
+<details class="card"><summary>筛选口径和使用说明</summary>
+<p class="note">优先检查的 10 条是低于 60 分的 7 条和下降不少于 10 分的 5 条的并集，有 2 条重叠。60 分和 10 分是这次复查的筛选条件。Surface 的 CD 达标线沿用原报告的 0.25 cm²。数值失败按各协议独立标记。每序列仅评一个静态物体网格。</p>
+<p class="note">每份网格来自原始 OBJ，展示时居中、旋转并等比缩放，保留所有三角面。各网格的初始视角为便于对照而选择，无法由此判断相机位姿或实际尺寸。按左右方向键切换序列，聚焦网格时用方向键旋转。导出 CSV 仅包含当前筛选范围。</p>
+<p class="note">测试帧来自 DexYCB 和 HO3D。页面按序列加载原帧与网格，导出的 CSV 只包含数据和观察记录。</p></details>
+<div class="endnote">Astra Recon35 Mesh Gen 8h R1　·　同一批输入与冻结评测协议　·　分差从未舍入数值计算</div></article>
+</main></div>
+<dialog id="photoDialog"><div class="between"><strong id="photoTitle"></strong><div class="line"><button id="backPic">← 上一帧</button><button id="nextPic">下一帧 →</button><button aria-label="关闭原图" id="xbtn">×</button></div></div><img alt="原始输入帧" id="bigPhoto"></dialog>
+<script type="module" src="./review.js"></script>
+</body></html>
