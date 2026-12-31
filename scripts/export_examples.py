@@ -148,7 +148,7 @@ COLLECTIONS = (
                 {"label": "HO3D · q0011 失败样例与上次对比", "url": "experiments/ho3d-mesh-q0011/"},
                 {"label": "DexYCB · q0011 物体几何失真对比", "url": "experiments/dexycb-mesh-q0011/"},
                 {"label": "Mesh20 · First-frame occlusion", "url": "experiments/mesh20-occlusion/"},
-                {"label": "Mesh · 桌面干扰与形状变化 · 10 条候选", "url": "experiments/mesh-selection-1231/"},
+                {"label": "Mesh · 桌面干扰与形状变化 · 11 条候选", "url": "experiments/mesh-selection-1231/"},
                 {"label": "OakInk Train · Review 20", "url": "experiments/oakink-train20/"},
                 {"label": "HOCap Train · Review 20", "url": "experiments/hocap-train20/"},
                 {"label": "SHOWMe Train · Review 20", "url": "experiments/showme-train20/"},
