@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>DexYCB · q0011 几何失真对照</title>
+<style>
+*{box-sizing:border-box}body{font:15px system-ui,sans-serif;color:#173046;margin:0 auto;width:min(1450px,100%);padding:22px 26px 16px;background:#fff;font-variant-numeric:tabular-nums}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}h1{font-size:25px;letter-spacing:-.6px;margin:0 0 6px}small,footer{font-size:13px;color:#50657a}button{font:inherit;background:#edf3f8;color:#153148;border:0;border-radius:7px;padding:7px 13px;cursor:pointer}.scroll{overflow:auto}.grid{min-width:1260px;display:grid;grid-template-columns:1.06fr 1.12fr 1.55fr 1fr 1fr 1fr 1fr .95fr;align-items:center;text-align:center;border-bottom:1px solid #dde6ec}.labels{background:#173046;color:#fff;font-size:14px;font-weight:600;padding:9px 0}.labels span:nth-child(5),.labels span:nth-child(7){color:#ffb499}.case{padding:6px 0}.unused{background:#eff9f5}.title{text-align:left;padding-left:15px}.tag{font:600 12px monospace;color:#53728c}.title b{display:block;font-size:17px;margin:4px 0}.title small{font:12px monospace}.stat{display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:right;padding:0 16px 0 4px}.stat strong{font-size:22px;color:#bb4623}.stat i{font-size:22px;color:#627383;font-style:normal}.stat small{grid-column:span 2;text-align:right}.unused strong,.unused .tag{color:#087961}.pic{padding:0;position:relative;width:148px;height:112px;overflow:hidden;justify-self:center}.pic img{position:absolute}.pic span{position:absolute;bottom:4px;right:5px;background:#102a40d9;color:white;font-size:11px;padding:3px 7px;border-radius:4px}.pic div{position:absolute;border:1.5px solid #49ffd4;box-shadow:0 0 0 1px #11273366}canvas{display:block;width:100%;height:128px;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}footer{margin:13px 0 0;line-height:1.7}dialog{width:min(750px,94vw);border:0;border-radius:12px;padding:18px}dialog::backdrop{background:#102338cc}video{display:block;width:100%;margin-top:12px;border-radius:6px}.close{float:right}.now{background:#fff5ee;border-radius:7px}.unused .now{background:#dcf5eb}
+.refs{display:flex;align-items:center;justify-content:center;gap:3px}.refs img{width:48%;cursor:zoom-in}.refs img:only-child{width:53%} .refs small{font-size:12px}.big{max-width:100%;max-height:78vh;display:block;margin:auto}.stat{grid-template-columns:1fr;padding-right:14px}.stat small{grid-column:auto}.title small{font:13px system-ui;color:#526983}.case{padding:5px 0}.now{background:#fff3e9}.refs img{max-height:110px;object-fit:contain}canvas{height:121px}.tag{font-size:13px}</style>
+<header><div><h1>DexYCB　物体选对了，形状错在哪？</h1><small>q0011　/　生成图符合目标，CD 超过 0.25 cm² 的 9 条样例 · 点击首帧播放视频，拖动网格同步旋转</small></div><a id="overview">高清图</a><button id="reset" disabled>重置视角</button></header>
+<div class=scroll><div class="grid labels"><span>测试序号 / 物体</span><span>RGB 首帧 · 目标框</span><span>生成图 · 点击放大</span><span>GT · 视角一</span><span>预测 · 视角一</span><span>GT · 视角二</span><span>预测 · 视角二</span><span>Surface</span></div><section>正在加载网格…</section></div>
+<footer>为比较比例，各网格按有向包围盒最长边等比缩放，未做逐点配准。青色为真值，橙色为预测。水壶和咖啡罐的第二视角偏向俯视。<br>青框来自输入首帧 mask。生成图按请求顺序展示，无法据此确定哪张被最终选中。CD 单位为 cm²，F5 为 F@5mm，均取自本次 Surface 评分。视频按 15 帧/秒回放，含全部输入帧。</footer>
+<dialog><button class=close onclick="this.parentElement.close()">关闭</button><b id=who></b><br><small id=seq></small><button id=first style="margin-top:10px">查看完整首帧</button><div id=full style="display:none;position:relative;margin-top:12px"><img style="width:100%;display:block"><div style="position:absolute;border:2px solid #49ffd4"></div></div><video controls loop muted playsinline></video></dialog>
+<script type="module">
+const root = import.meta.env.VITE_ASSET_BASE_URL + 'experiments/dexycb-mesh-q0011-v1/';
+document.querySelector('#overview').href = root + 'overview.png';
+async function load() {
+ const response = await fetch(root + 'data.json');
+ if (!response.ok) throw Error(response.status);
+ const rows = await response.json();
+ document.querySelector('section').replaceChildren();
+ const  $=x=>document.querySelector(x),dlg=$('dialog'),vid=$('video'); dlg.onclose=()=>vid.pause();
+const drawables=[],rgb=[[44,127,125],[225,105,57],[95,123,168]];
+function unpack(s,typ){return new typ(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)}
+function mesh(c,arr,k){
+ const v=unpack(arr[0],Int16Array),f=unpack(arr[1],Uint16Array),p=new Float32Array(v.length),ctx=c.getContext('2d'),W=c.width=300,H=c.height=256;
+ const buf=ctx.createImageData(W,H),z=new Float32Array(W*H);
+ c.title='有向包围盒长短边比 '+arr[2];let ax,ay;
+ function draw(){
+ const A=Math.cos(ax),B=Math.sin(ax),C=Math.cos(ay),D=Math.sin(ay);z.fill(-Infinity);buf.data.fill(0);
+ for(let i=0;i<v.length;i+=3){
+ let x=v[i]*.0073,y=v[i+1]*.0073,t=v[i+2]*.0073,u=t*C-x*D;
+ p[i]=W/2+x*C+t*D;p[i+1]=H/2-y*A+u*B;p[i+2]=y*B+u*A}
+ for(let i=0;i<f.length;i+=3){
+ const a=f[i]*3,b=f[i+1]*3,d=f[i+2]*3,X=p[a],Y=p[a+1],Z=p[a+2],ux=p[b]-X,uy=p[b+1]-Y,uz=p[b+2]-Z,vx=p[d]-X,vy=p[d+1]-Y,vz=p[d+2]-Z;
+ const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;if(Math.abs(nz)<1e-5)continue;
+ let l=(-.43*nx-.56*ny+.7*nz)*Math.sign(nz)/Math.sqrt(nx*nx+ny*ny+nz*nz),s=.46+.65*Math.max(0,l),hi=25*Math.pow(Math.max(0,l),8);
+ let minX=Math.max(0,Math.ceil(X+Math.min(0,ux,vx))),maxX=Math.min(W-1,X+Math.max(0,ux,vx)),minY=Math.max(0,Math.ceil(Y+Math.min(0,uy,vy))),maxY=Math.min(H-1,Y+Math.max(0,uy,vy));
+ for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
+ let m=((x-X)*vy-(y-Y)*vx)/nz,n=((y-Y)*ux-(x-X)*uy)/nz;if(m<0||n<0||m+n>1)continue;
+ let h=Z+uz*m+vz*n,j=y*W+x;if(h<=z[j])continue;z[j]=h;for(let t=0;t<3;t++)buf.data[j*4+t]=rgb[k][t]*s+hi;buf.data[j*4+3]=255}}
+ ctx.putImageData(buf,0,0)}
+ return (x,y)=>{ax=x;ay=y;draw()}
+}
+const label={18:'正面偏窄，盒子偏厚',11:'侧面偏厚，边角变形',4:'瓶身偏宽，瓶肩外扩',10:'夹柄张角偏小',15:'把手仅剩凸起，缺盖',13:'把手保留，缺少壶盖',14:'瓶肩和腰部变形',19:'侧面偏薄',7:'罐壁起皱，截面偏扁'};
+for(let [idx,r] of rows.entries()){
+ let el=document.createElement('div');el.className='grid case';
+ el.innerHTML='<div class=title><span class=tag>'+'#'+String(r.i).padStart(2,'0')+'</span><b>'+r.title+'</b><small>'+label[r.i]+'</small></div><button class=pic><img><div></div><span>▶ 视频</span></button><div class=refs></div><canvas></canvas><canvas class=now></canvas><canvas></canvas><canvas class=now></canvas><div class=stat><strong>'+r.score.toFixed(2)+'</strong><small>CD　'+r.cd.toFixed(3)+'</small><small>F5　'+r.f5.toFixed(1)+'%</small></div>';
+ $('section').append(el);
+ let group=el.querySelector('.refs');
+ if(!r.refs.length)group.innerHTML='<small>本例无生图返回</small>';
+ r.refs.forEach((src,j)=>{let pic=new Image();pic.src=root+src;pic.onclick=()=>{let layer=document.createElement('dialog');layer.innerHTML='<button class=close>关闭</button><b>'+r.title+' · 生成图 '+(j+1)+'</b><img class=big>';layer.querySelector('img').src=root+src;document.body.append(layer);layer.querySelector('button').onclick=()=>layer.close();layer.onclose=()=>layer.remove();layer.showModal()};group.append(pic)});
+ let btn=el.querySelector('button'),img=btn.querySelector('img'),[x,y,X,Y,cx,cy,size]=r.box,s=112/size;
+ img.src=root+r.frame;img.style.cssText='left:'+(74-cx*s)+'px;top:'+(56-cy*s)+'px;width:'+640*s+'px';
+ btn.querySelector('div').style.cssText='left:'+(74+(x-cx)*s)+'px;top:'+(56+(y-cy)*s)+'px;width:'+(X-x)*s+'px;height:'+(Y-y)*s+'px';
+ btn.onclick=()=>{
+ let full=$('#full'), first=$('#first'); full.style.display='none';vid.style.display='block';first.textContent='查看完整首帧';full.querySelector('img').src=img.src;full.querySelector('div').style.cssText+=';left:'+x/6.4+'%;top:'+y/4.8+'%;width:'+(X-x)/6.4+'%;height:'+(Y-y)/4.8+'%';
+ first.onclick=()=>{const show=full.style.display==='none';full.style.display=show?'block':'none';vid.style.display=show?'none':'block';first.textContent=show?'播放视频':'查看完整首帧';if(show)vid.pause();else vid.play()};
+ $('#who').textContent=r.title+' · #'+r.i;$('#seq').textContent=r.id;vid.src=root+r.video;dlg.showModal();vid.play()};
+ let cs=Array.from(el.querySelectorAll('canvas')),draws=cs.map((c,k)=>mesh(c,r.m[k%2],k%2));let a,b,px,py;
+ function display(){draws.forEach((fn,k)=>{
+ let up=[4,14,19].includes(r.i)||(r.i===15&&k%2===1), pot=[13,15].includes(r.i);
+ let x=a+(k>=2?(pot?1.08:r.i===7?1.26:.09):.2), y=b+(k>=2?(pot?.38:r.i===7?.1:1.56):-.23);
+ if(up)x+=Math.PI; if(r.i===15&&k===1)y+=1.55;
+ fn(x,y)})}
+ drawables.push(()=>{a=0;b=0;display()});
+ for(let c of cs){c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);px=e.clientX;py=e.clientY};c.onpointermove=e=>{if(!c.hasPointerCapture(e.pointerId))return;b+=(e.clientX-px)*.018;a+=(e.clientY-py)*.018;px=e.clientX;py=e.clientY;display()}}
+}
+function reset(){drawables.forEach(fn=>fn())}reset()
+$('#reset').disabled=false;
+$('#reset').onclick=reset;
+}
+load().catch(error=>{
+ document.querySelector('section').textContent='网格加载失败，请刷新重试或查看高清图。';
+ console.error(error);
+});
+</script></html>
