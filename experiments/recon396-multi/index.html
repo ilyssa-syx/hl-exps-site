@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recon396 · 多实例标注预览</title>
+<style>
+*{box-sizing:border-box}body{margin:2% auto;padding:0 3%;max-width:1410px;background:#10161d;color:#eff4fa;font:16px/1.55 system-ui}
+header,nav,aside,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}main{margin:20px 0}h1{font-size:24px;margin:0 auto 0 0}
+button,select{font:inherit;background:#202d39;color:inherit;border:1px solid #475565;border-radius:7px;padding:6px 12px;cursor:pointer;max-width:100%}
+button:hover,button.active{background:#abf2df;color:#12262c}
+small,p,footer{color:#a0b4c6}aside{justify-content:space-between;margin:10px 0}img{aspect-ratio:8/3;width:100%;display:block;border-radius:8px}b{margin-right:16px}em{color:#ffbd82;font-style:normal}nav{margin-top:18px}footer{margin-top:18px}#id{overflow-wrap:anywhere}#legend{display:flex;flex-wrap:wrap}
+</style>
+<header><a style="color:#abf2df" href="../../">← HL</a><a style="color:#abf2df" id="overview">总览</a><h1>Recon396　多实例标注预览</h1><small>20 条样本　／　← → 切帧　↑ ↓ 切样本</small></header>
+<nav id="groups"></nav><nav id="samples"></nav>
+<main><aside><small id="id"></small><div id="legend"></div></aside>
+<aside><span>原始 RGB</span><span>GT 完整投影 · 包含遮挡部分</span></aside>
+<img id="photo" alt="左侧 RGB，右侧叠加手和物体投影">
+<nav id="frames"></nav><p id="note"></p>
+<footer>帧号为采集编号，采样间隔不等。星号表示至少一个实例投影为空。OakInk 用参与者编号区分两只手。颜色按本条标注顺序分配。</footer></main>
+<script type="module">
+import data from './frames.json';
+const asset = import.meta.env.VITE_ASSET_BASE_URL + 'experiments/20270101-recon396-multi-v1/';
+elOverview();
+function elOverview() {
+  document.getElementById('overview').href = asset + 'overview.jpg';
+}
+const el=x=>document.getElementById(x);
+let n=0,t=0;
+function buttons(id,items,active,action){
+ el(id).replaceChildren(...items.map(([k,name])=>{
+ let b=document.createElement('button');b.textContent=name;b.className=k===active?'active':'';b.onclick=()=>action(k);return b}))
+}
+function show(i,j=0){
+ n=(i+data.length)%data.length;let c=data[n],a=c.frames;t=(j+a.length)%a.length;let f=a[t];
+ buttons('groups',data.flatMap((x,k)=>k%4?[]:[[k,x.group]]),n-n%4,k=>show(k));
+ buttons('samples',data.flatMap((x,k)=>x.group===c.group?[[k,'样本 '+String(k+1).padStart(2,'0')+(x.frames.some(y=>y.areas.includes(0))?' *':'')]]:[]),n,k=>show(k));
+ buttons('frames',a.map((x,k)=>[k,'帧 '+x.frame+(x.areas.includes(0)?' *':'')]),t,k=>show(n,k));
+ el('id').textContent=c.id;el('photo').src=asset+f.image;
+ el('legend').replaceChildren(...c.labels.map((x,k)=>{let b=document.createElement('b');b.style.color='#'+c.colors[k];b.textContent='● '+x;return b}));
+ let missing=c.labels.filter((_,k)=>!f.areas[k]);
+ el('note').textContent=missing.length?'投影为空　'+missing.join('、'):['检查交接过程中 P0 和 P1 的身份。','检查左右手与同一目标的相对位置。','检查两个目标先后移动的时段，未高亮的桌面物体不计入本次预览。','检查遮挡或出画前后的双球身份。','分别检查螺母和支座，支座即使静止也保留。'][Math.floor(n/4)];
+}
+document.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();if(e.key==='ArrowLeft')show(n,t-1);if(e.key==='ArrowRight')show(n,t+1);if(e.key==='ArrowUp')show(n-1);if(e.key==='ArrowDown')show(n+1)};
+show(0);
+</script></html>
