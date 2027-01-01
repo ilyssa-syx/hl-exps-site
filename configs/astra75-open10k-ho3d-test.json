@@ -10,9 +10,10 @@
       "ho3d": {
         "evaluation": "astra-recon75-open-10k-geometry-12h-r1-q0107-ho3d-test",
         "customProtocol": "custom-surface-unrectified-separate/v1",
-        "officialProtocol": null,
+        "officialProtocol": "hoi-4dhof/v3",
         "sha256": {
           "metrics/summary.json": "71e78b17edf12e786aae1d90c94359a3aa9ffc77d4da0a89d528c24255ed989c",
+          "metrics/official/summary.json": "385a6bc2d73a4769f1f346f101a5adb6b7703d4d25bb50f4bda07f0903f76a0a",
           "metrics/per_sequence.csv": "fd7dbd4f698f03f270ec240dba5cef5937970b4999039abd195c03f974be713d",
           "predictions/run_manifest.json": "79e4f0f4384bb525ebbeaf0cc2c3ac98072842d382952cff9bd8d3f20f91c10d"
         },
@@ -32,7 +33,18 @@
               "contact_iou_mean_iou": 0.22812881654821104
             },
             "customEvaluatedFrames": 178,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.898876404494382,
+              "CD_cm2": 0.053617256591289374,
+              "CD_h_cm2": 19.068208224905273,
+              "Contact_IoU": 0.22812881654821104,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.86649931765476,
+              "IV_cm3": 5.0456461906433105,
+              "MPJPE_mm": 15.065893530845642,
+              "PD_mm": 6.274041175842285
+            },
+            "evaluatedFrames": 178
           },
           "ABF14": {
             "available": true,
@@ -49,7 +61,18 @@
               "contact_iou_mean_iou": 0.24707911015085413
             },
             "customEvaluatedFrames": 178,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9606741573033708,
+              "CD_cm2": 0.06411317388292405,
+              "CD_h_cm2": 11.681443372878016,
+              "Contact_IoU": 0.24707911015085413,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.86042692985117,
+              "IV_cm3": 5.202247142791748,
+              "MPJPE_mm": 9.881292469799519,
+              "PD_mm": 6.7971882820129395
+            },
+            "evaluatedFrames": 178
           },
           "BB12": {
             "available": true,
@@ -66,7 +89,18 @@
               "contact_iou_mean_iou": 0.2335490788992031
             },
             "customEvaluatedFrames": 192,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9927536231884058,
+              "CD_cm2": 0.14309138522321954,
+              "CD_h_cm2": 70.45686620849418,
+              "Contact_IoU": 0.28275696678757295,
+              "F10_percent": 99.22844818928256,
+              "F5_percent": 92.18786158622365,
+              "IV_cm3": 3.362318754196167,
+              "MPJPE_mm": 9.284721687436104,
+              "PD_mm": 8.069634437561035
+            },
+            "evaluatedFrames": 138
           },
           "BB13": {
             "available": true,
@@ -83,7 +117,18 @@
               "contact_iou_mean_iou": 0.17644464717430028
             },
             "customEvaluatedFrames": 192,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.8854166666666666,
+              "CD_cm2": 0.013886900970829523,
+              "CD_h_cm2": 21.5764933621352,
+              "Contact_IoU": 0.17644464717430028,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.99999500000027,
+              "IV_cm3": 3.6555988788604736,
+              "MPJPE_mm": 10.600627399981022,
+              "PD_mm": 5.92692232131958
+            },
+            "evaluatedFrames": 192
           },
           "GPMF12": {
             "available": true,
@@ -100,7 +145,18 @@
               "contact_iou_mean_iou": 0.12726577759521984
             },
             "customEvaluatedFrames": 199,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.7543859649122807,
+              "CD_cm2": 0.12857959010516062,
+              "CD_h_cm2": 5.59188177779806,
+              "Contact_IoU": 0.13269666495308122,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 98.56187453957216,
+              "IV_cm3": 1.2529239654541016,
+              "MPJPE_mm": 9.83782671391964,
+              "PD_mm": 4.811126708984375
+            },
+            "evaluatedFrames": 171
           },
           "GPMF14": {
             "available": true,
@@ -117,7 +173,18 @@
               "contact_iou_mean_iou": 0.2172629878395077
             },
             "customEvaluatedFrames": 199,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9883040935672515,
+              "CD_cm2": 0.039954024623592384,
+              "CD_h_cm2": 4.839218519231214,
+              "Contact_IoU": 0.20958134969920098,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.99400437398849,
+              "IV_cm3": 2.98099422454834,
+              "MPJPE_mm": 9.151827543973923,
+              "PD_mm": 7.29815149307251
+            },
+            "evaluatedFrames": 171
           },
           "GSF13": {
             "available": true,
@@ -134,7 +201,18 @@
               "contact_iou_mean_iou": 0.06287977305635035
             },
             "customEvaluatedFrames": 205,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.8195121951219512,
+              "CD_cm2": 0.00921229208631439,
+              "CD_h_cm2": 33.6563349640679,
+              "Contact_IoU": 0.06287977305635035,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.99999500000027,
+              "IV_cm3": 2.8213415145874023,
+              "MPJPE_mm": 10.793088935315609,
+              "PD_mm": 1.8873785734176636
+            },
+            "evaluatedFrames": 205
           },
           "GSF14": {
             "available": true,
@@ -151,7 +229,18 @@
               "contact_iou_mean_iou": 0.15545878697869586
             },
             "customEvaluatedFrames": 205,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.8926829268292683,
+              "CD_cm2": 0.0580455935673876,
+              "CD_h_cm2": 8.766956300264283,
+              "Contact_IoU": 0.15545878697869586,
+              "F10_percent": 99.88395928141409,
+              "F5_percent": 99.37018655006581,
+              "IV_cm3": 2.220731735229492,
+              "MPJPE_mm": 9.677492082118988,
+              "PD_mm": 1.4001542329788208
+            },
+            "evaluatedFrames": 205
           },
           "MC1": {
             "available": true,
@@ -168,7 +257,18 @@
               "contact_iou_mean_iou": 0.7225338795722822
             },
             "customEvaluatedFrames": 164,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 1.0,
+              "CD_cm2": 0.08112293177094054,
+              "CD_h_cm2": 4.91339267737213,
+              "Contact_IoU": 0.7196331747288088,
+              "F10_percent": 99.993962646078,
+              "F5_percent": 98.3883781031115,
+              "IV_cm3": 7.080078125,
+              "MPJPE_mm": 9.76662803441286,
+              "PD_mm": 5.3100385665893555
+            },
+            "evaluatedFrames": 128
           },
           "MC4": {
             "available": true,
@@ -185,7 +285,18 @@
               "contact_iou_mean_iou": 0.5347274555617167
             },
             "customEvaluatedFrames": 180,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 1.0,
+              "CD_cm2": 0.19189971876075984,
+              "CD_h_cm2": 8.153503441085329,
+              "Contact_IoU": 0.5416154657349634,
+              "F10_percent": 99.98190171615555,
+              "F5_percent": 91.77589006671035,
+              "IV_cm3": 10.08506965637207,
+              "MPJPE_mm": 17.014876008033752,
+              "PD_mm": 6.799824237823486
+            },
+            "evaluatedFrames": 144
           },
           "MDF12": {
             "available": true,
@@ -202,7 +313,18 @@
               "contact_iou_mean_iou": 0.2843691521948814
             },
             "customEvaluatedFrames": 197,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9949238578680203,
+              "CD_cm2": 0.02574293931700864,
+              "CD_h_cm2": 6.384977457182613,
+              "Contact_IoU": 0.2843691521948814,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.88541101648704,
+              "IV_cm3": 9.393401145935059,
+              "MPJPE_mm": 10.892270132899284,
+              "PD_mm": 9.91448974609375
+            },
+            "evaluatedFrames": 197
           },
           "MDF14": {
             "available": true,
@@ -219,7 +341,18 @@
               "contact_iou_mean_iou": 0.38017082795707163
             },
             "customEvaluatedFrames": 197,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9949238578680203,
+              "CD_cm2": 0.043905992689111065,
+              "CD_h_cm2": 2.2766443336998288,
+              "Contact_IoU": 0.38017082795707163,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.91817437781849,
+              "IV_cm3": 14.583122253417969,
+              "MPJPE_mm": 9.99536644667387,
+              "PD_mm": 7.3110246658325195
+            },
+            "evaluatedFrames": 197
           },
           "ShSu10": {
             "available": true,
@@ -236,7 +369,18 @@
               "contact_iou_mean_iou": 0.2809075485506924
             },
             "customEvaluatedFrames": 194,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.8195876288659794,
+              "CD_cm2": 0.050349328576273486,
+              "CD_h_cm2": 9.213588104623287,
+              "Contact_IoU": 0.2809075485506924,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.9155891997758,
+              "IV_cm3": 1.7815722227096558,
+              "MPJPE_mm": 9.32335201650858,
+              "PD_mm": 3.407492160797119
+            },
+            "evaluatedFrames": 194
           },
           "ShSu12": {
             "available": true,
@@ -253,7 +397,18 @@
               "contact_iou_mean_iou": 0.365809189284918
             },
             "customEvaluatedFrames": 194,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 1.0,
+              "CD_cm2": 0.022309826126001353,
+              "CD_h_cm2": 28.52937289922144,
+              "Contact_IoU": 0.365809189284918,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.95178140752493,
+              "IV_cm3": 3.2274484634399414,
+              "MPJPE_mm": 11.412069201469421,
+              "PD_mm": 6.569523334503174
+            },
+            "evaluatedFrames": 194
           },
           "SM2": {
             "available": true,
@@ -270,7 +425,18 @@
               "contact_iou_mean_iou": 0.4808125036275407
             },
             "customEvaluatedFrames": 180,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 1.0,
+              "CD_cm2": 0.018703106069936734,
+              "CD_h_cm2": 4.6228908338785715,
+              "Contact_IoU": 0.48361751450863877,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.98178246466108,
+              "IV_cm3": 12.20138931274414,
+              "MPJPE_mm": 13.17889615893364,
+              "PD_mm": 7.410853862762451
+            },
+            "evaluatedFrames": 144
           },
           "SM4": {
             "available": true,
@@ -287,7 +453,18 @@
               "contact_iou_mean_iou": 0.6893157672558802
             },
             "customEvaluatedFrames": 175,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 1.0,
+              "CD_cm2": 0.04121271859295369,
+              "CD_h_cm2": 2.0006571395584882,
+              "Contact_IoU": 0.6896800795804156,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.89061422135572,
+              "IV_cm3": 4.2571940422058105,
+              "MPJPE_mm": 8.595473133027554,
+              "PD_mm": 2.4319498538970947
+            },
+            "evaluatedFrames": 139
           },
           "SMu1": {
             "available": true,
@@ -304,7 +481,18 @@
               "contact_iou_mean_iou": 0.5469699037957487
             },
             "customEvaluatedFrames": 203,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 1.0,
+              "CD_cm2": 0.05083466680806001,
+              "CD_h_cm2": 1.4937656908397907,
+              "Contact_IoU": 0.5469699037957487,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 98.73694966352087,
+              "IV_cm3": 6.43596076965332,
+              "MPJPE_mm": 7.479153573513031,
+              "PD_mm": 1.003450870513916
+            },
+            "evaluatedFrames": 203
           },
           "SMu40": {
             "available": true,
@@ -321,7 +509,18 @@
               "contact_iou_mean_iou": 0.4848637322716742
             },
             "customEvaluatedFrames": 205,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 1.0,
+              "CD_cm2": 0.03261877384733284,
+              "CD_h_cm2": 0.482892508021265,
+              "Contact_IoU": 0.4848637322716742,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.99999500000027,
+              "IV_cm3": 21.10365867614746,
+              "MPJPE_mm": 6.006086245179176,
+              "PD_mm": 8.393390655517578
+            },
+            "evaluatedFrames": 205
           }
         }
       }
@@ -335,9 +534,10 @@
       "ho3d": {
         "evaluation": "astra-recon75-open-10k-physics-12h-r1-q0083-ho3d-test",
         "customProtocol": "custom-surface-unrectified-separate/v1",
-        "officialProtocol": null,
+        "officialProtocol": "hoi-4dhof/v3",
         "sha256": {
           "metrics/summary.json": "018f4ce01487a5a28e0d257196e534fb80c595713f31778bb0d3af6c0ca56def",
+          "metrics/official/summary.json": "58cef9443b5d51570df40fb7ab7e26aa138c847e7135da5ab1a4b6ef04bb0992",
           "metrics/per_sequence.csv": "ef4a467ed4ac8b4de7125902b5e3eda0ae5c788cb0431c996d0d4c7553c24ca5",
           "predictions/run_manifest.json": "bb84c10b9e23ff092527d17a996bd9fc11ff4dcd40938e9a4a86fb679977e335"
         },
@@ -357,7 +557,18 @@
               "contact_iou_mean_iou": 0.29785567052254375
             },
             "customEvaluatedFrames": 178,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9606741573033708,
+              "CD_cm2": 0.08244410478889187,
+              "CD_h_cm2": 11.852667544437391,
+              "Contact_IoU": 0.29785567052254375,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.81786376903429,
+              "IV_cm3": 0.6622191071510315,
+              "MPJPE_mm": 16.747619956731796,
+              "PD_mm": 0.015051801688969135
+            },
+            "evaluatedFrames": 178
           },
           "ABF14": {
             "available": true,
@@ -374,7 +585,18 @@
               "contact_iou_mean_iou": 0.330646955003651
             },
             "customEvaluatedFrames": 178,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.8707865168539326,
+              "CD_cm2": 0.06608349619531165,
+              "CD_h_cm2": 2.979187915670208,
+              "Contact_IoU": 0.330646955003651,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.86649931765476,
+              "IV_cm3": 0.9311797618865967,
+              "MPJPE_mm": 11.409060098230839,
+              "PD_mm": 0.026203472167253494
+            },
+            "evaluatedFrames": 178
           },
           "BB12": {
             "available": true,
@@ -391,7 +613,18 @@
               "contact_iou_mean_iou": 0.18626420704435623
             },
             "customEvaluatedFrames": 192,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9637681159420289,
+              "CD_cm2": 19.79394859719065,
+              "CD_h_cm2": 27.15910231922422,
+              "Contact_IoU": 0.22298151889877593,
+              "F10_percent": 57.59749538787202,
+              "F5_percent": 37.01544836968315,
+              "IV_cm3": 0.39764493703842163,
+              "MPJPE_mm": 16.331050544977188,
+              "PD_mm": 0.08681493252515793
+            },
+            "evaluatedFrames": 138
           },
           "BB13": {
             "available": true,
@@ -408,7 +641,18 @@
               "contact_iou_mean_iou": 0.23710810565078988
             },
             "customEvaluatedFrames": 192,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9583333333333334,
+              "CD_cm2": 0.026043317579234088,
+              "CD_h_cm2": 35.01014624751343,
+              "Contact_IoU": 0.23710810565078988,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.99999500000027,
+              "IV_cm3": 0.8372395634651184,
+              "MPJPE_mm": 11.401990428566933,
+              "PD_mm": 0.15726907551288605
+            },
+            "evaluatedFrames": 192
           },
           "GPMF12": {
             "available": true,
@@ -425,7 +669,18 @@
               "contact_iou_mean_iou": 0.2340536499072939
             },
             "customEvaluatedFrames": 199,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.935672514619883,
+              "CD_cm2": 0.0372624745953049,
+              "CD_h_cm2": 7.120955953401685,
+              "Contact_IoU": 0.23265006043371098,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.99999500000027,
+              "IV_cm3": 0.6388888955116272,
+              "MPJPE_mm": 14.04121145606041,
+              "PD_mm": 0.07552514225244522
+            },
+            "evaluatedFrames": 171
           },
           "GPMF14": {
             "available": true,
@@ -442,7 +697,18 @@
               "contact_iou_mean_iou": 0.25886168048891645
             },
             "customEvaluatedFrames": 199,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.6842105263157895,
+              "CD_cm2": 0.02963753685461254,
+              "CD_h_cm2": 5.94777917719908,
+              "Contact_IoU": 0.24663994784995152,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.99999500000027,
+              "IV_cm3": 0.23245614767074585,
+              "MPJPE_mm": 11.586199514567852,
+              "PD_mm": 0.03426278010010719
+            },
+            "evaluatedFrames": 171
           },
           "GSF13": {
             "available": true,
@@ -459,7 +725,18 @@
               "contact_iou_mean_iou": 0.28296166578880727
             },
             "customEvaluatedFrames": 205,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9365853658536586,
+              "CD_cm2": 0.007906229275878186,
+              "CD_h_cm2": 21.336976394606605,
+              "Contact_IoU": 0.28296166578880727,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.99999500000027,
+              "IV_cm3": 1.3731707334518433,
+              "MPJPE_mm": 8.333075791597366,
+              "PD_mm": 0.4440934360027313
+            },
+            "evaluatedFrames": 205
           },
           "GSF14": {
             "available": true,
@@ -476,7 +753,18 @@
               "contact_iou_mean_iou": 0.12753814111522704
             },
             "customEvaluatedFrames": 205,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9609756097560975,
+              "CD_cm2": 0.03994191176262628,
+              "CD_h_cm2": 75.3920895978834,
+              "Contact_IoU": 0.12753814111522704,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.66274491444561,
+              "IV_cm3": 0.712195098400116,
+              "MPJPE_mm": 10.397370904684067,
+              "PD_mm": 0.16647498309612274
+            },
+            "evaluatedFrames": 205
           },
           "MC1": {
             "available": true,
@@ -493,7 +781,18 @@
               "contact_iou_mean_iou": 0.5264435042309605
             },
             "customEvaluatedFrames": 164,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 1.0,
+              "CD_cm2": 0.12854440531620248,
+              "CD_h_cm2": 5.524593356617438,
+              "Contact_IoU": 0.52734375,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 97.64829082022926,
+              "IV_cm3": 0.4658203125,
+              "MPJPE_mm": 14.653492718935013,
+              "PD_mm": 0.0
+            },
+            "evaluatedFrames": 128
           },
           "MC4": {
             "available": true,
@@ -510,7 +809,18 @@
               "contact_iou_mean_iou": 0.2565285605064692
             },
             "customEvaluatedFrames": 180,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9305555555555556,
+              "CD_cm2": 0.2148651622034718,
+              "CD_h_cm2": 103.7532718784089,
+              "Contact_IoU": 0.23269671784886872,
+              "F10_percent": 99.98793552550936,
+              "F5_percent": 89.29104817732009,
+              "IV_cm3": 0.7413194179534912,
+              "MPJPE_mm": 42.68728569149971,
+              "PD_mm": 0.03522849455475807
+            },
+            "evaluatedFrames": 144
           },
           "MDF12": {
             "available": true,
@@ -527,7 +837,18 @@
               "contact_iou_mean_iou": 0.26981821609071566
             },
             "customEvaluatedFrames": 197,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9898477157360406,
+              "CD_cm2": 0.033505761000305424,
+              "CD_h_cm2": 5.643637073084996,
+              "Contact_IoU": 0.26981821609071566,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.90725365534662,
+              "IV_cm3": 1.9911167621612549,
+              "MPJPE_mm": 11.528688482940197,
+              "PD_mm": 0.0562853142619133
+            },
+            "evaluatedFrames": 197
           },
           "MDF14": {
             "available": true,
@@ -544,7 +865,18 @@
               "contact_iou_mean_iou": 0.1585859179944772
             },
             "customEvaluatedFrames": 197,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9086294416243654,
+              "CD_cm2": 0.04734666260414329,
+              "CD_h_cm2": 21.779489203050304,
+              "Contact_IoU": 0.1585859179944772,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.91271729714842,
+              "IV_cm3": 1.5856598615646362,
+              "MPJPE_mm": 13.042367994785309,
+              "PD_mm": 0.39019760489463806
+            },
+            "evaluatedFrames": 197
           },
           "ShSu10": {
             "available": true,
@@ -561,7 +893,18 @@
               "contact_iou_mean_iou": 0.412321227169147
             },
             "customEvaluatedFrames": 194,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9072164948453608,
+              "CD_cm2": 0.048063335018132966,
+              "CD_h_cm2": 1.47032895267806,
+              "Contact_IoU": 0.412321227169147,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.90955263422295,
+              "IV_cm3": 0.5502577424049377,
+              "MPJPE_mm": 8.251032792031765,
+              "PD_mm": 0.04048090800642967
+            },
+            "evaluatedFrames": 194
           },
           "ShSu12": {
             "available": true,
@@ -578,7 +921,18 @@
               "contact_iou_mean_iou": 0.4315407574296833
             },
             "customEvaluatedFrames": 194,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.979381443298969,
+              "CD_cm2": 0.04884328765321234,
+              "CD_h_cm2": 1.074797005867117,
+              "Contact_IoU": 0.4315407574296833,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.9155891997758,
+              "IV_cm3": 0.5805412530899048,
+              "MPJPE_mm": 10.360569693148136,
+              "PD_mm": 0.02394046075642109
+            },
+            "evaluatedFrames": 194
           },
           "SM2": {
             "available": true,
@@ -595,7 +949,18 @@
               "contact_iou_mean_iou": 0.5324304731900888
             },
             "customEvaluatedFrames": 180,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 1.0,
+              "CD_cm2": 0.041434440872211105,
+              "CD_h_cm2": 4.755150524842599,
+              "Contact_IoU": 0.5338398355888166,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.89974090722129,
+              "IV_cm3": 2.2421875,
+              "MPJPE_mm": 16.223952174186707,
+              "PD_mm": 0.0
+            },
+            "evaluatedFrames": 144
           },
           "SM4": {
             "available": true,
@@ -612,7 +977,18 @@
               "contact_iou_mean_iou": 0.5001186917154288
             },
             "customEvaluatedFrames": 175,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 0.9136690647482014,
+              "CD_cm2": 0.02865423039378127,
+              "CD_h_cm2": 7.202366405128876,
+              "Contact_IoU": 0.49067745313753974,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.98633771010711,
+              "IV_cm3": 0.7167266011238098,
+              "MPJPE_mm": 18.623067066073418,
+              "PD_mm": 0.011197773739695549
+            },
+            "evaluatedFrames": 139
           },
           "SMu1": {
             "available": true,
@@ -629,7 +1005,18 @@
               "contact_iou_mean_iou": 0.5278865686836225
             },
             "customEvaluatedFrames": 203,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 1.0,
+              "CD_cm2": 0.024042675413160405,
+              "CD_h_cm2": 0.5754269898534721,
+              "Contact_IoU": 0.5278865686836225,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.99999500000027,
+              "IV_cm3": 1.8054187297821045,
+              "MPJPE_mm": 6.629933137446642,
+              "PD_mm": 0.21836768090724945
+            },
+            "evaluatedFrames": 203
           },
           "SMu40": {
             "available": true,
@@ -646,7 +1033,18 @@
               "contact_iou_mean_iou": 0.5923513166688632
             },
             "customEvaluatedFrames": 205,
-            "paperFailure": "Official 4D-HOF evaluation was not run."
+            "values": {
+              "CA": 1.0,
+              "CD_cm2": 0.035674067923016514,
+              "CD_h_cm2": 0.5215315636406745,
+              "Contact_IoU": 0.5923513166688632,
+              "F10_percent": 99.99999500000027,
+              "F5_percent": 99.99999500000027,
+              "IV_cm3": 1.379878044128418,
+              "MPJPE_mm": 6.2914276495575905,
+              "PD_mm": 0.004583902657032013
+            },
+            "evaluatedFrames": 205
           }
         }
       }

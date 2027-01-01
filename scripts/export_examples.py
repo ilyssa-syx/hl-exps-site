@@ -392,6 +392,10 @@ def export_collection(collection: dict) -> int:
         "dexycb": json.loads((ROOT / "configs/astra75-open10k-test.json").read_text()),
         "ho3d": json.loads((ROOT / "configs/astra75-open10k-ho3d-test.json").read_text()),
     }
+    open396 = {
+        "dexycb": json.loads((ROOT / "configs/astra396-open10k-test.json").read_text()),
+        "ho3d": json.loads((ROOT / "configs/astra396-open10k-ho3d-test.json").read_text()),
+    }
     pen_contact = json.loads((ROOT / "configs/astra38-pen-contact.json").read_text())
     hof = json.loads((ROOT / "configs/4dhof-ho3d.json").read_text())
     releases = (val115, fm, open90, simplified, mesh, mesh_cd, mesh_val_cd, pen_contact)
@@ -463,15 +467,14 @@ def export_collection(collection: dict) -> int:
                 add_report_layers(payload, astra, "first90Score")
                 dataset = "ho3d" if payload["id"].startswith("ho3d-report-stride5--") else "dexycb"
                 v3 = [spec for spec in (v3_s, v3_n, v3_u, v3_b) if dataset in spec["runs"][0]]
-                v3.append(open10k[dataset])
-                payload["reportMetrics"]["note"] += (" Open 10k Geometry and Physics use fixed, simplified GT canonical meshes"
-                                                     " and unrectified Custom evaluation only.")
+                v3.extend((open10k[dataset], open396[dataset]))
                 add_reconstructions(payload, (*releases, recon75, revised_b, *v3), oakink=False)
                 report = payload["reportMetrics"]
                 report["extraCustomColumns"] = recon75["extraColumns"]
                 report["note"] += (" Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks."
                                    " Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales."
                                    " Astra 75 V3 uses Surface Separate. Custom test metrics correct camera intrinsics for S and N. U and B share the same unrectified protocol."
+                                   " Open 10k uses fixed GT meshes simplified to 10k faces, unrectified Custom metrics and Official 4D-HOF scores."
                                    " A failed 4D-HOF registration leaves the Custom results intact.")
                 if payload["id"].startswith("ho3d-report-stride5--"):
                     add_4dhof(payload, hof)
