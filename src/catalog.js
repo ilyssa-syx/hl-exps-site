@@ -49,6 +49,7 @@ const sections = sectionConfigs.map((section) => {
 const reports = sectionConfigs.filter((section) => section.anchor).map((section) =>
   `<a class="catalog-link" href="#${section.anchor}">${section.dataset} ↓</a>`
 ).join("");
+const structureReview = document.body.dataset.manifest ? "" : `<a class="catalog-link" href="${base}experiments/mesh-structure-review/">Mesh · 结构互补候选 ↗</a>`;
 const multiReview = document.body.dataset.manifest ? "" : `<a class="catalog-link" href="${base}experiments/recon396-multi/">Recon396 · Multi-hand &amp; multi-object ↗</a>`;
 const meshGen = document.body.dataset.manifest ? "" : `<a class="catalog-link" href="${base}experiments/mesh75-gen-q0051/">Mesh Gen R2 · q0051 ↗</a>`;
 const related = (catalog.relatedCatalogs || []).map((item) =>
@@ -56,7 +57,7 @@ const related = (catalog.relatedCatalogs || []).map((item) =>
 ).join("");
 
 document.querySelector("#app").innerHTML = `<main class="catalog">
-  <header class="catalog-head"><div class="brand-mark">HL</div><div><div class="eyebrow">${catalog.eyebrow || "DexYCB evaluation"}</div><h1>${catalog.title || "Experiment samples"}</h1><p>${catalog.description || ""}</p><nav class="catalog-links">${multiReview}${reports}${meshGen}${related}</nav></div></header>
+  <header class="catalog-head"><div class="brand-mark">HL</div><div><div class="eyebrow">${catalog.eyebrow || "DexYCB evaluation"}</div><h1>${catalog.title || "Experiment samples"}</h1><p>${catalog.description || ""}</p><nav class="catalog-links">${structureReview}${multiReview}${reports}${meshGen}${related}</nav></div></header>
   ${sections}
 </main>`;
 // A direct link may arrive before the async catalog has produced its sections.
