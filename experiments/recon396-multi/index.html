@@ -18,10 +18,8 @@ small,p,footer{color:#a0b4c6}aside{justify-content:space-between;margin:10px 0}i
 <script type="module">
 import data from './frames.json';
 const asset = import.meta.env.VITE_ASSET_BASE_URL + 'experiments/20270101-recon396-multi-v1/';
-elOverview();
-function elOverview() {
-  document.getElementById('overview').href = asset + 'overview.jpg';
-}
+const fourAsset = import.meta.env.VITE_ASSET_BASE_URL + 'experiments/20270101-recon396-four-v1/';
+document.getElementById('overview').href = fourAsset + 'overview.jpg';
 const el=x=>document.getElementById(x);
 let n=0,t=0;
 function buttons(id,items,active,action){
@@ -33,11 +31,13 @@ function show(i,j=0){
  buttons('groups',data.flatMap((x,k)=>k%4?[]:[[k,x.group]]),n-n%4,k=>show(k));
  buttons('samples',data.flatMap((x,k)=>x.group===c.group?[[k,'样本 '+String(k+1).padStart(2,'0')+(x.frames.some(y=>y.areas.includes(0))?' *':'')]]:[]),n,k=>show(k));
  buttons('frames',a.map((x,k)=>[k,'帧 '+x.frame+(x.areas.includes(0)?' *':'')]),t,k=>show(n,k));
- el('id').textContent=c.id;el('photo').src=asset+f.image;
+ el('id').textContent=c.id;el('photo').src=(n>=8 && n<12 ? fourAsset : asset)+f.image;
+ history.replaceState(null,'','#'+String(n+1).padStart(2,'0'));
  el('legend').replaceChildren(...c.labels.map((x,k)=>{let b=document.createElement('b');b.style.color='#'+c.colors[k];b.textContent='● '+x;return b}));
  let missing=c.labels.filter((_,k)=>!f.areas[k]);
- el('note').textContent=missing.length?'投影为空　'+missing.join('、'):['检查交接过程中 P0 和 P1 的身份。','检查左右手与同一目标的相对位置。','检查两个目标先后移动的时段，未高亮的桌面物体不计入本次预览。','检查遮挡或出画前后的双球身份。','分别检查螺母和支座，支座即使静止也保留。'][Math.floor(n/4)];
+ el('note').textContent=missing.length?'投影为空　'+missing.join('、'):['检查交接过程中 P0 和 P1 的身份。','检查左右手与同一目标的相对位置。','四个物体全程保留。首尾各一帧，中间按操作顺序每个物体取两帧。','检查遮挡或出画前后的双球身份。','分别检查螺母和支座，支座即使静止也保留。'][Math.floor(n/4)];
 }
 document.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();if(e.key==='ArrowLeft')show(n,t-1);if(e.key==='ArrowRight')show(n,t+1);if(e.key==='ArrowUp')show(n-1);if(e.key==='ArrowDown')show(n+1)};
-show(0);
+const initial = Number(location.hash.slice(1));
+show(Number.isInteger(initial) && initial>=1 && initial<=data.length ? initial-1 : 0);
 </script></html>
