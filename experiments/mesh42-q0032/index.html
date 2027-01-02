@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Mesh42 网格对照 · DexYCB 与 HO3D</title>
+<link rel="stylesheet" href="../mesh35-q0013/review.css"></head>
+<body data-previous="%VITE_ASSET_BASE_URL%experiments/20261231-mesh35-q0013-review-v1/" data-catalog-hash="1d7d424afd815a0da51444dc49a5dbe093e9b1f1ee3fede02ddce48f1f4a729d" data-assets="%VITE_ASSET_BASE_URL%experiments/20270102-mesh42-q0032-v1/">
+<header><div class="wrap">
+<div class="brand"><h1>Mesh42 网格对照</h1><div class="sub">Mesh35 q0013 → Mesh42 q0032　·　DexYCB 与 HO3D　·　2027.01.02</div></div>
+<div class="score">38 条 Surface 均分　73.58 → <b>76.72</b><span>23 条提升　15 条下降</span></div>
+<div class="site-links"><a href="../../">← 首页</a><a href="../mesh35-q0013/">上轮对照 ↗</a><a href="%VITE_ASSET_BASE_URL%experiments/20270102-mesh42-q0032-v1/cases.csv">完整 CSV ↓</a></div>
+</div></header>
+<p class="wrap" role="status" id="splash">正在加载 38 条案例目录…</p>
+<div class="wrap" id="workspace" hidden>
+<details class="card" style="margin-top:14px"><summary>测试集总览　·　DexYCB 65.58 → 72.98　·　HO3D 82.47 → 80.88</summary>
+<p class="note">Mesh35 q0013 → Mesh42 q0032。两轮均完成 38 条静态物体重建。Surface 逐序列等权汇总，CD 单位为 cm²，达标线为 CD ≤ 0.25 cm²。</p>
+<div class="tableWrap"><table><thead><tr><th>Surface</th><th>得分 ↑</th><th>提升数</th><th>CD ↓</th><th>F@5mm ↑</th><th>达标数</th></tr></thead><tbody>
+<tr><td>DexYCB</td><td>65.58 → 72.98</td><td>15/20</td><td>0.574 → 0.369</td><td>76.99% → 82.97%</td><td>8 → 12</td></tr>
+<tr><td>HO3D</td><td>82.47 → 80.88</td><td>8/18</td><td>0.188 → 0.207</td><td>90.95% → 89.27%</td><td>12 → 13</td></tr>
+<tr class="now"><td>合并</td><td>73.58 → 76.72</td><td>23/38</td><td>0.391 → 0.292</td><td>83.60% → 85.95%</td><td>20 → 25</td></tr>
+</tbody></table></div>
+<p class="note">三个重点难例均涨分，只有糖盒 111209 达标。去掉这三条，DexYCB 其余 17 条的 Surface 从 73.33 升至 76.06，平均 CD 从 0.316 增至 0.345。HO3D 去掉历史调试序列 BB13 后，均分仍从 82.52 降至 81.44。</p>
+<h3>4D-HOF · 两轮都成功评分的序列</h3>
+<div class="tableWrap"><table><thead><tr><th>数据集</th><th>各轮成功</th><th>共同成功</th><th>CD ↓</th><th>F@5mm ↑</th></tr></thead><tbody>
+<tr><td>DexYCB</td><td>16 → 19</td><td>15/20</td><td>0.836 → 0.391</td><td>70.40% → 81.88%</td></tr>
+<tr><td>HO3D</td><td>15 → 17</td><td>15/18</td><td>0.274 → 0.270</td><td>87.89% → 86.47%</td></tr>
+</tbody></table></div>
+<p class="note">本轮 142940、SMu1 出现非有限值，未补分。两轮训练数据、搜索轨迹、运行时长和候选算法均有变化。测试案例曾用于选题，无法单独归因于多帧策略。</p></details>
+<nav id="tabs" aria-label="复查范围"></nav><p id="hint"></p>
+<main>
+<aside><div class="filters">
+<select id="dataset" aria-label="选择数据集"><option value="">两套测试集</option><option>DexYCB</option><option>HO3D</option></select>
+<select id="sort" aria-label="排序"><option value="gain">按提升幅度</option><option value="low">本轮分数从低到高</option><option value="drop">按退步幅度</option><option value="cd">按 CD 从高到低</option></select></div>
+<div class="labels"><span id="counter">序列</span><span>得分</span><span>分差</span></div><div id="list"></div></aside>
+<article id="main">
+<section class="card">
+<div class="between"><div class="line"><h2 id="title"></h2><span class="pill" id="ds"></span></div>
+<div class="line controls"><button id="prev">← 上一条</button><span class="minor index" id="position"></span><button id="next">下一条 →</button></div></div>
+<div class="between"><div class="scoreline"><small>Surface</small><span id="old"></span>→<span id="current"></span><b id="delta"></b></div><div id="flags" class="line"></div></div>
+<p id="diagnosis"></p><div id="caseMeta"></div>
+<div role="status" id="notice" hidden></div>
+<div class="figs" id="geometry">
+<div class="mesh"><h3>Mesh35 <small>q0013</small></h3><canvas tabindex="0" aria-label="上轮网格"></canvas><div class="dim"></div></div>
+<div class="mesh"><h3 class="green">Mesh42 <small>q0032</small></h3><canvas tabindex="0" aria-label="本轮网格"></canvas><div class="dim"></div></div>
+<div class="mesh"><h3>真值 <small>GT</small></h3><canvas tabindex="0" aria-label="真值网格"></canvas><div class="dim"></div></div></div>
+<div class="between below"><div class="line controls" id="angles"><button data-y="0" data-x="0" class="chosen">初始视角</button><button data-y="90" data-x="0">侧转 90°</button><button data-y="0" data-x="90">俯转 90°</button><button data-y="180" data-x="0">背面</button></div>
+<label class="line minor">缩放 <input class="slider" id="zoom" type="range" min="70" max="180" value="100" aria-label="网格缩放"></label></div>
+<div id="touch">拖动任一网格可同步旋转，双击复位。下方尺寸为有向包围盒三边，按最长边 100 等比换算。</div>
+</section>
+<section class="card"><div class="between"><h3>逐项评分</h3><small>CD 越低越好，F 值和得分越高越好</small></div>
+<div class="tableWrap"><table><thead><tr><th>评分协议</th><th>候选</th><th>CD (cm²)</th><th>F@5mm</th><th>F@10mm</th><th>得分</th></tr></thead><tbody id="values"></tbody></table></div>
+<p id="metricNote"></p></section>
+<section class="card"><div class="between"><h3>原始输入帧</h3><small>点击放大　·　原帧编号从 0 开始</small></div><div id="photos"></div>
+<p class="note">为复查选取了首帧、物体转动时的帧和后段帧。它们来自原始测试输入，实际模型选帧没有完整记录。</p></section>
+<details class="card"><summary>如何阅读网格对照</summary>
+<p class="note">首栏为 Mesh35，第二栏为 Mesh42，第三栏为真值。展示时按有向包围盒最长边等比缩放，保留原网格全部三角面。初始朝向仅供对照，无法由此推断相机位姿或实际尺寸。对称物体可能朝向不同。</p>
+<p class="note">两轮使用相同的 RGB、首帧完整物体掩码和冻结评分协议。输入帧复用上轮已发布的示例。按左右键切换案例，聚焦网格时方向键控制旋转。顶部 CSV 包含所有案例，筛选栏可导出当前范围。</p></details>
+<div class="endnote">Astra Recon42 Mesh Gen 8h R1 · q0032　·　分差按未舍入数值计算</div></article>
+</main></div>
+<dialog id="photoDialog"><div class="between"><strong id="photoTitle"></strong><div class="line"><button id="backPic">← 上一帧</button><button id="nextPic">下一帧 →</button><button aria-label="关闭原图" id="xbtn">×</button></div></div><img alt="原始输入帧" id="bigPhoto"></dialog>
+<script type="module" src="../mesh35-q0013/review.js"></script>
+</body></html>

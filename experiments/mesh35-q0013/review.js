@@ -1,8 +1,11 @@
-// Each request contains the three meshes and selected frames for one sequence.
+// The Mesh42 release adds a single mesh to the archived Mesh35 case.
+const previous = document.body.dataset.previous;
+const [left, right] = previous ? ["q0013", "q0032"] : ["q0011", "q0013"];
+const [older, newer] = previous ? ["Mesh35", "Mesh42"] : ["Mesh20", "Mesh35"];
 const root = new URL(document.body.dataset.assets, document.baseURI);
 const $ = (id) => document.getElementById(id);
 let items = [], photoViews = [], request;
-const catalogHash = "f1be198462d099c526267406047a2ab54ee5aba422804544ad30aa8421c54ec8";
+const catalogHash = document.body.dataset.catalogHash || "f1be198462d099c526267406047a2ab54ee5aba422804544ad30aa8421c54ec8";
 async function loadAsset(path, digest, signal) {
   const bytes = digest.match(/../g).map((s) => parseInt(s, 16));
   const integrity = "sha256-" + btoa(String.fromCharCode(...bytes));
@@ -34,10 +37,16 @@ async function loadCase(r) {
   $("geometry").setAttribute("aria-busy", "true");
   message("正在加载 " + r.short_id + " 的三份网格和原始帧…");
   try {
-    const data = await loadAsset("cases/" + r.short_id + ".json", r.asset_sha256, controller.signal);
+    const path = "cases/" + r.short_id + ".json";
+    const [data, current] = await Promise.all([
+      loadAsset(previous ? new URL(path, new URL(previous, document.baseURI)) : path,
+        previous ? r.previous_sha256 : r.asset_sha256, controller.signal),
+      previous ? loadAsset(path, r.asset_sha256, controller.signal) : null
+    ]);
     if (request !== controller) return;
-    if (data.key !== r.short_id) throw new Error("Sequence mismatch");
+    if (data.key !== r.short_id || (current && current.key !== r.short_id)) throw new Error("Sequence mismatch");
     meshes = r.keys.map((k) => decode(data.models[k]));
+    if (current) meshes.splice(1, 0, decode(current.model));
     photoViews = data.views;
     $("photos").classList.toggle("five", photoViews.length > 3);
     photoViews.forEach(([id, img], idx) => {
@@ -62,6 +71,7 @@ async function start() {
   try {
     const data = await loadAsset("catalog.json", catalogHash);
     items = data.items;
+    if (previous) items.forEach(describe);
     $("splash").hidden = true;
     $("workspace").hidden = false;
     byHash();
@@ -210,16 +220,36 @@ $("zoom").oninput = () => {
   requestDraw();
 };
 new ResizeObserver(requestDraw).observe(panels[0]);
-const v = (r) => r.q0013_surface_score, chg = (r) => r.delta_surface_score, cd = (r) => r.q0013_surface_cd_cm2, absnum = (x, n = 2) => x.toFixed(n), sign = (x) => (x > 0 ? "+" : "") + x.toFixed(2).replace("-", "−");
+const v = (r) => r[right + "_surface_score"], chg = (r) => r.delta_surface_score, cd = (r) => r[right + "_surface_cd_cm2"], absnum = (x, n = 2) => x.toFixed(n), sign = (x) => (x > 0 ? "+" : "") + x.toFixed(2).replace("-", "−");
 const modes = [
+  previous ? ["三条难例", (r) => r.primary, "糖盒 111209 的厚度最接近真值。切换侧视，比较另外两条仍未达标的方盒。"] :
   ["优先检查", (r) => r.primary, "Surface 低于 60 分或比上轮下降至少 10 分。两个条件有 2 条重叠。"],
   ["低于 60 分", (r) => v(r) < 60, "按绝对得分排查，包含比上轮有所改善但仍然偏低的序列。"],
   ["下降 ≥ 10 分", (r) => chg(r) <= -10, "只看较大退步。默认按下降幅度排序。"],
   ["所有退步", (r) => chg(r) < 0, "包含高分区间的小幅回落。比较时同时看绝对分数与形状。"],
   ["CD 未达标", (r) => cd(r) > 0.25, "Surface CD 超过 0.25 cm²，按 CD 从大到小排查。"],
-  ["4D-HOF 失败", (r) => !!r.q0013_4dhof_error, "这些序列的原始预测和 Surface 评分都可读取。4D-HOF 数值失败，不能直接判为重建失败。"],
+  ["4D-HOF 失败", (r) => !!r[right + "_4dhof_error"], "这些序列的原始预测和 Surface 评分都可读取。4D-HOF 数值失败，不能直接判为重建失败。"],
   ["全部", (r) => true, "同一批 38 条序列。可通过物体名称旁的编号找到对应的原始输入。"]
 ];
+if (previous) modes.push(["所有提升", (r) => chg(r) > 0, "按 Surface 提升幅度排列，分差由未舍入的得分计算。"]);
+function defaultSort(i) {
+  if (previous && (i === 0 || i === 7)) return "gain";
+  return [2, 3].includes(i) ? "drop" : i === 4 ? "cd" : "low";
+}
+function describe(r) {
+  const score = r[right + "_surface_score"];
+  const oldCD = r[left + "_surface_cd_cm2"];
+  const change = oldCD > 0.25 && cd(r) <= 0.25 ? "本轮 CD 达标" :
+    oldCD <= 0.25 && cd(r) > 0.25 ? "本轮 CD 超过达标线" :
+    score < 60 ? "本轮低于 60 分" : chg(r) > 0 ? "Surface 提升" : "Surface 下降";
+  const details = {
+    "111209": "厚度从 53.7 降至 27.1，接近真值 25.7。两轮 4D-HOF 也都成功评分。",
+    "142940": "宽度从 62.8 增至 68.8，真值为 76.7。厚度仍偏大。本轮 4D-HOF 数值失败。",
+    "113441": "厚度从 38.1 降至 36.7，仍高于真值 25.7。可与另一条糖盒 111209 对照。"
+  };
+  r.title = change;
+  r.why = details[r.short_id] || `Surface CD 从 ${oldCD.toFixed(3)} 变为 ${cd(r).toFixed(3)} cm²，F@5mm 从 ${r[left + "_surface_f5_percent"].toFixed(2)}% 变为 ${r[right + "_surface_f5_percent"].toFixed(2)}%。`;
+}
 let mode = 0, visible = [], active = null, photoIdx = 0;
 const mk = (tag, cls, text = "") => {
   let e = document.createElement(tag);
@@ -240,7 +270,7 @@ function menubar() {
     b.setAttribute("aria-pressed", mode === i ? "true" : "false");
     b.onclick = () => {
       mode = i;
-      $("sort").value = [2, 3].includes(i) ? "drop" : i === 4 ? "cd" : "low";
+      $("sort").value = defaultSort(i);
       $("dataset").value = "";
       filter();
     };
@@ -256,14 +286,14 @@ function menubar() {
 function filter(id, bootstrap = false) {
   const group = $("dataset").value, sort = $("sort").value;
   visible = items.filter((r2) => (!group || r2.dataset === group) && modes[mode][1](r2));
-  visible.sort({ low: (a, b) => v(a) - v(b), drop: (a, b) => chg(a) - chg(b), cd: (a, b) => cd(b) - cd(a) }[sort]);
+  visible.sort({ gain: (a,b) => chg(b) - chg(a), low: (a, b) => v(a) - v(b), drop: (a, b) => chg(a) - chg(b), cd: (a, b) => cd(b) - cd(a) }[sort]);
   menubar();
   $("list").replaceChildren();
   visible.forEach((r2, i) => {
     let b = mk("button", "row");
     b.dataset.key = r2.short_id;
     let f = mk("div", "");
-    f.append(mk("strong", "", r2.obj), mk("span", "rank", r2.short_id), mk("small", "", r2.dataset + (r2.q0013_4dhof_error ? " · 4D-HOF 失败" : "")));
+    f.append(mk("strong", "", r2.obj), mk("span", "rank", r2.short_id), mk("small", "", r2.dataset + (r2[right + "_4dhof_error"] ? " · 4D-HOF 失败" : "")));
     b.append(f, mk("b", "", v(r2).toFixed(2)), mk("span", chg(r2) < 0 ? "red" : "green", sign(chg(r2))));
     b.onclick = () => {
       activate(r2);
@@ -284,16 +314,16 @@ function filter(id, bootstrap = false) {
 function metrics(r) {
   let out = "";
   for (const m of ["surface", "4dhof"]) {
-    for (const q of ["q0011", "q0013"]) {
-      const a = q + "_" + m + "_", b = q === "q0013", err = r[a + "error"];
+    for (const q of [left, right]) {
+      const a = q + "_" + m + "_", b = q === right, err = r[a + "error"];
       const val = (key, n = 2, unit = "") => absnum(r[a + key], n) + unit;
-      out += '<tr class="' + (b ? "now" : "") + '"><td>' + (m === "surface" ? "Surface" : "4D-HOF") + "</td><td>" + (b ? "Mesh35" : "Mesh20") + "</td>";
+      out += '<tr class="' + (b ? "now" : "") + '"><td>' + (m === "surface" ? "Surface" : "4D-HOF") + "</td><td>" + (b ? newer : older) + "</td>";
       out += err ? '<td colspan="3" class="red">数值失败</td>' : "<td>" + val("cd_cm2", 3) + "</td><td>" + val("f5_percent", 2, "%") + "</td><td>" + val("f10_percent", 2, "%") + "</td>";
       out += "<td>" + (m === "surface" ? val("score") : "—") + "</td></tr>";
     }
   }
   $("values").innerHTML = out;
-  set("metricNote", (r.q0011_4dhof_error || r.q0013_4dhof_error ? "4D-HOF 出现非有限值错误，原始结果留空，不用零分代替。" : "4D-HOF 单独报告 CD 和 F 值。") + "两种协议的数值分别比较。");
+  set("metricNote", (r[left + "_4dhof_error"] || r[right + "_4dhof_error"] ? "4D-HOF 出现非有限值错误，原始结果留空，不用零分代替。" : "4D-HOF 单独报告 CD 和 F 值。") + "两种协议的数值分别比较。");
 }
 function activate(r, bootstrap = false) {
   active = r;
@@ -313,7 +343,7 @@ function activate(r, bootstrap = false) {
   }
   set("title", r.obj + " " + r.short_id + "　" + r.title);
   set("ds", r.dataset);
-  set("old", r.q0011_surface_score.toFixed(2));
+  set("old", r[left + "_surface_score"].toFixed(2));
   set("current", v(r).toFixed(2));
   set("delta", sign(chg(r)));
   $("delta").className = chg(r) < 0 ? "red" : "green";
@@ -321,7 +351,7 @@ function activate(r, bootstrap = false) {
   if (v(r) < 60) $("flags").append(mk("span", "pill warn", "低于 60 分"));
   if (chg(r) <= -10) $("flags").append(mk("span", "pill warn", "下降 ≥ 10 分"));
   if (cd(r) > 0.25) $("flags").append(mk("span", "pill", "CD 未达标"));
-  if (r.q0013_4dhof_error) $("flags").append(mk("span", "pill warn", "4D-HOF 失败"));
+  if (r[right + "_4dhof_error"]) $("flags").append(mk("span", "pill warn", "4D-HOF 失败"));
   set("diagnosis", r.why);
   set("caseMeta", r.sequence_id + "　·　输入 " + r.input_frames + " 帧　·　本轮形状尝试 " + r.attempts[1].shape + " 次，补图尝试 " + r.attempts[1].image + " 次");
   pose(0, 0, true);
@@ -330,8 +360,10 @@ function activate(r, bootstrap = false) {
     slots[i].textContent = "100 × " + d[1].toFixed(1) + " × " + d[2].toFixed(1);
   });
   metrics(r);
-  $("sugar").hidden = r.short_id !== "111209";
-  $("sugar").open = !$("sugar").hidden;
+  if ($("sugar")) {
+    $("sugar").hidden = r.short_id !== "111209";
+    $("sugar").open = !$("sugar").hidden;
+  }
   if (!bootstrap || location.hash) {
     try {
       history.replaceState(null, "", "#" + r.short_id);
@@ -372,10 +404,12 @@ document.onkeydown = (e) => {
   else move(d);
 };
 function exportCSV() {
-  const cols = ["dataset", "sequence_id", "short_id", "obj", "title", "why", "q0011_surface_score", "q0013_surface_score", "delta_surface_score", "q0011_surface_cd_cm2", "q0013_surface_cd_cm2", "q0011_surface_f5_percent", "q0013_surface_f5_percent", "q0011_4dhof_cd_cm2", "q0013_4dhof_cd_cm2", "q0011_4dhof_f5_percent", "q0013_4dhof_f5_percent", "q0011_4dhof_error", "q0013_4dhof_error"];
-  const csv = [cols, ...visible.map((r) => cols.map((k) => r[k]))].map((row) => row.map((v2) => '"' + String(v2).replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  const cols = ["dataset", "sequence_id", "short_id", "obj", "title", "why", "delta_surface_score",
+    ...[left, right].flatMap(q => ["surface_score","surface_cd_cm2","surface_f5_percent","surface_f10_percent",
+      "4dhof_cd_cm2","4dhof_f5_percent","4dhof_f10_percent","4dhof_error"].map(field => q + "_" + field))];
+  const csv = [cols, ...visible.map((r) => cols.map((k) => r[k]))].map((row) => row.map((v2) => '"' + String(v2 ?? "").replace(/"/g, '""') + '"').join(",")).join("\r\n");
   const a = mk("a", "");
-  a.download = "Mesh35-" + modes[mode][0] + "-" + visible.length + ".csv";
+  a.download = newer + "-" + modes[mode][0] + "-" + visible.length + ".csv";
   a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1e3);
@@ -384,7 +418,7 @@ function byHash() {
   let id = location.hash.slice(1), r = items.find((x) => x.short_id === id);
   mode = r && !r.primary ? 6 : 0;
   $("dataset").value = "";
-  $("sort").value = "low";
+  $("sort").value = defaultSort(mode);
   filter(id, true);
 }
 start();
