@@ -389,6 +389,7 @@ def export_collection(collection: dict) -> int:
     v3_n = json.loads((ROOT / "configs/astra75-q0153-test.json").read_text())
     v3_b = json.loads((ROOT / "configs/astra75-q0110-test.json").read_text())
     v3_u = json.loads((ROOT / "configs/astra75-q0156-test.json").read_text())
+    fixed_k = json.loads((ROOT / "configs/recon75-fixed-k-scaled-test.json").read_text())
     open10k = {
         "dexycb": json.loads((ROOT / "configs/astra75-open10k-test.json").read_text()),
         "ho3d": json.loads((ROOT / "configs/astra75-open10k-ho3d-test.json").read_text()),
@@ -468,10 +469,13 @@ def export_collection(collection: dict) -> int:
                 add_report_layers(payload, astra, "first90Score")
                 dataset = "ho3d" if payload["id"].startswith("ho3d-report-stride5--") else "dexycb"
                 v3 = [spec for spec in (v3_s, v3_n, v3_u, v3_b) if dataset in spec["runs"][0]]
-                v3.extend((open10k[dataset], open396[dataset]))
+                v3.extend((open10k[dataset], open396[dataset], fixed_k))
                 add_reconstructions(payload, (*releases, recon75, revised_b, *v3), oakink=False)
                 report = payload["reportMetrics"]
-                report["extraCustomColumns"] = recon75["extraColumns"]
+                report["extraCustomColumns"] = recon75["extraColumns"] + fixed_k["extraColumns"]
+                report["note"] += (" Fixed K 75 pairs use the same checkpoint with GT K or MoGe K."
+                                   " Geometry uses the first query to reach 125. Physics uses the best query."
+                                   " Absolute ADD-S and wrist translation use raw camera coordinates without scale fitting.")
                 report["note"] += (" Astra 75 FAH q0185 and Revised B q0085 use amodal first-frame masks."
                                    " Custom WA-MPJPE and Contact IoU are available for both. Their training scores use different scales."
                                    " Astra 75 V3 uses Surface Separate. Custom test metrics correct camera intrinsics for S and N. U and B share the same unrectified protocol."

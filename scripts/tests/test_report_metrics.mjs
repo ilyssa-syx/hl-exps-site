@@ -464,3 +464,39 @@ test("Revised B q0085 exposes both metric sets and both views on 38 test pages",
   }
   assert.deepEqual(counts, { dexycb: 20, ho3d: 18 });
 });
+
+test("Fixed K compares each of five frozen candidates with both cameras on 38 pages", () => {
+  const { examples } = JSON.parse(fs.readFileSync(new URL("public/data/manifest.json", root)));
+  const pairs = ["a-geometry", "b-geometry", "c-geometry", "d-geometry", "a-physics"];
+  const counts = { dexycb: 0, ho3d: 0 };
+  for (const page of examples) {
+    const layers = page.baselines.filter(b => b.id.startsWith("fixed-k-75-"));
+    const rows = page.reportMetrics?.rows.filter(r => r.baselineId.startsWith("fixed-k-75-")) ?? [];
+    if (!/^(dexycb-report|ho3d-report-stride5)--/.test(page.id)) {
+      assert.equal(layers.length + rows.length, 0);
+      continue;
+    }
+    counts[page.id.split("-")[0]]++;
+    assert.deepEqual(layers.map(l => l.id), rows.map(r => r.baselineId));
+    assert.equal(rows.length, 10);
+    const html = reportMetricsTable(page.reportMetrics);
+    assert.match(html, /Absolute ADD-S/);
+    assert.match(html, /Absolute wrist/);
+    for (const [i, pair] of pairs.entries()) {
+      const [gt, moge] = rows.slice(2 * i, 2 * i + 2);
+      assert.ok(gt.baselineId.startsWith("fixed-k-75-" + pair + "-gt-"));
+      assert.equal(gt.baselineId.replace("-gt-", "-moge-"), moge.baselineId);
+      assert.equal(gt.source.codeSha256, moge.source.codeSha256);
+      assert.notEqual(gt.source.evaluation, moge.source.evaluation);
+    }
+    for (const [index, row] of rows.entries()) {
+      const { overlay2d, scene3d } = layers[index].views;
+      assert.equal(overlay2d.reconstruction, scene3d.reconstruction);
+      assert.ok(scene3d.reconstruction.endsWith("/" + row.source.evaluation + "/" + page.id.split("--")[1] + "/reconstruction.json"));
+      assert.equal(Object.keys(row.values).length, 9);
+      assert.equal(Object.keys(row.customValues).length, 11);
+      assert.ok([...Object.values(row.customValues), ...Object.values(row.values)].every(Number.isFinite));
+    }
+  }
+  assert.deepEqual(counts, { dexycb: 20, ho3d: 18 });
+});
